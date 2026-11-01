@@ -52,6 +52,21 @@ py -3.11 -I concord/pipeline.py gates-v3 ecls1998
 py -3.11 -I concord/pipeline.py gates-v31
 ```
 
+**v4 audit** (committed files only, no microdata; regenerates `app/tests/parity-vectors-v4.js`):
+```bash
+python -I concord/pipeline.py audit-v4
+```
+
+**v4 real-data gates** (§19.3). Run `extract` and `extract-1998` again first, because v4 needs the school and teacher IDs and a weight column that earlier extracts left out. The split seeds are unchanged, so the same children stay in the same splits.
+```bash
+python -I concord/pipeline.py gates-v4
+```
+
+**v4 tests:**
+```bash
+python -m unittest discover -s tests
+```
+
 **Product demo** (v2 engine, ECLS-K:2011): write `examples/` from training percentiles (not real children), then run one example.
 ```bash
 py -3.11 -I concord/pipeline.py demo --make-examples
@@ -70,7 +85,7 @@ node app/tests/run-parity.js
 ```bash
 py -3.11 -I concord/pipeline.py build-app
 ```
-The result is `app/dist/concord.html`, a single 287 KB offline file. To preview it in the Browser pane, use the `concord-app` configuration in `.claude/launch.json`.
+The result is `app/dist/concord.html`, a single 295 KB offline file. To preview it in the Browser pane, use the `concord-app` configuration in `.claude/launch.json`.
 
 **Patent drawings and paper figures** (SVG, in `drafts/figures/`):
 ```bash
@@ -85,6 +100,6 @@ py -3.11 -I concord/pipeline.py report
 ## Steps only you can do
 
 - **Patent:** a professional prior-art search, then a provisional filing, using `drafts/provisional_patent_concord.md`. Do this *before* any submission or preprint.
-- **OSF:** an embargoed registration of the four frozen plans in `outputs/frozen/`.
+- **OSF:** register the v4 plan before its gates run. The four earlier plans can only be filed as retrospective, and must be labelled so.
 - **Manuscript:** fill in authors, funding, the ethics-exemption wording and the references marked [verify], then submit once the patent is filed.
 - **External validation** (optional; strengthens the paper): the Millennium Cohort Study (UK Data Service) or Fragile Families, both of which need registration.

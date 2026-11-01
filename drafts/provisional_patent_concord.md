@@ -1,5 +1,6 @@
 > **CONFIDENTIAL. Draft for patent-agent review. Do not disclose before filing.**
-> No public disclosure has occurred as of 2026-11-01: the repository is private, nothing has been committed, and nothing has been published or presented.
+> No public disclosure has occurred as of 2026-11-01: the repository is private, and nothing has been published or presented.
+> **Counsel:** corrected after the audit in `REFINEMENT_v4.md`. The evidence gate (§5.5A, claims 21–23) is new and has not been tested on real outcomes. Please also review inventorship, because parts of this draft and of the gate design were machine-generated, and judge claim 1(e) in light of the smaller effect now stated.
 
 # Provisional patent specification (draft)
 
@@ -57,8 +58,8 @@ Assessing neurodevelopmental conditions such as ADHD, autism and developmental d
 
 Collecting complete forms from every informant in a distributed, multi-device assessment is slow and burdensome, and it transmits sensitive data about children.
 - Acting on incomplete data risks unsafe decisions.
-- No known system decides, from the data received so far, which informant's device should be queried next.
-- No known system guarantees that a referral is never produced from one setting alone.
+- No known system selects the next query across several informants' devices by its effect on a shared decision variable. (Note: in the embodiment validated so far, the selection depends on which scales are available and answered, not on the content of the answers.)
+- No known system withholds a referral unless each of two settings independently shows concern, and sends cases of cross-setting disagreement to review.
 
 ## 3. Summary of the invention
 
@@ -77,8 +78,8 @@ The system has six components:
 6. **Acquisition controller.** It considers every unanswered item or scale *of every informant*, plus available device tasks, and selects the query that most reduces the posterior variance of the decision variable per unit of respondent burden. It transmits the query to the selected informant's device and repeats until the gated decision is confident.
 
 **Technical effects, demonstrated on two independent national cohorts of US kindergartners (§5.10):**
-- **Fewer queries and transmissions.** The controller matched or beat the better of two fixed informant orders in both cohorts, while the better order *differed* between the cohorts. Against the worse fixed order, the controller needed 25–32% fewer queries.
-- **Safe operation on partial data.** With one setting missing, 0.0% and 0.7% of children who would be referred on full data received a confident rule-out, and 99.8–100% of confident decisions agreed with the full-data decision.
+- **Fewer queries.** The controller used 4.0% and 1.2% fewer scale queries than the better of two one-informant-first orders. The better order differed between the cohorts. The controller may use more separate contacts with informants than those orders.
+- **Stable decisions on partial data.** With one setting missing, 0.0% and 0.7% of children whom the same model would refer on full data received a confident rule-out, and 99.8–100% of confident decisions agreed with the model's full-data decision. This measures agreement with the model, not clinical safety.
 - **On-device execution.** The parameters fit in under 1 MB, so the engine runs offline on a low-end device.
 - **Privacy.** Item-level responses can stay on informants' devices.
 
@@ -185,7 +186,19 @@ Every operation is a small dense linear-algebra step, so per-subject computation
 - **Rule-out:** output if P ≤ p_rule (e.g. 0.02).
 - **Otherwise:** output "collect more", naming the setting not yet observed if only one setting is present.
 
-In validation, no referral was ever produced from a single setting, by construction. Single-setting rule-outs were safe: 0.0% and 0.7% of children referred on full data received one.
+In validation, no referral was ever produced from a single setting, by construction. Among children the model would refer on full data, 0.0% and 0.7% received a single-setting rule-out.
+
+### 5.5A Evidence gate (preferred embodiment; not yet tested on real outcomes)
+
+This gate addresses a limit of §5.5. Requiring that two settings be *observed* does not stop a strong report from one setting being overridden by the other, or producing a referral alone.
+
+- **Setting composite.** For each setting, C_s is the mean normalised score over that setting's observed scales for the decision variable's constructs, scaled to unit variance under the model's marginal covariance.
+- **Referral:** P ≥ p_refer, and C_s at or above an elevated level (e.g. the 75th percentile) in both settings.
+- **Rule-out:** P ≤ p_rule, no C_s at or above a high level (e.g. the 90th percentile), and at least a minimum number of human-rated scales (e.g. two).
+- **Review:** both settings are observed, and either P ≥ p_refer without both elevated, or one setting is high while the other is not elevated. The output directs a clinician to the disagreement and does not average it away.
+- **Indeterminate:** all available scales are observed and none of the above holds.
+
+A further embodiment runs the reconciliation under a second reference population and reports whether the decision changes.
 
 ### 5.6 Localisation and consistency certificate
 
@@ -201,7 +214,7 @@ t_{s,k} = Σ_j w_j (x_j − γ_j ĝ_s) / λ_j, with w_j ∝ λ_j² / ψ_j
 
 **Certificate.** The energy E = Σ_k δ̃_k² is converted to a split-conformal p-value against reference subjects that share the subject's subgroup (e.g. sex × race/ethnicity) and pattern of observed informants. Subgroups with fewer than a minimum number of reference subjects are merged.
 - The output is a consistency flag at p < 0.10, and the patterns *informant-wide shift* and *construct-specific gap*.
-- In validation, the flag's false-flag rate matched its nominal level in every subgroup with at least 200 subjects, in both cohorts and at both waves.
+- In validation, the flag's rate matched its nominal level in every subgroup with at least 200 subjects, in both cohorts and at both waves. This is the expected behaviour of the calibration, and it is not a measure of fairness.
 
 ### 5.7 Acquisition controller
 
@@ -212,7 +225,7 @@ t_{s,k} = Σ_j w_j (x_j − γ_j ĝ_s) / λ_j, with w_j ∝ λ_j² / ψ_j
 5. **Update.** On receiving the response, update the posterior and the gate.
 6. **Stop** when the gate outputs a referral or a rule-out, or when no candidates remain.
 
-Scales of one informant share that informant's style factor, so their information overlaps. The controller therefore alternates between informants on its own when doing so is more informative. A fixed order cannot do this.
+Scales of one informant share that informant's style factor, so their information overlaps. The controller therefore alternates between informants on its own when doing so is more informative. In the Gaussian embodiment the resulting order is fixed for a given reference population and pattern of availability.
 
 ### 5.8 Device-task embodiment
 
@@ -239,18 +252,18 @@ Analysis plans were time-stamped and hashed before each analysis.
 
 - Agreement with the full-data decision was 100% and 99.9%.
 - Of children whose full-data decision is confident, 98.4% and 95.5% reached it within half of the available queries.
-- The better fixed order differed between the cohorts. The controller adapted without prior knowledge of which informant is more informative.
+- The better fixed order differed between the cohorts. The controller derived its order from each cohort's training data; the same data also indicate which informant to ask first.
 
-**Safety.** With the teacher form removed:
+**Agreement on partial data.** With the teacher form removed:
 - 0.7% and 0.0% of children referred on full data received a confident rule-out;
 - 99.8% and 100% of confident decisions agreed with the full-data decision;
 - no single-setting referral occurred.
 
 **Localisation.** The teacher-minus-parent component increased with a child's relative youth in the class, a known teacher-specific effect.
 - 1998–99: +0.016 SD per month, p = 6 × 10⁻⁵.
-- 2011: +0.012 SD per month, p = 0.0085.
+- 2011: +0.012 SD per month, p = 0.0085 at fall kindergarten; the spring test was not significant (p = 0.14).
 
-**Prediction.** The reconciled index predicted parent-reported ADHD prescription one year later better than either informant alone: AUC 0.78 against 0.75 and 0.75.
+**Prediction (descriptive).** For parent-reported ADHD prescription one year later, AUC was 0.78 for the reconciled index against 0.75 and 0.75 for single informants, with overlapping intervals and 72 cases. In the other cohort the teacher alone had the highest AUC, with 27 cases.
 
 ### 5.11 Variations
 
@@ -259,7 +272,7 @@ Analysis plans were time-stamped and hashed before each analysis.
 - Longitudinal edges between construct nodes of successive waves.
 - A hyperbolic front end for item-level reports at mixed granularity.
 - Burden weights based on time, cost or respondent preference.
-- Response-dependent controllers, e.g. one-step lookahead on the gate probability.
+- Response-dependent controllers, e.g. one-step lookahead on the probability that the next answer ends the session, per unit of cost, with a cost for changing informant (implemented in `concord/engine_v4.py`; in simulation it saves queries at the price of some early stops).
 - Export to interoperable health-record formats such as HL7 FHIR.
 - Integration with school screening applications.
 
@@ -332,9 +345,15 @@ Analysis plans were time-stamped and hashed before each analysis.
 
 **20.** A non-transitory computer-readable medium storing instructions which, when executed by a processor, cause the processor to perform the method of claim 16.
 
+**21.** The system of claim 1, wherein the decision gate computes for each of the settings a setting composite from that setting's observed scale scores, outputs the referral only when each setting composite meets an elevated level, and outputs a review state, directing attention to a disagreement between the settings, when the probability exceeds the first threshold without each setting composite meeting the elevated level.
+
+**22.** The system of claim 21, wherein the decision gate withholds the rule-out when any setting composite meets a high level, or when fewer than a minimum number of informant-rated scale scores are observed, and outputs an indeterminate state when no unobserved scale remains and neither the referral, the rule-out nor the review state applies.
+
+**23.** The system of claim 1, wherein the reconciliation processor repeats the computing under parameters from a second reference population, and the output module indicates whether the output of the decision gate differs between the reference populations.
+
 ## 7. Abstract
 
-A distributed assessment system reconciles ratings of a child given by several informants in different settings. A parameter store maps each informant's scales onto consensus constructs, identified only from variance the informants share, and onto informant-specific style factors. A reconciliation processor computes in closed form a reconciled profile, estimates for informants not yet observed, and a referral probability. A decision gate never outputs a referral unless evidence from at least two settings is present, permits a rule-out only below a strict threshold, and otherwise requests the missing setting. An acquisition controller selects, across the unanswered scales of *all* informants and any device tasks, the query that most reduces decision uncertainty per unit of burden, and sends it to that informant's device. A localisation module and a calibrated certificate report where and how informants disagree.
+A distributed assessment system reconciles ratings of a child given by several informants in different settings. A parameter store maps each informant's scales onto consensus constructs, identified only from variance the informants share, and onto informant-specific style factors. A reconciliation processor computes in closed form a reconciled profile, estimates for informants not yet observed, and a referral probability. A decision gate outputs a referral only when evidence from at least two settings is present and, in a preferred embodiment, each setting itself shows concern; it permits a rule-out only below a strict threshold; it sends disagreement between settings to review; and it otherwise requests further input. An acquisition controller selects, across the unanswered scales of *all* informants and any device tasks, the query that most reduces decision uncertainty per unit of burden, and sends it to that informant's device. A localisation module and a calibrated certificate report where and how informants disagree.
 
 In two national cohorts the controller matched or beat the better fixed informant order, which differed between the cohorts. No referral was ever produced from a single setting.
 

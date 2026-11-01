@@ -1,0 +1,6 @@
+{
+ "frozen_file": "outputs/frozen/CONCORD_research_proposal_frozen_v4_2026-11-01.md",
+ "sha256": "28669825B6815C55A2924D98F85EA74C58FF34231BF8D79C33366761A779BBF2",
+ "note": "v4 frozen after the audit of committed artefacts and before any v4 analysis of real data (no microdata on this machine). Earlier runs by the author used these cohorts, so V1-V8 are not blind to them.",
+ "frozen_at_utc": "2026-11-01T11:51:45Z"
+}

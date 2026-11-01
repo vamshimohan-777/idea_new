@@ -1,10 +1,11 @@
 > **CONFIDENTIAL draft. Do not submit or post a preprint until the provisional patent application has been filed.**
+> **On hold.** Corrected after the audit in `REFINEMENT_v4.md`. The gate results reported here are for the old gate. Do not submit until gates V1–V6 (proposal §19.3) have run, and add their results here.
 > **Target:** *Journal of Biomedical Informatics* (Q1). Alternatives: *JAMIA*, *Artificial Intelligence in Medicine*, *IEEE JBHI*.
 > References were checked against their DOIs and PubMed records on 2026-11-01.
 > Figures are in `drafts/figures/`: Figure 1 = `patent_fig1_architecture.svg`, Figure 2 = `paper_fig2_queries.svg`, Figure 3 = `paper_fig3_relative_age.svg`, Figure 4 = `paper_fig4_flag_or.svg`.
 > The working product, an offline single-file app, is `app/dist/concord.html`. It can serve as the software supplement.
 
-# Concord: an adaptive cross-informant reconciliation engine for neurodevelopmental assessment, validated in two US national cohorts
+# Concord: a cross-informant reconciliation engine for neurodevelopmental assessment, with internal evaluation in two US national cohorts
 
 **Authors:** [to be completed]
 
@@ -15,7 +16,7 @@
 - Diagnostic criteria such as DSM-5 ADHD criterion C require evidence from more than one setting.
 - Clinicians reconcile the reports informally.
 
-We present Concord, a software product that reconciles reports across informants for each child. It gates decisions on evidence from two settings and chooses *which informant* to ask next.
+We present Concord, a software product that reconciles reports across informants for each child. It gates decisions on evidence from two settings and orders questions across informants.
 
 **Materials and methods.** Concord represents each informant's rating scales as restriction maps into shared constructs. The consensus is identified only from variance shared across informants, and each informant has a style factor. All per-child quantities are closed-form posteriors. Concord has four product components:
 - **decision gate:** no referral unless two settings are observed;
@@ -23,16 +24,16 @@ We present Concord, a software product that reconciles reports across informants
 - **localisation:** of disagreement between informants;
 - **controller:** chooses the next item and the informant, by variance reduction per query.
 
-We validated Concord on two de-identified public-use cohorts of US kindergartners: ECLS-K:2011 (n = 18,174) and ECLS-K 1998–99 (n = 21,409). The tests used time-stamped, hashed analysis plans and amendments, all reported.
+We evaluated Concord on two de-identified public-use cohorts of US kindergartners: ECLS-K:2011 (n = 18,174) and ECLS-K 1998–99 (n = 21,409). The tests used time-stamped, hashed analysis plans and amendments, all reported.
 
 **Results.**
-- **Single-setting safety.** With the teacher report withheld, 0.7% (2011) and 0.0% (1998) of children who would be referred on full data received a confident rule-out. Confident decisions agreed with the full-data decision in 99.8% and 100% of cases.
-- **Choosing whom to ask.** The controller needed 5.74 and 4.86 queries on average. This beat the better fixed order (teacher-first, 5.98, in 2011; parent-first, 4.92, in 1998), with 95% CIs of the difference below zero, and agreement was ≥ 99.9%.
-- **Which fixed order is better differs between cohorts.** Against the worse order, the controller needed 25–32% fewer queries.
-- **Relative age.** The teacher-minus-parent component increased with a child's relative youth: +0.016 SD per month (p = 6 × 10⁻⁵) and +0.012 SD per month (p = 0.009). One pre-registered 2011 test of this failed (p = 0.14).
-- **Calibration.** The consistency flag was calibrated in every subgroup. It predicted decision instability in 1998 (OR 1.92 and 1.77) but not in 2011 (OR 1.08 and 1.13).
+- **Single-setting agreement.** With the teacher report withheld, 0.7% (2011; exact 95% CI 0.02–4.0) and 0.0% (1998; 0–1.8) of children whom the same model would refer on full data received a confident rule-out. Confident decisions agreed with the model's full-data decision in 99.8% and 100% of cases, against 94% for always ruling out. No independent outcome was used.
+- **Question order.** A joint order across informants needed 5.74 and 4.86 queries on average, against 5.98 (teacher-first, 2011) and 4.92 (parent-first, 1998) for the better one-informant-first order: 4.0% and 1.2% fewer, with 95% CIs below zero. The order is fixed per cohort, does not depend on a child's answers, and returns to informants more often.
+- **Decision rule behaviour.** The old gate required two forms, not concern in two settings. On constructed inputs it ruled out a child at the teacher's 99th percentile and referred one at the teacher's 16th. The two fitted engines reached the same decision for 66% of model-simulated children. A corrected gate is specified and awaits a real-data test.
+- **Relative age.** The teacher-minus-parent component increased with a child's relative youth in 1998 (+0.016 SD per month, p = 6 × 10⁻⁵). In 2011 one planned test failed (p = 0.14) and its replication gave +0.012 SD per month (p = 0.009), which does not survive correction for two looks. Standard errors ignore school clustering.
+- **Consistency flag.** Flag rates matched the nominal level in every subgroup, as the conformal construction guarantees. The flag predicted decision instability in 1998 (OR 1.92 and 1.77) but not in 2011 (OR 1.08 and 1.13).
 
-**Conclusion.** Choosing whom to ask, combined with a cross-setting decision gate, reaches safe and confident decisions with fewer queries than any fixed informant order. The best fixed order cannot be known in advance.
+**Conclusion.** Per-child reconciliation is feasible offline, but a model-based consensus alone should not drive referral: it can override one setting's report, and it depends on the reference cohort. Gains from ordering questions across informants were small. A decision rule requiring concern in both settings is proposed, and independent outcome validation is needed before any claim of safety.
 
 **Keywords:** informant discrepancy; ADHD; adaptive assessment; clinical decision support; conformal prediction; cellular sheaf; neurodevelopmental disorders.
 
@@ -62,12 +63,12 @@ The last of these matters in practice. The order in which informants are best qu
 
 **Our contributions.** We describe Concord and validate it on two independent national cohorts:
 1. A per-child reconciliation model. The consensus is identified only from variance shared across informants, and the halo of each informant is absorbed by a style factor.
-2. A cross-setting decision gate whose single-setting rule-outs are safe.
-3. A controller that selects the informant and the scale jointly. It matches or beats the better fixed order in both cohorts, even though which order is better reverses between them.
-4. A positive control showing that the localisation recovers the known teacher-specific relative-age effect [8,9,21,22].
-5. A consistency flag calibrated across subgroups, whose value for predicting decision changes is reported as dependent on the cohort.
+2. A cross-setting decision gate, a demonstration that its first form was inadequate, and a corrected form.
+3. A joint question order across informants, with an honest estimate of its gain against the better one-informant-first order.
+4. A positive control for the teacher-specific relative-age effect [8,9,21,22], clear in one cohort and not robust in the other.
+5. A consistency flag whose value for predicting decision changes is reported as dependent on the cohort.
 
-All analyses followed pre-registered, time-stamped plans. Every amendment and every failed test is reported.
+All analyses followed internally time-stamped, hashed plans, which were not externally registered. Every amendment and every failed test is reported.
 
 ## 2. Materials and methods
 
@@ -143,7 +144,7 @@ Parameters were estimated by maximum likelihood on the training sets.
 
 **Comparators:** parent-first and teacher-first fixed orders, which use the same variance-reduction choice *within* an informant. All policies obey the gate.
 
-### 2.5 Pre-registration and amendments
+### 2.5 Time-stamped plans and amendments
 
 Before each stage, the analysis plan was frozen with a SHA-256 hash and a UTC timestamp (Table S1).
 
@@ -158,8 +159,8 @@ Before each stage, the analysis plan was frozen with a SHA-256 hash and a UTC ti
 **v3** removed that clause, now a post hoc correction, and fixed a pre-data flaw in G4.
 - Its new tests ran where they had never been computed: G3–G5 on ECLS-K:2011, and G4–G5 on ECLS-K 1998–99.
 
-**v3.1** pre-registered one replication of each failed claim at fall kindergarten, a wave not used before. The claim rule was:
-- a claim is supported if, in each cohort, its confirmatory test passed, or its original test failed and the pre-registered replication passed.
+**v3.1** planned one replication of each failed claim at fall kindergarten, a wave not used before. The claim rule was:
+- a claim is supported if, in each cohort, its confirmatory test passed, or its original test failed and the planned replication passed.
 
 ### 2.6 Validation tests
 
@@ -203,19 +204,21 @@ The parent report alone safely ruled out 18.8% (2011) and 54.8% (1998) of childr
 | Agreement with the full-data decision (Concord) | 100% | 99.9% |
 | Confident full-data decisions reached within ≤ 50% of queries (Concord) | 98.4% | 95.5% |
 | Same measure, parent-first / teacher-first | 83.3% / 91.0% | 88.2% / 36.2% |
+| Saving against the better / worse order | 4.0% / 32% | 1.2% / 25% |
+| Informant contacts if the full order is used | 9 | 4 |
 
 **The better fixed order reversed between cohorts:** teacher-first in 2011, parent-first in 1998. Concord's own query order changed to match.
 - *2011:* it opened with four teacher scales (inhibitory control, interpersonal, attentional focus, self-control). These scales share the most variance with the consensus.
 - *1998:* it opened with four parent scales. Teacher scales there are dominated by the teacher's style factor.
 
-Against the worse fixed order, Concord needed 32% fewer queries (2011) and 25% fewer (1998).
+Against the worse fixed order, Concord needed 32% fewer queries (2011) and 25% fewer (1998), but no one need use the worse order: the training data that give Concord its order also show which informant to ask first. Contacts were not charged in these counts.
 
 ### 3.4 Relative-age positive control (G3)
 
 | Cohort, wave | n | Teacher-minus-parent slope (SD per month) | One-sided p | Consensus slope (descriptive) | Status |
 |---|---|---|---|---|---|
 | 2011, spring K | 3,599 | +0.0055 | 0.14 | +0.044 | confirmatory, **fail** |
-| 2011, fall K | 3,468 | +0.0121 | 0.0085 | +0.037 | pre-registered replication, pass |
+| 2011, fall K | 3,468 | +0.0121 | 0.0085 | +0.037 | planned replication, pass; fails after correcting for two looks |
 | 1998, spring K | 5,024 | +0.0149 | 0.00025 | +0.017 | post hoc |
 | 1998, fall K | 5,181 | +0.0163 | 6 × 10⁻⁵ | +0.013 | confirmatory, pass |
 
@@ -227,7 +230,7 @@ Against the worse fixed order, Concord needed 32% fewer queries (2011) and 25% f
 
 ### 3.5 Consistency flag (G5)
 
-**Calibration.** The flag rate matched its nominal level in every subgroup, in all four tests.
+**Calibration.** The flag rate matched its nominal level in every subgroup, in all four tests. Mondrian conformal calibration produces this by construction: in simulation a pure-noise statistic passes this test 68–76% of the time. It is an implementation check and not evidence of equity.
 
 **Decision changes.** Flagged children changed decisions between waves more often in 1998, but not in 2011.
 
@@ -239,6 +242,8 @@ Against the worse fixed order, Concord needed 32% fewer queries (2011) and 25% f
 | 2011, fall K → grade 1 | 3,071 | 12.4% vs 9.4% | 1.13 (0.76–1.68) |
 
 Under the claim rule, the flag's value for predicting decision changes is **not supported**. We report it as dependent on the cohort.
+
+[Add per-group decision rates and raw teacher-minus-parent gaps from gate V6.]
 
 **Disagreement patterns** in the test sets:
 - consistent: 82% (2011) and 81% (1998);
@@ -263,11 +268,14 @@ Under the claim rule, the flag's value for predicting decision changes is **not 
 ### 4.1 Principal findings
 
 In two national cohorts, Concord:
-- never referred on evidence from a single setting;
-- ruled out safely without the teacher report;
-- reached confident decisions with fewer queries than either fixed informant order.
+- never referred with only one setting's form, as its rule requires;
+- agreed with its own full-data decision when the teacher report was withheld;
+- used slightly fewer scales than the better one-informant-first order, at the price of more contacts.
 
-The practical point is that the better order is not knowable in advance: it reversed between cohorts born 12 years apart. Concord inferred it from the reference population's covariance structure. A deployed system would do the same for each new population.
+Three results limit these findings.
+- **The first gate was inadequate.** It required two completed forms, not concern in two settings, so a strong report from one setting could be overridden by the other, or could produce a referral alone.
+- **The consensus depends on the reference cohort.** Equal loadings did not stop one informant dominating: the teacher alone explains 70% of decision-variable variance in the 2011 engine, and the parent alone 64% in the 1998 engine. The engines agreed on 66% of model-simulated children.
+- **Agreement is not safety.** G2 and G4 score the model against itself.
 
 ### 4.2 Relation to prior work
 
@@ -283,11 +291,13 @@ Observed parent–teacher correlations for matched scales were r = 0.11–0.28 (
 
 ### 4.3 Limitations
 
-- **Outcomes.** These are ratings and parent-reported medication, not clinical diagnoses; the ADHD diagnosis items are suppressed in the public files.
+- **Outcomes.** These are ratings and parent-reported medication, not clinical diagnoses; the ADHD diagnosis items are suppressed in the public files. The medication AUC comparison has overlapping intervals, no paired test and few cases.
+- **Inputs.** The engine takes ECLS-K scale scores, which clinics do not normally have. No crosswalk from a clinical instrument has been validated.
+- **Style factors.** Two 1998 parent style loadings are negative, so that factor is not a simple rating-style factor.
 - **Model.** A Gaussian model on ordinal scales. Rank normalisation helps, and the fit was acceptable but not excellent.
 - **Local misfit.** In 2011 the equal-weight constraint gives the primary self-control pair a consensus loading of only 0.13. The self-control consensus is then carried mainly by the teacher's inhibitory-control scale, and the model-implied parent–teacher correlation for that pair (≈ 0.02) understates the observed one (0.19).
 - **Granularity.** Queries were whole scales (short forms), not items.
-- **Order of the controller.** Under the Gaussian model, the controller's order does not depend on the answers.
+- **Order of the controller.** Under the Gaussian model, the controller's order does not depend on the answers, so it is one fixed list per cohort and availability pattern.
 - **Executive-function scores.** In 2011 they were not age-normed. They probably inflate the age gradient of the consensus, and they should be age-standardised in deployment.
 - **Sampling.** Sampling weights and school clustering were not modelled.
 - **Analysis history.** It was staged (v1 → v3.1). Each amendment was frozen before the data it was tested on were analysed, but the corrected G3 criterion and the single-setting rule are post hoc.
@@ -295,17 +305,13 @@ Observed parent–teacher correlations for matched scales were r = 0.11–0.28 (
 
 ### 4.4 Implications
 
-Concord fits wherever reports from several informants are already collected:
-- paediatric ADHD workups;
-- school-psychology referrals;
-- national school screening programmes (e.g. India's PRASHAST teacher checklists);
-- telehealth ADHD services, where evidence from two settings is a safeguard.
+If its gate and inputs are validated, Concord could fit where reports from several informants are already collected, such as paediatric ADHD workups and school-psychology referrals. It is not ready for any of these settings now, and use in referral decisions may be regulated.
 
 Its parameters fit in under 1 MB, so it can run offline on low-end devices.
 
 ## 5. Conclusion
 
-Choosing whom to ask, under a cross-setting decision gate, is a deployable improvement on the fixed-order, one-form-at-a-time practice of multi-informant assessment. It is safe with partial data and efficient regardless of which informant happens to be more informative.
+Per-child reconciliation of multi-informant reports is feasible, and it exposes disagreement that one-form-at-a-time scoring hides. Its value as a decision aid is not yet shown: the gain from ordering questions across informants is small, the model-based consensus depends on its reference cohort, and safety needs validation against independent outcomes.
 
 ---
 

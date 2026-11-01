@@ -2,6 +2,7 @@
 
 - **Version:** v1, 2026-11-01. Concord is a working name.
 - **Status:** the plan was frozen before any data were accessed. The frozen copy and its SHA-256 hash are in `outputs/frozen/`. Results go in §13 and deviations in §14, both appended later.
+- **Read §19 first.** It corrects the claim status in §17.4 and sets out v4. Earlier sections stay as written, for the record.
 - **Confidential:** this document contains patentable subject matter. Keep it private. No GitHub, arXiv, poster or talk until a provisional patent application is filed.
 - **Scope:** neurodevelopment only (ADHD, autism, developmental delay, learning disorders). It is an AI/ML product built on free, open, de-identified secondary data, with no human-subjects work.
 
@@ -668,3 +669,56 @@ A patent rating above 4 still needs an element that controls an instrument (§10
 - *ECLS-K 1998:* every ADHD and "activity" diagnosis item is suppressed. The first available item is ADHD medication: "taking Ritalin", spring of grade 5 (P6TKRTLN; 82 yes). Coding: −1 (no prescription medicine) and 2 count as no; −7, −8 and −9 count as missing.
 - *ECLS-K:2011:* P4MEDHD, as in v1.
 - In the 1998 file, birth year is a real calendar year, so no year resolution is needed.
+
+**2026-11-01 · v4 audit (no microdata used).** An audit of committed artefacts found that the v2 gate tests whether two forms were completed rather than whether two settings show concern, along with the other points in §19. The v4 gate thresholds below were chosen after seeing how the fitted parameters behave on constructed inputs and in model-world simulation, and before any v4 analysis of real children. The earlier runs by the repository's author did use these cohorts, so V1–V8 are not blind to the cohorts.
+
+## 19. Version 4: audit corrections and plan (frozen before any v4 analysis of real data)
+
+The full audit is in `REFINEMENT_v4.md`, reproducible with `pipeline.py audit-v4`.
+
+### 19.1 Corrections to §17.4
+
+| §17.4 claim | §17.4 status | Corrected status |
+|---|---|---|
+| Single-setting input never yields a referral | supported | True by construction: it is a rule in the code, not a finding |
+| Its rule-outs are safe | supported | Agreement with the model's own full-data decision only. Untested against an independent outcome (V1) |
+| Choosing whom to ask matches or beats the better fixed order | supported | Supported, at 4.0% and 1.2% fewer scales, with more informant contacts. The order is static per cohort |
+| Teacher-minus-parent recovers the relative-age effect | supported | 1998 yes. 2011 does not survive correction for two looks (0.0085 against 0.005). School clustering untested (V5) |
+| Certificate is calibrated and equitable across subgroups | supported | Flag rates are near 10% by construction, and noise passes the same test in most simulations. Equity untested (V6) |
+| Flag predicts decision instability | not supported | Unchanged |
+| New: decisions do not depend on the reference cohort | not stated | Not supported in the model world: 66% same decision (V4) |
+
+The ratings in §17.5 rested on those statuses and are withdrawn. `REFINEMENT_v4.md` gives a revised judgement.
+
+### 19.2 Gate v4 (`concord/engine_v4.py`)
+
+For each setting s in {parent, teacher}, C_s is the mean z over that setting's observed ABI scales, rescaled to unit variance under the fitted model's marginal covariance. Constants are fixed a priori: *elevated* is C_s ≥ Φ⁻¹(0.75), *high* is C_s ≥ Φ⁻¹(0.90), and the minimum is two human-rated ABI scales.
+
+- **refer:** P ≥ 0.80 and both settings elevated.
+- **rule_out** (displayed "No referral indicated for now"): P ≤ 0.02, no setting high, and at least two human-rated ABI scales.
+- **review:** both settings have ABI scales, and either P ≥ 0.80 without both elevated, or one setting is high while the other is not elevated. A rule-out or refer condition above takes precedence where it applies. A controller stops on review only once both settings' available ABI scales are in.
+- **indeterminate:** all available scales are in and none of the above holds.
+- **collect_more:** otherwise.
+
+The v2 model parameters are unchanged. The response-dependent controller (`simulate_v4`, policy `voi`) is not adopted unless V3 passes.
+
+### 19.3 Real-data gates (`concord/gates_v4.py`)
+
+**Setting.** Both ECLS-K cohorts, with the frozen v3 and v3.1 parameters and the existing splits. Evaluation uses the calibration and test sets with complete parent and teacher scales in spring kindergarten. Confidence intervals use a bootstrap of schools (1,000 resamples, seed 20261105). **Anchor outcome:** in spring of grade 1, a later teacher's composite is in their top decile (C_T ≥ Φ⁻¹(0.90) under the grade-1 model). Children with the same teacher ID in both waves are excluded from the anchor. Each gate must pass in both cohorts to support its claim. Every gate is run and reported.
+
+| Gate | Question | Pass criterion |
+|---|---|---|
+| **V1** | Are parent-only rule-outs safe against the anchor? | Upper 95% limit of the risk ratio, v4 parent-only rule-outs vs all children, below 0.75 |
+| **V2** | Does the new gate move the right children? | Children moved from v2 rule-out to review have a higher anchor rate than those kept as rule-out (risk ratio CI above 1), **and** children moved from v2 refer to review have a lower rate than those kept as refer (risk ratio CI below 1) |
+| **V3** | Is the adaptive controller worth adopting? | Against the better one-informant-first order, chosen on calibration and tested on test: `voi` with switch cost 2 uses fewer scales by more than 2 × SE, at most 0.5 more contacts, and an anchor rate in rule-outs at most 1 percentage point higher. Otherwise one-informant-first or the static order stays |
+| **V4** | Do the two engines agree on real children? | Same v4 decision in at least 85%, on shared scales, for both cohorts' children. Expected to fail; a failure means one reference per population and no claim of portability |
+| **V5** | Does relative age survive? | Teacher-minus-parent slope with school-clustered SE, one-sided p below 0.005 at either wave (two looks) |
+| **V6** | Are decisions comparable across subgroups? | In sex × race groups of at least 200: largest to smallest refer rate at most 2.0, and anchor rates in rule-outs within 5 percentage points. The raw teacher-minus-parent mean per group is reported |
+| **V7** | Descriptive | Complete-case share by race; decision shares weighted and unweighted |
+| **V8** | Descriptive | Loadings refitted per sex and race group; refit with non-negative style loadings |
+
+**Limits.** These gates use the same cohorts as earlier work, and the anchor is a rating and not a diagnosis. The Millennium Cohort Study or Fragile Families remains the independent test. No threshold changes after data are seen. A deviation goes in §14.
+
+### 19.4 Known product gap outside these gates
+
+Clinics do not have ECLS-K scale scores. No crosswalk from SNAP-IV, Vanderbilt or Conners exists, and building one needs a linking study. Until then the app is a demonstrator.

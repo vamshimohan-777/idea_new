@@ -7,28 +7,35 @@ Concord is a cross-informant reconciliation engine and offline product for neuro
 - shows where and how the informants disagree;
 - chooses the next question, **and which informant to ask**, that would most reduce decision uncertainty.
 
-## Status (2026-11-01)
+## Status (2026-11-01, branch `refine/v4-honest-audit`)
 
-The engine was validated on two US national cohorts (ECLS-K:2011, n = 18,174; ECLS-K 1998–99, n = 21,409) under pre-registered, SHA-256-frozen plans (`outputs/frozen/`).
+The engine was evaluated on two US national cohorts (ECLS-K:2011, n = 18,174; ECLS-K 1998–99, n = 21,409) under internally time-stamped, SHA-256-frozen plans (`outputs/frozen/`). Nothing has been externally registered.
+
+An audit corrected the earlier claims and found a defect in the old gate, which could rule out or refer on one setting's report alone. **Read [REFINEMENT_v4.md](REFINEMENT_v4.md) first.** The new gate is built and tested, but it has **not yet been run on real data**.
 
 | Claim | Status |
 |---|---|
-| Never refers from one setting; single-setting rule-outs are safe | supported in both cohorts |
-| Choosing whom to ask matches or beats the better fixed informant order (which differs between cohorts) | supported in both cohorts |
-| The teacher-minus-parent component recovers the relative-age effect | supported (one 2011 test failed; its pre-registered replication passed) |
-| The consistency flag is calibrated in every subgroup | supported |
-| The flag predicts later decision changes | not supported, so removed from the claims |
+| A referral needs concern in both settings (new gate) | by design; effect on real outcomes untested |
+| Rule-outs are safe against an independent outcome | untested (gate V1) |
+| Rule-outs agree with the model's own full-data decision | supported, but circular |
+| The joint order beats the better one-informant-first order | supported, by 4.0% and 1.2% of scales, with more informant contacts |
+| The teacher-minus-parent component tracks relative age | 1998 yes; 2011 not after correcting for two looks |
+| The flag rate is near 10% in every subgroup | true by construction; says nothing about equity |
+| The flag predicts later decision changes | not supported |
+| Decisions do not depend on the reference cohort | not supported in the model world (66% same decision) |
 
-Ratings (novelty / Q1 / patent): **4.5 / 4 / 4 (US)**. See `CONCORD_research_proposal.md` §17–§18.
+The earlier ratings of 4.5 / 4 / 4 are withdrawn. See `REFINEMENT_v4.md`.
 
 ## Repository map
 
 | Path | Contents |
 |---|---|
-| `CONCORD_research_proposal.md` | Design, every frozen plan (v1–v3.1), results, deviations log, ratings |
+| `REFINEMENT_v4.md` | The audit: what holds, what does not, and what to do next |
+| `CONCORD_research_proposal.md` | Design, every frozen plan (v1–v4), results, deviations log |
 | `RUNBOOK.md` | How to download the data and rerun every stage |
-| `concord/` | Python pipeline: extraction, the v1/v2 engines, gates, export, app build, figures |
-| `app/` | The product. `app/dist/concord.html` is a single offline file of 287 KB. See `app/README.md` |
+| `concord/` | Python pipeline: extraction, the v1/v2/v4 engines, gates, audit, export, app build, figures |
+| `tests/` | v4 tests: `python -m unittest discover -s tests` |
+| `app/` | The product. `app/dist/concord.html` is a single offline file of 295 KB. See `app/README.md` |
 | `drafts/` | Provisional patent specification, Q1 manuscript draft, figures (`drafts/figures/`) |
 | `outputs/` | Frozen plans with hashes, gate results, fitted models, compiled report |
 | `examples/` | Example cases built from training percentiles (not real children) |
@@ -41,6 +48,14 @@ To check the JavaScript engine against the Python reference:
 ```bash
 node app/tests/run-parity.js
 ```
+```bash
+node app/tests/run-parity-v4.js
+```
+
+To reproduce the audit, which needs no microdata:
+```bash
+python -I concord/pipeline.py audit-v4
+```
 
 To reproduce the analysis, follow `RUNBOOK.md`. It needs Python 3.11 with numpy, scipy, pandas and pyarrow, plus the free NCES public-use files (not stored here).
 
@@ -50,6 +65,9 @@ The analysis uses only de-identified NCES public-use files, freely downloadable 
 
 ## Still to do (owner)
 
-1. A professional prior-art search, then a provisional patent filing using `drafts/provisional_patent_concord.md`.
-2. An embargoed OSF registration of the frozen plans.
-3. Complete the authors, funding and ethics wording in `drafts/manuscript_concord.md`; submit only after the patent is filed.
+1. Run the real-data gates (`RUNBOOK.md`, v4). They decide whether the new gate stands.
+2. Validate a crosswalk from an instrument clinics actually use. Until then the app is a demonstrator.
+3. Take regulatory advice before any real use.
+4. A professional prior-art search and an inventorship review, then a provisional filing using `drafts/provisional_patent_concord.md`.
+5. An OSF registration of the v4 plan before its gates run. Earlier plans can only be filed as retrospective.
+6. Complete the authors, funding and ethics wording in `drafts/manuscript_concord.md`; submit only after the patent is filed.

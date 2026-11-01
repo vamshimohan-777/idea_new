@@ -1,0 +1,145 @@
+# Concord v4 refinement: audit report
+
+> **Confidential**, like the rest of this repository. Branch `refine/v4-honest-audit`, 2026-11-01.
+> Reproduce every number here with `python -I concord/pipeline.py audit-v4`. It uses committed files only and writes [outputs/v4/audit.json](outputs/v4/audit.json).
+
+## Bottom line
+
+The idea has real substance, but the repository's claims were stronger than its evidence, and the audit found a safety defect in the shipped decision rule.
+
+- **The defect.** The "two-setting" gate checks that two forms were filled in, not that two settings show concern. Given a teacher report at the 99th percentile on every scale and a parent report at the 16th, the shipped 1998 engine outputs a rule-out. Given a teacher at the 16th and a parent at the 98th, it outputs a referral. These are constructed inputs; how many real children fall in such patterns is what gate V2 measures.
+- **The fix.** A new gate (v4) is built, tested and in the app. Those patterns now go to clinician review.
+- **What is not done.** No real-data result in this report is new. The NCES microdata (about 750 MB) are not on this machine, and this branch did not download them. The real-data gates are written, frozen and tested on synthetic data, and have **not been run**. Whether the new gate helps real children is unknown.
+
+## What was tested, and how far to trust it
+
+| Evidence type | Meaning | Used for |
+|---|---|---|
+| **Direct** | Arithmetic or inspection of committed gate results and code | Sections 1, 3, 4, 5 |
+| **Engine behaviour** | The shipped parameters given a chosen input. This is what the product would really output | Sections 1, 2 |
+| **Model world** | Synthetic children drawn from the fitted model. It shows how the engine behaves if its model is right, so it is optimistic and is **not evidence about real children** | Sections 2, 6, 7 |
+
+As a check on the model world, it reproduces the real test-set query counts under the old gate: 5.66 vs 5.74 (2011) and 5.04 vs 4.86 (1998). That one metric matching does not validate the rest.
+
+## Findings
+
+### 1. The gate did not implement what it claimed (engine behaviour)
+
+"z" is the score on each informant's scales, where higher means more problems. All parent and teacher rating scales are set to the value shown.
+
+| Teacher | Parent | 1998 engine, old gate | 2011 engine, old gate | New gate, both engines |
+|---|---|---|---|---|
+| 99th percentile (z = 2.33) | 16th (z = −1) | **rule out**, P = 0.000 | collect more, P = 0.32 | review |
+| 16th (z = −1) | 98th (z = 2) | **refer**, P = 0.94 | **rule out**, P = 0.003 | review |
+| 16th (z = −1) | 99th (z = 2.33) | **refer**, P = 0.99 | **rule out**, P = 0.005 | review |
+| 50th (z = 0) | 98th (z = 2) | **refer**, P = 0.98 | collect more, P = 0.04 | review |
+| 98th (z = 2) | 98th (z = 2) | refer, P = 0.999 | collect more, P = 0.61 | refer (1998); collect more (2011) |
+
+DSM-5 criterion C asks for symptoms in two settings. The old gate could refer on a below-average report from one of them, which is the situation the product says it prevents. These inputs are deliberately extreme, to show what the rule permits. In the model world about 7–8% of children land in the new review state.
+
+### 2. The two engines do not agree with each other (engine behaviour, model world)
+
+The app offers both engines as interchangeable references. The table row above with the same scores and opposite decisions shows they are not.
+
+| Model-world children, shared rating scales only | From the 2011 model | From the 1998 model |
+|---|---|---|
+| Correlation of the two referral probabilities | 0.55 | 0.54 |
+| Same decision (old gate) | 66% | 66% |
+| Referred by both, as a share of referred by either | 7% | 4% |
+
+The cause shows up directly. The design says neither informant may define the consensus, yet each engine leans heavily on one of them:
+
+| Share of decision-variable variance explained | 2011 engine | 1998 engine |
+|---|---|---|
+| Teacher alone | **70%** (36% with primary scales only) | 30% |
+| Parent alone | 20% | **64%** |
+
+Two of the 1998 parent "style" loadings are also negative (learning −0.24, social −0.28), so that factor is not the "rates everything higher" style factor the drafts describe.
+
+The app now shows the other engine's decision next to the result, so this is visible for each child.
+
+### 3. "Choosing whom to ask" is a much smaller effect than the headline (direct)
+
+| | 2011 | 1998 |
+|---|---|---|
+| Saving against the **worse** fixed order (the headline) | 32% | 25% |
+| Saving against the **better** fixed order | **4.0%** | **1.2%** |
+| Informant contacts if the whole order is used | 9 (`TTTTPDPTDPTTPP`) | 4 (`PPPPTPTTTT`) |
+
+- **The order is not per-child.** `query_order` never sees a child's answers, so Concord's "choice" is one fixed list per cohort and availability pattern. The proposal says this in §4.6; the abstract, patent summary and app implied otherwise.
+- **"Cannot be known in advance" was wrong.** Concord learns its order from the training data, and the same data reveal which informant to ask first. The 25–32% figure compares against an arm nobody would choose.
+- **The reversal between cohorts is partly about instruments.** The 2011 cohort has two extra teacher scales and device tasks. With primary scales only, the teacher's share drops from 70% to 36%. The flip weakens but survives (36% vs 20% in 2011, 30% vs 64% in 1998), so it is not purely an instrument artefact. Masking scales does not refit the model, so this is indicative.
+- **Contacts were not counted.** Going back to a teacher is not free. In the model world, the joint order saves 0.13 scales in 2011 against teacher-first but costs 2.1 more contacts. Asking one informant fully and then the other is probably the better default in practice. V3 tests this on real data.
+
+### 4. Three "supported" safety and fairness claims are weaker than stated (direct)
+
+- **"Safe" means agreeing with itself.** G2 and G4 score the model against its own decision on more of the same data. No independent outcome is involved. Always ruling out would already score 94% agreement in both cohorts, because 94% of children are not referred. The exact 95% interval on unsafe rule-outs is 0.02–4.0% (1 of 136) and 0–1.8% (0 of 200).
+- **"Calibrated" is close to automatic.** Mondrian conformal equalises flag rates per group by design. In simulation, a statistic of pure noise passes the same G5b test 76% (2011) and 68% (1998) of the time, using the real group and calibration sizes. So G5b checks the implementation, and "equitable" (§17.4) was not earned. Equalising the flag can also hide real differences between groups in how much teachers and parents disagree. V6 reports them directly.
+- **"Never refers from one setting" is hard-coded.** It is a rule the code enforces, so it cannot fail. It should not be listed alongside empirical results.
+
+### 5. Statistics and process (direct)
+
+- **Relative age.** With two looks per cohort, the corrected threshold is p < 0.005. The 1998 result survives (6 × 10⁻⁵). The 2011 result does not (best p = 0.0085), and its consensus slope (+0.044) is eight times its teacher-minus-parent slope (+0.0055). The rule that counted it as "supported" was written after the failure was seen.
+- **School clustering.** Standard errors treat classmates as independent. The 2011 file layout lists school IDs (`S2_ID`), and the 1998 file is expected to, but they were never extracted. V5 reruns this with schools resampled.
+- **Later ADHD medication.** AUC 0.78 vs 0.75 has overlapping intervals, no paired test and 72 cases. In 1998 the ordering reverses (Concord 0.68, teacher 0.76, 27 cases). The patent's "predicted better than either informant" is not supported.
+- **"Pre-registered."** Nothing has been registered. The freezes are self-hosted hashes made within 97 minutes on one day, and v3.1 came 4.5 minutes after v3. The git history does not attest them. An OSF filing now would be retrospective and must say so. The drafts now say "time-stamped internal plans".
+- **Model fit.** 1998 is outside common cutoffs (RMSEA 0.086, SRMR 0.096), and 2011 is marginal (CFI 0.939, RMSEA 0.082).
+- **Complete cases and weights.** 36% of 2011 children and 21% of 1998 children are dropped, and sampling weights are unused, so "nationally representative" does not carry over to these estimates. V7 describes the effect.
+
+### 6. Most children get no useful answer, and many get one too fast
+
+- **A single question could end the assessment (direct, up to rank ties).** Under the old gate, one answer below about z = −0.41 on the first 2011 scale ended the session. That is about **34%** of children (2011) and **20%** (1998), on one informant's single scale. The new gate needs at least two rated attention or behaviour scales.
+- **Exhausted and undecided (direct).** With every scale answered, 36% (2011) and 38% (1998) of test children still had no confident decision. The old app called this "collect more" with nothing left to collect. The new state says so plainly.
+- **Referral sensitivity (model world).** Of children truly above the threshold, the old gate confidently refers 24% (2011) and 18% (1998), and rules out 6% and 5%. Precision is high (87–90%) but most high-need children are not referred outright.
+
+### 7. The new controller is not a clear win (model world)
+
+I built a controller whose next question depends on the answers, which the proposal left as future work (§4.6). All arms use the new gate. Numbers are means over 20,000 synthetic children per engine.
+
+| | 2011 static | 2011 teacher-first | 2011 adaptive, switch cost 2 | 1998 static | 1998 parent-first | 1998 adaptive, switch cost 2 |
+|---|---|---|---|---|---|---|
+| Scales asked | 6.76 | 6.89 | **6.16** | 5.20 | 5.24 | 5.17 |
+| Informant contacts | 3.79 | **1.68** | 2.92 | 2.17 | **1.42** | 2.13 |
+| Truly high children ruled out | 3.4% | **3.2%** | 5.8% | 4.8% | 4.8% | 5.0% |
+| Referral precision | 91% | 91% | 88% | 88% | 88% | 84% |
+
+In 2011 it saves 0.73 scales (SE 0.02), but it gets there by stopping earlier: more truly high children are ruled out and contacts rise. In 1998 the saving is 0.08 scales, which is negligible. So it is **not shipped**. It stays in `engine_v4.py`, and V3 decides on real data.
+
+The new gate has costs of its own. In the model world it asks about one more scale in 2011 (6.76 vs 5.66) and 0.16 more in 1998. Referral sensitivity falls from 24% to 17% (2011) and from 18% to 16.5% (1998), while truly high children ruled out falls from 6.2% to 3.4% and from 5.4% to 4.8%. About 7–8% of children go to review. Whether that trade is right is a clinical judgement, and V2 supplies the evidence for it.
+
+## What changed on this branch
+
+| Area | Change |
+|---|---|
+| [concord/engine_v4.py](concord/engine_v4.py) | New gate with `review` and `indeterminate` states, setting composites, adaptive controller. v2 parameters reused and unchanged |
+| [concord/audit_v4.py](concord/audit_v4.py) | This audit, with no microdata needed |
+| [concord/gates_v4.py](concord/gates_v4.py) | Frozen real-data gates V1–V8 with school-clustered inference. **Not yet run on real data** |
+| [app/](app/) | Shows the new gate, a second-engine check, informant contacts in the replay, and honest claims. "Rule out" became "No referral indicated for now". The old `decision` field stays for parity |
+| [tests/test_v4.py](tests/test_v4.py), [app/tests/run-parity-v4.js](app/tests/run-parity-v4.js) | Gate rules, frozen-simulator equivalence, end-to-end gates on a synthetic frame, document numbers, frozen hashes, JS/Python parity |
+| [drafts/](drafts/) | Manuscript and patent corrected to match this report |
+| [CONCORD_research_proposal.md](CONCORD_research_proposal.md) §19 | The v4 plan, frozen as `outputs/frozen/plan_freeze_v4.json` before any v4 analysis of real data |
+| `extract.py`, `extract_1998.py` | Also pull school and teacher IDs and a weight. `engine_v2.fit_model_v2` gains an optional `style_lower`; its default keeps old behaviour |
+
+Earlier frozen plans and results were not changed. Their hashes still verify.
+
+## Ratings
+
+The repository's 4.5 / 4 / 4 (novelty / Q1 / patent) rested on the claims above. My judgement, which is an opinion and not a measurement:
+
+| Level | Novelty | Q1 | Patent (US) |
+|---|---|---|---|
+| Now | 3.5 | 2.5 | 2.5–3 |
+| If V1 and V2 pass on real data | 3.5–4 | 3–3.5 | 3–3.5 |
+| Plus an independent cohort (Millennium Cohort Study) | 4 | 4 | 3.5 |
+
+- **Novelty.** The maths is a known factor model and the order is static. The defensible new parts are the per-child evidence gate and the product integration.
+- **Patent.** The inventive-step effect shrinks to 1–4% against the realistic comparator, and contacts go up. The evidence gate is a candidate new claim, but an examiner may call it an obvious application of DSM logic. Counsel should judge this and should also review inventorship, because parts of these drafts were machine-generated.
+
+## What should happen next, in order
+
+1. **Run the real-data gates.** Download the NCES files per [RUNBOOK.md](RUNBOOK.md), then `extract`, `extract-1998` and `gates-v4`. V1 and V2 decide whether the new gate stands.
+2. **Fix the inputs.** Clinics do not have ECLS-K scale scores. Without a crosswalk from a usable instrument (SNAP-IV is public domain; Vanderbilt and Conners are what clinics use), this is a demonstrator and not a product. This is the largest gap between the repository and a real tool, and it needs a linking study.
+3. **Address the engine split.** If V4 fails as expected, choose one reference per population and stop presenting both as equivalents.
+4. **Get an independent cohort and a clinical anchor.** All outcomes so far are ratings or parent-reported medication.
+5. **Take regulatory advice before any real use.** A tool that recommends referral for children may count as a medical device. Nothing in the repository addresses this.
+6. **Hold the filing and the paper** until steps 1 and 2 are clearer. The earlier drafts would have put the 25–32% figure and the "safe" claims on record.
