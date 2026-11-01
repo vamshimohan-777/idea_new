@@ -834,3 +834,31 @@ Gates ran on commit `32eb6bb`, with the plan frozen and pushed first. Numbers ar
 | **X4**, same decision as a model trained on the target | **Pass**: 95.5% | **Pass**: 95.7% |
 
 Every gate passed in both directions. §21.4's limits apply. Prior art for "and" and "or" informant rules exists in the research literature; `REFINEMENT_v4.md` gives the revised ratings.
+
+## 22. Version 7 plan: benchmark against simple rules (frozen before any v7 outcome was computed)
+
+### 22.1 Why
+
+No earlier gate asked whether the reconciled index beats simple combinations of the same ratings. Reviewers and examiners will ask, and "and" and "or" informant rules are published. This test decides how much of the claimed novelty is earned.
+
+### 22.2 Method (`concord/gates_v7.py`)
+
+The setting is that of §21: train on one cohort, test on the other's calibration and test children, in both directions. Intervals resample schools (1,000 resamples, seed 20261109).
+
+**Concord score:** posterior mean of the decision variable from the ten-scale model.
+
+**Baselines,** all from the same source model's setting composites unless stated: `mean_both` (mean of C_P and C_T); `and_rule` (minimum); `or_rule` (maximum); `parent_only`; `teacher_only`; `logistic` (a logistic regression on the ten scales, fitted on the source cohort's training children to predict that anchor, which Concord never sees).
+
+**Anchors:** teacher, parent, academic and grade 5 teacher (§20.2). **Metrics:** AUC, and capture (share of anchor-positive children among the top 10% of scores). A win or a loss is a paired difference beyond 2 × SE.
+
+### 22.3 Gates
+
+Each must pass in both directions.
+
+| Gate | Question | Pass criterion |
+|---|---|---|
+| **Y1** | Does Concord beat the simple average? | AUC win over `mean_both` on at least 3 of 4 anchors |
+| **Y2** | Does it hold up against a supervised baseline that learns the outcome? | AUC loss to `logistic` on at most 1 of 4 anchors |
+| **Y3** | Does it find more later-high children? | Capture win over each of `mean_both`, `and_rule` and `or_rule` on at least 3 of 4 anchors |
+
+If Y1 and Y3 fail, the honest conclusion is that simple rules do as well on these outcomes, and the value of the engine is limited to what they cannot provide, such as handling missing informants and showing where reports disagree. The ratings and claims would then fall, not rise.

@@ -20,6 +20,7 @@ STAGES = {
     "posthoc-v4": "concord.posthoc_v4",
     "gates-v5": "concord.gates_v5",
     "gates-v6": "concord.gates_v6",
+    "gates-v7": "concord.gates_v7",
     "export-app": "concord.export_app",
     "build-app": "concord.build_app",
     "figures": "concord.figures",

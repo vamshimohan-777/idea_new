@@ -62,6 +62,25 @@ class RunsEndToEnd(unittest.TestCase):
             self.assertTrue((Path(td) / "summary.json").exists())
 
 
+class BenchmarkRuns(unittest.TestCase):
+    def test_capture_counts_positives_in_top_decile(self):
+        from concord import gates_v7 as G7
+        s = np.arange(100.0)
+        y = np.zeros(100)
+        y[[95, 96, 10, 11]] = 1
+        self.assertEqual(G7.capture_top_decile(s, y), 0.5)
+
+    def test_v7_runs_on_synthetic_frames(self):
+        from concord import gates_v7 as G7
+        rng = np.random.default_rng(7)
+        frames = {n: extend(synth_frame(n, 5000, rng), n, rng) for n in ("ecls2011", "ecls1998")}
+        with tempfile.TemporaryDirectory() as td:
+            res = G7.main(frames=frames, n_boot=10, out=Path(td))
+            for d in res["directions"].values():
+                self.assertIn("logistic", d["wins_auc_vs"])
+                self.assertIn("Y1", d)
+
+
 class CrossCohortRuns(unittest.TestCase):
     def test_v6_runs_and_trains_only_on_the_source(self):
         from concord import gates_v6 as G6
