@@ -385,6 +385,11 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = E; } els
     return dec;
   };
 
+  // the better one-informant-first order for this reference cohort (V3: joint orders cost too many contacts)
+  Engine.prototype.defaultPolicy = function () {
+    return { ecls2011: "teacher_first", ecls1998: "parent_first" }[this.b.id] || "concord";
+  };
+
   Engine.prototype.gateFromZ = function (z) {
     var post = this.posterior(z), rp = this.referProb(post), cp = this.settingComposite(z, "P"), ct = this.settingComposite(z, "T");
     var abi = this.abiScales("P").concat(this.abiScales("T")), n = abi.filter(function (j) { return z[j] === z[j]; }).length;
@@ -444,9 +449,9 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = E; } els
     if (gate.decision === "refer" || gate.decision === "rule_out") res.nextV4 = null;
     else if (gate.decision === "review") {
       var mask = new Array(this.J).fill(false); gate.abiRemaining.forEach(function (j) { mask[j] = true; });
-      res.nextV4 = this.bestQuery(observed, mask, "concord");
+      res.nextV4 = this.bestQuery(observed, mask, this.defaultPolicy());
     } else {
-      res.nextV4 = this.bestQuery(observed, new Array(this.J).fill(true), "concord");
+      res.nextV4 = this.bestQuery(observed, new Array(this.J).fill(true), this.defaultPolicy());
       if (!res.nextV4) gate.decision = "indeterminate";
     }
     res.gate = gate;

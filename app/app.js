@@ -4,7 +4,7 @@
   var ENGINES = window.CONCORD_ENGINES, CE = window.ConcordEngine;
   var NICE = { ATT: "Attention", SC: "Self-control", SOC: "Social", EXT: "Externalizing", INT: "Internalizing" };
   var WHO = { P: "Parent", T: "Teacher", D: "Device task" };
-  var POLICY = { concord: "Concord (chooses whom to ask)", parent_first: "Fixed order: parent first", teacher_first: "Fixed order: teacher first" };
+  var POLICY = { concord: "Joint order across informants", parent_first: "Fixed order: parent first", teacher_first: "Fixed order: teacher first" };
   var DEC = {
     refer: "Refer for evaluation",
     rule_out: "No referral indicated for now",
@@ -168,7 +168,7 @@
       h("div", { class: "verdict", text: DEC[gate.decision] }),
       h("div", { text: "P(refer) = " + res.p.toFixed(3) + " · parent report: " + level(gate.cp) + " · teacher report: " + level(gate.ct) }),
       h("p", { class: "hint", text: why }), gauge(res.p),
-      h("p", { class: "hint", text: "Research prototype. This gate has not yet been tested against real outcomes." })
+      h("p", { class: "hint", text: "Research prototype, not for clinical use. Tested only against a later teacher's rating, not a diagnosis. Decisions differ across subgroups in ways not yet explained." })
     ]);
     box.appendChild(banner);
     var second = secondOpinion(res);
@@ -346,8 +346,8 @@
     $("guidedStep").innerHTML = "";
     $("guidedSide").innerHTML = "";
     $("guidedSide").appendChild(h("div", { class: "card" }, [h("h2", { text: "How it decides whom to ask" }),
-      h("p", { text: "Scales from the same informant share that informant's rating style, so their information overlaps. Concord ranks every scale of every informant by how much it would reduce uncertainty about the decision, then asks the best one. The ranking is fixed for each reference cohort: it does not change with the answers, only with which forms are available." }),
-      h("p", { class: "hint", text: "In validation, Concord used 4% (2011) and 1% (1998) fewer scales than asking one informant fully and then the other, starting with the better informant for that cohort. It also goes back and forth between informants more often, which those counts do not charge for." })]));
+      h("p", { text: "Concord asks the informant who tells it most for this reference cohort first, and goes to the other only if needed. Within an informant it asks the scale that most reduces uncertainty about the decision. The order is fixed for each reference cohort: it does not change with the answers, only with which forms are available." }),
+      h("p", { class: "hint", text: "On real data, mixing informants saved 2.2% (2011) and 0.9% (1998) of scales, for 2.15 and 0.71 more contacts per child. That did not justify the extra contacts, so one informant goes first. Replay compares the orders." })]));
   }
   function startGuided() {
     var J = S.eng.J;
@@ -359,7 +359,7 @@
     return S.eng.assess(G.vals.map(function (v) { return v === null ? NaN : v; }), S.sex, S.race);
   }
   function stepGuided() {
-    var G = S.guided, q = S.eng.bestQuery(G.observed, G.available, "concord");
+    var G = S.guided, q = S.eng.bestQuery(G.observed, G.available, S.eng.defaultPolicy());
     var box = $("guidedStep"); box.innerHTML = "";
     if (!q || G.done) { finishGuided(!q); return; }
     var s = scales()[q.j];
@@ -427,8 +427,8 @@
     box.appendChild(h("div", { class: "card" }, [h("h2", { text: "Replay of the current case" }),
       h("p", { class: "hint", text: "Each policy asks scales one at a time, using this case's scores as the answers, until the gate is met. Contacts counts how many times the session has to go to a different informant." }),
       h("table", {}, [h("thead", {}, [h("tr", {}, [h("th", { text: "Policy" }), h("th", { text: "Questions" }), h("th", { text: "Contacts" }), h("th", { text: "Decision" })])]), h("tbody", {}, rows)])]));
-    var sim = S.eng.simulateV4(z, "concord");
-    side.appendChild(h("div", { class: "card" }, [h("h2", { text: "Concord's question order" }),
+    var sim = S.eng.simulateV4(z, S.eng.defaultPolicy());
+    side.appendChild(h("div", { class: "card" }, [h("h2", { text: "Default question order: " + POLICY[S.eng.defaultPolicy()] }),
       h("ol", { class: "history" }, sim.order.map(function (j, t) {
         var s = scales()[j];
         return h("li", { text: WHO[s.informant] + " · " + s.label + (t + 1 === sim.used ? "  ← decision reached" : t + 1 > sim.used ? " (not needed)" : "") });
@@ -439,7 +439,7 @@
   function makeRequest() {
     var who = $("reqWho").value, which = $("reqWhich").value, idx = [];
     if (which === "next") {
-      var nx = S.last && S.last.next;
+      var nx = S.last && S.last.nextV4;
       if (!nx) { $("reqCode").value = ""; $("reqCode").placeholder = "No next question: the current decision is already confident. Choose 'All'."; return; }
       who = scales()[nx.j].informant; idx = [nx.j]; $("reqWho").value = who === "D" ? "T" : who;
     } else scales().forEach(function (s, j) { if (s.informant === who) idx.push(j); });
@@ -515,20 +515,20 @@
           h("tr", {}, [h("th", { text: "Later ADHD medication (descriptive)" }), h("td", { text: "AUC: Concord " + a.concord_all.toFixed(2) + ", parent only " + a.parent_only.toFixed(2) + ", teacher only " + a.teacher_only.toFixed(2) + ". " + v.adhd_positives + " cases." })])
         ])])]),
         h("div", { class: "card" }, [h("h2", { text: "Claims, across both reference cohorts" }), h("table", {}, [h("tbody", {}, [
-          ["No referral unless both settings show concern (current gate)", "by design; outcomes untested", "status-no"],
-          ["Rule-outs are safe against a later, independent outcome", "untested", "status-no"],
-          ["Rule-outs agree with this model's own full-data decision", "supported, but circular", "status-ok"],
-          ["Joint order beats the better one-informant-first order", "by 4% and 1% of scales", "status-ok"],
+          ["Current gate moves the right children, on a later teacher's rating", "supported in both", "status-ok"],
+          ["Parent-only rule-outs are lower-risk on that rating", "supported, but not \"safe\"", "status-ok"],
+          ["Decisions are comparable across subgroups", "not supported", "status-no"],
+          ["Decisions do not depend on the reference cohort", "not supported (63–64% same)", "status-no"],
+          ["Mixing informants is worth its extra contacts", "not supported", "status-no"],
           ["Teacher-minus-parent gradient with relative age", "1998 yes; 2011 not after correction", "status-no"],
           ["Flag rate is 10% in each sex × group subgroup", "true by construction", "status-ok"],
-          ["Flag predicts later decision changes", "not supported", "status-no"],
-          ["Decisions do not depend on the reference cohort", "not supported", "status-no"]
+          ["Flag predicts later decision changes", "not supported", "status-no"]
         ].map(function (c) { return h("tr", {}, [h("td", { text: c[0] }), h("td", { class: c[2], text: c[1] })]); }))])]),
         h("div", { class: "card" }, [h("h2", { text: "Limitations" }), h("ul", {}, [
           h("li", { text: "The outcomes are ratings and parent-reported medication, not clinical diagnoses." }),
           h("li", { text: "A Gaussian model on ordinal scales. Queries are whole scales, not items." }),
           h("li", { text: "Input scores are on the ECLS-K scales, which clinics do not normally have. No crosswalk from Vanderbilt, SNAP-IV or Conners has been validated." }),
-          h("li", { text: "The validation numbers on this page come from the earlier gate. The current gate awaits its real-data run (proposal §19)." }),
+          h("li", { text: "The per-cohort validation table on this page reports the earlier gate. The claims table reports the current gate (proposal §19.6). In 1998, parent-only rule-outs still held 35.5% of children a later teacher rated in the top decile." }),
           h("li", { text: "In the 2011 engine, device-task scores are raw (not age-normed)." }),
           h("li", { text: "Validated only on US kindergartners (cohorts from 1998–99 and 2010–11)." })])])
       ])

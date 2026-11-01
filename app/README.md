@@ -38,7 +38,7 @@ Both engines were fitted on NCES public-use data under internally hashed plans; 
 
 ## Decisions
 
-The app shows gate v4 (`concord/engine_v4.py`). It has **not yet been tested against real outcomes**.
+The app shows gate v4 (`concord/engine_v4.py`). It passed its frozen tests against a later teacher's rating, but not against a diagnosis, and its subgroup and engine-agreement tests failed. See `REFINEMENT_v4.md`. Guided sessions ask the better informant for each reference cohort first, as the real-data result on contacts implies.
 
 | State | Meaning |
 |---|---|
