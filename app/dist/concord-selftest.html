@@ -126,6 +126,7 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = E; } els
     for (var i = 0; i < this.L; i++) for (var k = 0; k < this.L; k++) {
       P0[i][k] = (i < this.K && k < this.K) ? bundle.Phi[i][k] : (i === k ? 1 : 0);
     }
+    this.P0 = P0;
     this.P0inv = inv(P0);
     this.w = new Array(this.L).fill(0);
     bundle.abi_constructs.forEach(function (c) { self.w[self.C.indexOf(c)] = 1 / bundle.abi_constructs.length; });
@@ -343,6 +344,83 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = E; } els
     return out;
   };
 
+  // ---------- gate v4 (port of concord/engine_v4.py): concern must show in both settings ----------
+  var Z_ELEVATED = normPpf(0.75), Z_HIGH = normPpf(0.90), MIN_ABI_SCALES = 2;
+
+  Engine.prototype.abiScales = function (informant) {
+    var abi = this.b.abi_constructs, out = [];
+    this.scales.forEach(function (s, j) { if (s.informant === informant && abi.indexOf(s.construct) >= 0) out.push(j); });
+    return out;
+  };
+
+  Engine.prototype.marginalCov = function () {
+    if (this._sig) return this._sig;
+    var J = this.J, L = this.L, Lam = this.Lam, P0 = this.P0, Psi = this.b.Psi, S = zeros(J, J);
+    for (var a = 0; a < J; a++) for (var b = 0; b < J; b++) {
+      var s = Psi[a][b];
+      for (var p = 0; p < L; p++) { if (Lam[a][p] === 0) continue; for (var q = 0; q < L; q++) s += Lam[a][p] * P0[p][q] * Lam[b][q]; }
+      S[a][b] = s;
+    }
+    return (this._sig = S);
+  };
+
+  // mean z over a setting's observed ABI scales, rescaled to unit reference variance; NaN if none observed
+  Engine.prototype.settingComposite = function (z, informant) {
+    var sel = this.abiScales(informant).filter(function (j) { return z[j] === z[j]; });
+    if (!sel.length) return NaN;
+    var Sig = this.marginalCov(), v = 0, m = 0;
+    sel.forEach(function (a) { m += z[a]; sel.forEach(function (b) { v += Sig[a][b]; }); });
+    return (m / sel.length) / (Math.sqrt(v) / sel.length);
+  };
+
+  Engine.prototype.gateV4 = function (p, cp, ct, nAbi) {
+    var two = cp === cp && ct === ct;
+    var bothElevated = two && cp >= Z_ELEVATED && ct >= Z_ELEVATED;
+    var high = cp >= Z_HIGH || ct >= Z_HIGH;   // comparisons with NaN are false
+    var otherLow = two && Math.min(cp, ct) < Z_ELEVATED;
+    var dec = "collect_more";
+    if (two && ((p >= this.pRefer && !bothElevated) || (high && otherLow))) dec = "review";
+    if (p >= this.pRefer && bothElevated) dec = "refer";
+    if (p <= this.pRule && !high && nAbi >= MIN_ABI_SCALES) dec = "rule_out";
+    return dec;
+  };
+
+  Engine.prototype.gateFromZ = function (z) {
+    var post = this.posterior(z), rp = this.referProb(post), cp = this.settingComposite(z, "P"), ct = this.settingComposite(z, "T");
+    var abi = this.abiScales("P").concat(this.abiScales("T")), n = abi.filter(function (j) { return z[j] === z[j]; }).length;
+    return { p: rp.p, cp: cp, ct: ct, nAbi: n, decision: this.gateV4(rp.p, cp, ct, n), abiRemaining: abi.filter(function (j) { return z[j] !== z[j]; }) };
+  };
+
+  // the same scores read by another reference engine, on the primary scales the two share
+  Engine.prototype.crosswalkZ = function (z, other) {
+    var out = new Array(other.J).fill(NaN), self = this;
+    other.scales.forEach(function (s, j) {
+      if (s.role !== "primary" || s.informant === "D") return;
+      self.scales.forEach(function (t, i) { if (t.role === "primary" && t.informant === s.informant && t.construct === s.construct) out[j] = z[i]; });
+    });
+    return out;
+  };
+
+  // replay a session under gate v4, with the frozen answer-independent orders
+  Engine.prototype.simulateV4 = function (z, policy) {
+    var available = z.map(function (v) { return v === v; }), order = this.queryOrder(available, policy);
+    var zz = new Array(this.J).fill(NaN), rounds = 0, last = null, g = null, self = this;
+    var abiAvail = this.abiScales("P").concat(this.abiScales("T")).filter(function (j) { return available[j]; });
+    for (var t = 0; t < order.length; t++) {
+      var inf = self.scales[order[t]].informant;
+      if (inf !== last) rounds++;
+      last = inf;
+      zz[order[t]] = z[order[t]];
+      g = this.gateFromZ(zz);
+      var abiDone = abiAvail.every(function (j) { return zz[j] === zz[j]; });
+      if (g.decision === "refer" || g.decision === "rule_out" || (g.decision === "review" && abiDone)) {
+        return { final: g.decision, used: t + 1, rounds: rounds, confident: true, order: order };
+      }
+    }
+    var ended = g && g.decision === "review";
+    return { final: ended ? "review" : "indeterminate", used: order.length, rounds: rounds, confident: !!ended, order: order };
+  };
+
   // full one-screen assessment
   Engine.prototype.assess = function (raw, sex, race) {
     var z = this.normalise(raw), post = this.posterior(z), rp = this.referProb(post), two = this.twoSettings(z);
@@ -361,6 +439,17 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = E; } els
     res.pShift = this.pvalue(key, "shift2", sh * sh);
     var observed = z.map(function (v) { return v === v; });
     res.next = dec === "collect_more" ? this.bestQuery(observed, new Array(this.J).fill(true), "concord") : null;
+    // gate v4: what the app shows. res.decision stays the frozen v2 decision, which the parity test checks.
+    var gate = this.gateFromZ(z);
+    if (gate.decision === "refer" || gate.decision === "rule_out") res.nextV4 = null;
+    else if (gate.decision === "review") {
+      var mask = new Array(this.J).fill(false); gate.abiRemaining.forEach(function (j) { mask[j] = true; });
+      res.nextV4 = this.bestQuery(observed, mask, "concord");
+    } else {
+      res.nextV4 = this.bestQuery(observed, new Array(this.J).fill(true), "concord");
+      if (!res.nextV4) gate.decision = "indeterminate";
+    }
+    res.gate = gate;
     res.gaps = cb.dstd.map(function (d, k) { return { construct: self.C[k], z: d }; })
       .filter(function (g) { return g.z === g.z && Math.abs(g.z) >= 1.645; });
     return res;

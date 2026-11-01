@@ -7,8 +7,10 @@
   var POLICY = { concord: "Concord (chooses whom to ask)", parent_first: "Fixed order: parent first", teacher_first: "Fixed order: teacher first" };
   var DEC = {
     refer: "Refer for evaluation",
-    rule_out: "Rule out for now",
-    collect_more: "Collect more before deciding"
+    rule_out: "No referral indicated for now",
+    review: "Settings disagree: clinician review",
+    collect_more: "Collect more before deciding",
+    indeterminate: "Undetermined: use clinical judgement"
   };
   var S = { id: null, eng: null, vals: [], on: [], sex: 0, race: 0, caseId: "", token: token(), last: null, rows: [], guided: null };
 
@@ -155,17 +157,22 @@
       return;
     }
     // decision banner
-    var why;
-    if (res.decision === "refer") why = "Evidence from both settings, and the referral probability is at least 0.80.";
-    else if (res.decision === "rule_out") why = "The referral probability is at most 0.02." + (res.two ? "" : " A rule-out from one setting is allowed because the threshold is strict.");
+    var why, gate = res.gate, level = function (c) { if (c !== c) return "not collected"; var q = 100 * CE.normCdf(c); return q >= 99 ? "above the 99th percentile" : q < 1 ? "below the 1st percentile" : ordinal(q) + " percentile"; };
+    if (gate.decision === "refer") why = "Both settings show concern, and the referral probability is at least 0.80.";
+    else if (gate.decision === "rule_out") why = "The referral probability is at most 0.02 and no setting is high." + (res.two ? "" : " Only one setting has been heard, so this is provisional: the other setting has not been asked.");
+    else if (gate.decision === "review") why = "One setting shows concern that the other does not. Concord does not settle this by averaging. A clinician should look at both reports.";
+    else if (gate.decision === "indeterminate") why = "Every scale has been collected and the evidence stays between the thresholds. More forms will not settle this.";
     else if (!res.two) why = "Only one setting so far. Concord never refers on one setting. Add the " + (S.on.some(function (o, j) { return o && scales()[j].informant === "T"; }) ? "parent" : "teacher") + "'s report.";
     else why = "The referral probability is between the rule-out (0.02) and referral (0.80) thresholds.";
-    var banner = h("div", { class: "banner " + res.decision }, [
-      h("div", { class: "verdict", text: DEC[res.decision] }),
-      h("div", { text: "P(refer) = " + res.p.toFixed(3) }),
-      h("p", { class: "hint", text: why }), gauge(res.p)
+    var banner = h("div", { class: "banner " + gate.decision }, [
+      h("div", { class: "verdict", text: DEC[gate.decision] }),
+      h("div", { text: "P(refer) = " + res.p.toFixed(3) + " · parent report: " + level(gate.cp) + " · teacher report: " + level(gate.ct) }),
+      h("p", { class: "hint", text: why }), gauge(res.p),
+      h("p", { class: "hint", text: "Research prototype. This gate has not yet been tested against real outcomes." })
     ]);
     box.appendChild(banner);
+    var second = secondOpinion(res);
+    if (second) box.appendChild(second);
     // profile
     var prof = h("div", { class: "card" }, [h("h2", { text: "Reconciled profile: what both settings agree on" }),
       h("p", { class: "hint", text: "Percentile in the reference population, where higher means more difficulty. The band is ±1 SD of uncertainty." }), profileChart(res.profile)]);
@@ -189,12 +196,13 @@
     }
     box.appendChild(cons);
     // next query
-    if (res.next) {
-      var s = scales()[res.next.j];
+    var nextQ = res.nextV4;
+    if (nextQ) {
+      var s = scales()[nextQ.j];
       var nq = h("div", { class: "card next" }, [h("h2", { text: "Next best question" }),
-        h("p", {}, [h("span", { class: "who", text: "Ask the " + WHO[s.informant] }), ": " + s.label + ". This cuts decision uncertainty by " + Math.round(100 * res.next.frac) + "%."]),
+        h("p", {}, [h("span", { class: "who", text: "Ask the " + WHO[s.informant] }), ": " + s.label + ". This cuts decision uncertainty by " + Math.round(100 * nextQ.frac) + "%."]),
         h("div", { class: "btnrow" }, [
-          h("button", { type: "button", text: "Enter this score", onclick: function () { focusScale(res.next.j); } }),
+          h("button", { type: "button", text: "Enter this score", onclick: function () { focusScale(nextQ.j); } }),
           h("button", { type: "button", class: "ghost", text: "Request it from the " + WHO[s.informant].toLowerCase(), onclick: function () {
             $("reqWho").value = s.informant === "D" ? "T" : s.informant; $("reqWhich").value = "next"; showTab("request"); makeRequest();
           } })
@@ -223,6 +231,17 @@
       svg("circle", { cx: x(Math.min(Math.max(p, 0), 1)), cy: 18, r: 7, class: "mark" + (p >= 0.8 ? " high" : "") }),
       txt(x(0.02), 40, "rule out ≤ 0.02", "", "start"), txt(x(0.8), 40, "refer ≥ 0.80", "", "middle"), txt(x(1), 40, "1", "", "end")
     ])]);
+  }
+  // the same scores under the other reference engine: if they differ, the answer depends on the reference population
+  function secondOpinion(res) {
+    var ids = Object.keys(ENGINES).filter(function (k) { return k !== S.id; });
+    if (!ids.length || !res.two) return null;
+    var other = new CE.Engine(ENGINES[ids[0]]), g = other.gateFromZ(S.eng.crosswalkZ(res.z, other));
+    var open = function (d) { return d === "collect_more" || d === "indeterminate" ? "open" : d; };
+    var same = open(g.decision) === open(res.gate.decision);
+    return h("div", { class: "card", id: "secondOpinion" }, [h("h2", { text: "Same scores, other reference cohort" }),
+      h("p", { text: ENGINES[ids[0]].label + ": " + DEC[g.decision] + " (P(refer) = " + g.p.toFixed(3) + ", shared rating scales only)." }),
+      h("p", { class: "hint", text: same ? "The two reference cohorts lead to the same decision on these scores." : "The two reference cohorts lead to different decisions on these scores. Treat this result as dependent on the reference population." })]);
   }
   function profileChart(profile) {
     var W = 520, rowH = 30, L = 110, R = 60, x = function (v) { return L + v / 100 * (W - L - R); };
@@ -284,7 +303,7 @@
     };
     var entries = [
       { resource: { resourceType: "Patient", id: pid, identifier: [{ system: "urn:concord:case", value: S.caseId || pid }] } },
-      { resource: { resourceType: "Device", id: "concord-" + S.id, deviceName: [{ name: "Concord engine: " + ENGINES[S.id].label, type: "model-name" }], version: [{ value: "1.0" }] } }
+      { resource: { resourceType: "Device", id: "concord-" + S.id, deviceName: [{ name: "Concord engine: " + ENGINES[S.id].label, type: "model-name" }], version: [{ value: "1.1" }] } }
     ];
     res.profile.forEach(function (p) {
       entries.push(obs("construct-" + p.construct, NICE[p.construct] + " (reconciled across informants)", {
@@ -293,7 +312,7 @@
           { code: { text: "posterior SD" }, valueQuantity: { value: Number(p.sd.toFixed(4)) } }] }));
     });
     entries.push(obs("referral-probability", "Probability that the attention-behaviour index exceeds the referral threshold", { valueQuantity: { value: Number(res.p.toFixed(4)), unit: "probability" } }));
-    entries.push(obs("decision", "Gated decision (no referral from a single setting)", { valueCodeableConcept: { coding: [{ system: "urn:concord:decision", code: res.decision, display: DEC[res.decision] }] } }));
+    entries.push(obs("decision", "Gated decision (a referral needs concern in both settings)", { valueCodeableConcept: { coding: [{ system: "urn:concord:decision", code: res.gate.decision, display: DEC[res.gate.decision] }] } }));
     if (res.two) entries.push(obs("consistency", "Cross-informant consistency (calibrated p)", { valueQuantity: { value: Number(res.pE.toFixed(4)), unit: "p" } }));
     scales().forEach(function (s, j) {
       if (S.on[j] && S.vals[j] !== null) entries.push(obs("input-" + s.column, WHO[s.informant] + ": " + s.label, { valueQuantity: { value: Number(S.vals[j]) } }));
@@ -327,8 +346,8 @@
     $("guidedStep").innerHTML = "";
     $("guidedSide").innerHTML = "";
     $("guidedSide").appendChild(h("div", { class: "card" }, [h("h2", { text: "How it decides whom to ask" }),
-      h("p", { text: "Scales from the same informant share that informant's rating style, so their information overlaps. At each step Concord scores every unanswered scale of every informant by how much it would reduce uncertainty about the decision, then asks the best one." }),
-      h("p", { class: "hint", text: "In validation, which fixed order is best flipped between the two reference cohorts. Concord matched or beat the better order in both, without knowing in advance which it was." })]));
+      h("p", { text: "Scales from the same informant share that informant's rating style, so their information overlaps. Concord ranks every scale of every informant by how much it would reduce uncertainty about the decision, then asks the best one. The ranking is fixed for each reference cohort: it does not change with the answers, only with which forms are available." }),
+      h("p", { class: "hint", text: "In validation, Concord used 4% (2011) and 1% (1998) fewer scales than asking one informant fully and then the other, starting with the better informant for that cohort. It also goes back and forth between informants more often, which those counts do not charge for." })]));
   }
   function startGuided() {
     var J = S.eng.J;
@@ -359,8 +378,9 @@
           v = Math.min(Math.max(v, s.min), s.max);
           G.vals[q.j] = v; G.observed[q.j] = true;
           var r = guidedAssess();
-          G.history.push({ j: q.j, value: v, p: r.p, decision: r.decision });
-          if (r.decision !== "collect_more") G.done = true;
+          G.history.push({ j: q.j, value: v, p: r.p, decision: r.gate.decision });
+          var abiLeft = r.gate.abiRemaining.some(function (j) { return G.available[j]; });
+          if (r.gate.decision === "refer" || r.gate.decision === "rule_out" || (r.gate.decision === "review" && !abiLeft)) G.done = true;
           stepGuided();
         } }),
         h("button", { type: "button", class: "ghost", text: "Not available", onclick: function () {
@@ -377,7 +397,7 @@
     var r = asked.length ? guidedAssess() : null;
     var by = { P: 0, T: 0, D: 0 }; asked.forEach(function (x) { by[scales()[x.j].informant]++; });
     var card = h("div", { class: "card" }, [h("h2", { text: final ? "Session result" : "So far" })]);
-    if (r) card.appendChild(h("div", { class: "banner " + r.decision }, [h("div", { class: "verdict", text: DEC[r.decision] }), h("div", { text: "P(refer) = " + r.p.toFixed(3) }), gauge(r.p)]));
+    if (r) card.appendChild(h("div", { class: "banner " + r.gate.decision }, [h("div", { class: "verdict", text: DEC[r.gate.decision] }), h("div", { text: "P(refer) = " + r.p.toFixed(3) }), gauge(r.p)]));
     card.appendChild(h("p", { text: asked.length + " question(s) asked, out of " + S.eng.J + " possible: parent " + by.P + ", teacher " + by.T + (S.eng.dcols.length ? ", device " + by.D : "") + "." }));
     if (G.history.length) card.appendChild(h("ol", { class: "history" }, G.history.map(function (x) {
       var s = scales()[x.j];
@@ -392,7 +412,7 @@
   function finishGuided(exhausted) {
     var box = $("guidedStep"); box.innerHTML = "";
     box.appendChild(h("div", { class: "card" }, [h("h2", { text: exhausted ? "No more questions available" : "Confident decision reached" }),
-      h("p", { text: exhausted ? "Every available scale has been asked. The result shows the best estimate from the data collected." : "Concord stopped as soon as the decision met the gate: a referral needs both settings and P ≥ 0.80; a rule-out needs P ≤ 0.02." }),
+      h("p", { text: exhausted ? "Every available scale has been asked. If the result is still open, more forms will not settle it: use clinical judgement." : "Concord stopped when the gate was met. A referral needs P ≥ 0.80 and concern in both settings. No referral needs P ≤ 0.02, at least two rated scales and no high setting. A disagreement goes to a clinician once both settings' attention and behaviour scales are in." }),
       h("button", { type: "button", class: "ghost", text: "Start again", onclick: startGuided })]));
     renderGuidedSide(true);
   }
@@ -401,13 +421,13 @@
     if (!z.some(function (v) { return v === v; })) { alert("Enter some scores on the Assess tab first, or load an example."); return; }
     var box = $("guidedStep"), side = $("guidedSide"); box.innerHTML = ""; side.innerHTML = "";
     var rows = ["concord", "parent_first", "teacher_first"].map(function (pol) {
-      var sim = S.eng.simulate(z, pol);
-      return h("tr", {}, [h("td", { text: POLICY[pol] }), h("td", { text: String(sim.used) }), h("td", { text: DEC[sim.final] + (sim.confident ? "" : " (not confident)") })]);
+      var sim = S.eng.simulateV4(z, pol);
+      return h("tr", {}, [h("td", { text: POLICY[pol] }), h("td", { text: String(sim.used) }), h("td", { text: String(sim.rounds) }), h("td", { text: DEC[sim.final] })]);
     });
     box.appendChild(h("div", { class: "card" }, [h("h2", { text: "Replay of the current case" }),
-      h("p", { class: "hint", text: "Each policy asks scales one at a time, using this case's scores as the answers, until the gated decision is confident." }),
-      h("table", {}, [h("thead", {}, [h("tr", {}, [h("th", { text: "Policy" }), h("th", { text: "Questions" }), h("th", { text: "Decision" })])]), h("tbody", {}, rows)])]));
-    var sim = S.eng.simulate(z, "concord");
+      h("p", { class: "hint", text: "Each policy asks scales one at a time, using this case's scores as the answers, until the gate is met. Contacts counts how many times the session has to go to a different informant." }),
+      h("table", {}, [h("thead", {}, [h("tr", {}, [h("th", { text: "Policy" }), h("th", { text: "Questions" }), h("th", { text: "Contacts" }), h("th", { text: "Decision" })])]), h("tbody", {}, rows)])]));
+    var sim = S.eng.simulateV4(z, "concord");
     side.appendChild(h("div", { class: "card" }, [h("h2", { text: "Concord's question order" }),
       h("ol", { class: "history" }, sim.order.map(function (j, t) {
         var s = scales()[j];
@@ -488,22 +508,27 @@
       ]),
       h("div", { class: "col" }, [
         h("div", { class: "card" }, [h("h2", { text: "Validation on this cohort (held-out data)" }), h("table", {}, [h("tbody", {}, [
-          h("tr", {}, [h("th", { text: "Single-setting safety" }), h("td", { text: "Unsafe rule-outs: " + pct(v.single_setting_safety.unsafe_ruleouts) + ". Agreement of confident decisions: " + pct(v.single_setting_safety.agreement_confident) + "." })]),
+          h("tr", {}, [h("th", { text: "Single-setting safety" }), h("td", { text: "Unsafe rule-outs: " + pct(v.single_setting_safety.unsafe_ruleouts) + ". Agreement of confident decisions: " + pct(v.single_setting_safety.agreement_confident) + ". The reference is this model's own full-data decision, not a clinical outcome." })]),
           h("tr", {}, [h("th", { text: "Choosing whom to ask" }), h("td", { text: "Concord needed " + w.concord_queries.toFixed(2) + " questions, against " + w.best_fixed_queries.toFixed(2) + " for the better fixed order (" + fixedName[w.best_fixed] + ") and " + w.worse_fixed_queries.toFixed(2) + " for the worse one. 95% CI of the saving: " + w.diff_ci95.map(function (x) { return x.toFixed(3); }).join(" to ") + ". Agreement: " + pct(w.agreement) + "." })]),
           h("tr", {}, [h("th", { text: "Relative-age positive control" }), h("td", { text: "Teacher-minus-parent gradient, one-sided p = " + v.relative_age.spring_k_p.toPrecision(2) + " (spring K) and " + v.relative_age.fall_k_p.toPrecision(2) + " (fall K)." })]),
           h("tr", {}, [h("th", { text: "Flag and later decision changes" }), h("td", { text: "Adjusted OR " + orStr + ". Not claimed: this replicated in one cohort only." })]),
           h("tr", {}, [h("th", { text: "Later ADHD medication (descriptive)" }), h("td", { text: "AUC: Concord " + a.concord_all.toFixed(2) + ", parent only " + a.parent_only.toFixed(2) + ", teacher only " + a.teacher_only.toFixed(2) + ". " + v.adhd_positives + " cases." })])
         ])])]),
         h("div", { class: "card" }, [h("h2", { text: "Claims, across both reference cohorts" }), h("table", {}, [h("tbody", {}, [
-          ["Never refers from one setting; single-setting rule-outs are safe", true],
-          ["Choosing whom to ask matches or beats the better fixed informant order", true],
-          ["Teacher-minus-parent component recovers the relative-age effect", true],
-          ["Consistency flag is calibrated in every sex × group subgroup", true],
-          ["Flag predicts later decision changes", false]
-        ].map(function (c) { return h("tr", {}, [h("td", { text: c[0] }), h("td", { class: c[1] ? "status-ok" : "status-no", text: c[1] ? "supported" : "not supported" })]); }))])]),
+          ["No referral unless both settings show concern (current gate)", "by design; outcomes untested", "status-no"],
+          ["Rule-outs are safe against a later, independent outcome", "untested", "status-no"],
+          ["Rule-outs agree with this model's own full-data decision", "supported, but circular", "status-ok"],
+          ["Joint order beats the better one-informant-first order", "by 4% and 1% of scales", "status-ok"],
+          ["Teacher-minus-parent gradient with relative age", "1998 yes; 2011 not after correction", "status-no"],
+          ["Flag rate is 10% in each sex × group subgroup", "true by construction", "status-ok"],
+          ["Flag predicts later decision changes", "not supported", "status-no"],
+          ["Decisions do not depend on the reference cohort", "not supported", "status-no"]
+        ].map(function (c) { return h("tr", {}, [h("td", { text: c[0] }), h("td", { class: c[2], text: c[1] })]); }))])]),
         h("div", { class: "card" }, [h("h2", { text: "Limitations" }), h("ul", {}, [
           h("li", { text: "The outcomes are ratings and parent-reported medication, not clinical diagnoses." }),
           h("li", { text: "A Gaussian model on ordinal scales. Queries are whole scales, not items." }),
+          h("li", { text: "Input scores are on the ECLS-K scales, which clinics do not normally have. No crosswalk from Vanderbilt, SNAP-IV or Conners has been validated." }),
+          h("li", { text: "The validation numbers on this page come from the earlier gate. The current gate awaits its real-data run (proposal §19)." }),
           h("li", { text: "In the 2011 engine, device-task scores are raw (not age-normed)." }),
           h("li", { text: "Validated only on US kindergartners (cohorts from 1998–99 and 2010–11)." })])])
       ])
