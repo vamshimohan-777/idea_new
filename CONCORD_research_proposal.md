@@ -862,3 +862,26 @@ Each must pass in both directions.
 | **Y3** | Does it find more later-high children? | Capture win over each of `mean_both`, `and_rule` and `or_rule` on at least 3 of 4 anchors |
 
 If Y1 and Y3 fail, the honest conclusion is that simple rules do as well on these outcomes, and the value of the engine is limited to what they cannot provide, such as handling missing informants and showing where reports disagree. The ratings and claims would then fall, not rise.
+
+### 22.4 v7 results (2026-11-01)
+
+Gates ran on commit `b6cd52a`, with the plan frozen and pushed first. Numbers are in `outputs/v7/`.
+
+| Gate | 2011 → 1998 | 1998 → 2011 |
+|---|---|---|
+| **Y1**, beats the simple average on at least 3 of 4 outcomes | **Fail**: 0 wins, 3 losses | **Fail**: 0 wins, 3 losses |
+| **Y2**, loses to logistic regression on at most 1 of 4 | **Fail**: 4 losses | **Fail**: 4 losses |
+| **Y3**, finds more later-high children than simple rules | **Fail**: 0 wins each | **Fail**: at most 1 win |
+
+| Outcome (AUC) | Concord | Simple average | Teacher only | Parent only | Logistic regression |
+|---|---|---|---|---|---|
+| Teacher, 2011 → 1998 | 0.749 | **0.804** | 0.832 | 0.659 | 0.841 |
+| Teacher, 1998 → 2011 | 0.755 | **0.820** | 0.858 | 0.662 | 0.861 |
+| Parent, 2011 → 1998 | 0.834 | 0.830 | 0.699 | 0.846 | 0.855 |
+| Parent, 1998 → 2011 | 0.872 | 0.867 | 0.728 | 0.884 | 0.896 |
+| Academic, 2011 → 1998 | 0.715 | **0.738** | 0.726 | 0.658 | 0.818 |
+| Academic, 1998 → 2011 | 0.704 | 0.720 | 0.726 | 0.635 | 0.802 |
+| Grade 5 teacher, 2011 → 1998 | 0.721 | **0.784** | 0.787 | 0.674 | 0.799 |
+| Grade 5 teacher, 1998 → 2011 | 0.722 | **0.779** | 0.795 | 0.666 | 0.812 |
+
+Every gate failed in both directions. As §22.3 says, the ratings and claims fall. The simple average becomes the reference score. `REFINEMENT_v4.md` gives the revised ratings.

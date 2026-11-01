@@ -5,7 +5,9 @@
 
 ## Bottom line
 
-The idea has real substance, but the repository's claims were stronger than its evidence, and the audit found a safety defect in the shipped decision rule.
+**Read this first: the reconciled index does not beat simply averaging the parent and teacher scores.** In the frozen head-to-head test it lost on 3 of 4 outcomes in both directions, and it lost to logistic regression on all 4. The value left in Concord is in the evidence gate, the handling of disagreement and missing reports, and how well it transfers, not in a better score.
+
+The repository's claims were stronger than its evidence, and the audit found a safety defect in the shipped decision rule.
 
 - **The defect.** The "two-setting" gate checks that two forms were filled in, not that two settings show concern. Given a teacher report at the 99th percentile on every scale and a parent report at the 16th, the shipped 1998 engine outputs a rule-out. Given a teacher at the 16th and a parent at the 98th, it outputs a referral. These are constructed inputs; how many real children fall in such patterns is what gate V2 measures.
 - **The fix.** A new gate (v4) is built, tested and in the app. Those patterns now go to clinician review.
@@ -64,6 +66,32 @@ This table was added after seeing the gates, because a risk ratio does not show 
 
 **One deviation.** Preflight found that the 2011 file suppresses teacher IDs as `-2`, which the frozen code would have read as the same teacher. I fixed and pushed this before any v4 outcome was computed (proposal §19.5).
 
+## Head-to-head against simple rules (v7): all gates failed
+
+Plan frozen and pushed first. Every score was built on one cohort and tested on the other. A win or loss is a paired, school-clustered difference beyond 2 × SE. Bold marks a simple average that beat Concord by that margin.
+
+| Gate | 2011 → 1998 | 1998 → 2011 |
+|---|---|---|
+| **Y1**, beats the simple average on at least 3 of 4 outcomes | **Fail**: 0 wins, 3 losses | **Fail**: 0 wins, 3 losses |
+| **Y2**, loses to logistic regression on at most 1 of 4 | **Fail**: 4 losses | **Fail**: 4 losses |
+| **Y3**, finds more later-high children than simple rules | **Fail**: 0 wins each | **Fail**: at most 1 win |
+
+| Outcome (AUC) | Concord | Simple average | Teacher only | Parent only | Logistic regression |
+|---|---|---|---|---|---|
+| Teacher, 2011 → 1998 | 0.749 | **0.804** | 0.832 | 0.659 | 0.841 |
+| Teacher, 1998 → 2011 | 0.755 | **0.820** | 0.858 | 0.662 | 0.861 |
+| Parent, 2011 → 1998 | 0.834 | 0.830 | 0.699 | 0.846 | 0.855 |
+| Parent, 1998 → 2011 | 0.872 | 0.867 | 0.728 | 0.884 | 0.896 |
+| Academic, 2011 → 1998 | 0.715 | **0.738** | 0.726 | 0.658 | 0.818 |
+| Academic, 1998 → 2011 | 0.704 | 0.720 | 0.726 | 0.635 | 0.802 |
+| Grade 5 teacher, 2011 → 1998 | 0.721 | **0.784** | 0.787 | 0.674 | 0.799 |
+| Grade 5 teacher, 1998 → 2011 | 0.722 | **0.779** | 0.795 | 0.666 | 0.812 |
+
+- **Concord leans too far toward the parent.** It beats parent-only clearly (3 of 4 outcomes), but it trails teacher-only on teacher-based outcomes, and the plain average trails neither by as much.
+- **Fairness to Concord:** three of the four outcomes are not parent ratings, and two are teacher ratings, which favours scores that weight the teacher. On later parent ratings it ties the average. The logistic baseline learned each outcome directly, which Concord does not try to do, and its academic edge may reflect weighting toward school-related scales.
+- **The gate's referrals are no better than the average's.** At the same number of children referred, precision is about the same or lower on most outcomes (for example 53% against 72%, and 35% against 42%, on teacher outcomes). This comparison is descriptive.
+- **What this means.** Under the honest-branch rule, the simple average should be the primary score. A latent model is not earning its complexity as a predictor. The cross-cohort result below still stands, but it shows that decisions transfer, not that they are better.
+
 ## Open-data validation (v5 and v6)
 
 Only open data can be used. A search found no open independent cohort: ECLS-K:2024 is not on the NCES data products page. So v5 tested outcomes not from a teacher, and v6 tested across the two cohorts. Both plans were frozen and pushed before their outcomes were computed.
@@ -79,7 +107,7 @@ The model uses the ten shared scales with non-negative style loadings. It was tr
 | **X3**, share at "high" (nominal 10%) | **Pass**: parent 11.2%, teacher 10.1% | **Pass**: parent 8.3%, teacher 10.5% |
 | **X4**, same decision as a model trained on the target | **Pass**: 95.5% | **Pass**: 95.7% |
 
-All intervals in X1 and X2 clear their criteria. This is the strongest result on this branch.
+All intervals in X1 and X2 clear their criteria. This shows the model transfers. It does not show it beats simpler scores, which v7 tested and it did not.
 
 - **The engine split is mostly a modelling problem.** The shipped engines agreed 63–64% of the time. On shared scales with non-negative style loadings, models trained on separate cohorts agree about 96% of the time. The app still ships the two older engines, so this is not yet in the product.
 - **Limits.** This is the same study design, instruments and country, and these children are not new to the project. X4 was not blind, because W4 had already shown about 97% with a similar construction. There is still no clinical diagnosis.
@@ -216,21 +244,22 @@ The repository's 4.5 / 4 / 4 (novelty / Q1 / patent) rested on the claims above.
 
 | Level | Novelty | Q1 | Patent (US) |
 |---|---|---|---|
-| Now: cross-cohort validation passed; fairness failed; no clinical outcome | 3.5 | 3.5 | 3 |
-| Plus ECLS-K:2024, if it is released with these scales | 3.5 | 3.5–4 | 3 |
-| Plus a clinical outcome and a validated crosswalk (needs non-open data) | 4 | 4–4.5 | 3.5 |
+| Now: loses to simple rules (v7); transfers across cohorts; fairness failed; no clinical outcome | 3 | 3 | 2.5 |
+| If the evidence gate adds value on a simple score, in a frozen test | 3–3.5 | 3–3.5 | 2.5–3 |
 
-**All three above 4 is not reachable on open data, and this table does not pretend otherwise.** Q1 above 4 needs a clinical outcome. Patent above 4 needs an element that controls an instrument and a clean professional search. Novelty is limited by prior art: "and" and "or" rules for combining parent and teacher ratings are already in the research literature, so the evidence gate alone is not new. The defensible novelty is the combination, and only a professional search can settle that. A quick patent search found nothing blocking, which is not clearance.
+**All three above 4 is not reachable on this evidence, and these ratings went down after the benchmark.** Q1 above 4 would need both a clinical outcome and a method that beats simple rules. Patent above 4 needs an element that controls an instrument and a clean professional search, and a claimed technical effect is harder to argue when a plain average does as well. Novelty is limited by prior art, since "and" and "or" informant rules are already published. A quick patent search found nothing blocking, which is not clearance.
+
+The strongest honest paper now is a different one: frozen, cross-cohort evidence that a latent reconciliation model does not beat simple averaging, while a rule that sends disagreement to review may still help. That kind of negative result can be publishable, and it would hold up.
 
 - **Novelty.** The maths is a known factor model and the order is static. The defensible new parts are the per-child evidence gate and the product integration.
 - **Patent.** The inventive-step effect shrinks to 1–4% against the realistic comparator, and contacts go up. The evidence gate is a candidate new claim, but an examiner may call it an obvious application of DSM logic. Counsel should judge this and should also review inventorship, because parts of these drafts were machine-generated.
 
 ## What should happen next, in order
 
-1. **Ship the ten-scale model in the app.** It replaces the two disagreeing engines with the version that passed cross-cohort validation. It needs export, parity tests and a rebuild, and drops the device tasks and two teacher scales.
-2. **Write up the open-data paper.** Cross-cohort validation plus frozen plans and reported failures is a credible methods paper. Do it after the filing decision.
+1. **Test the evidence gate on the simple average,** in one more frozen test. If the gate adds value there, the product becomes simple score plus evidence gate. Do not ship the ten-scale model first.
+2. **Rewrite the paper around the honest finding** once that test is in.
 3. **Rerun v6 on ECLS-K:2024 when NCES releases it,** if it includes these scales. That would be the first truly new open cohort.
 4. **Stop treating a single-setting rule-out as closing a case,** at least on the 1998 reference.
 5. **Without open data, these stay out of reach:** a crosswalk from a clinical instrument and a clinical outcome. Until then this is a validated demonstrator and not a clinical tool.
 6. **Take regulatory advice before any real use.** A tool that recommends referral for children may count as a medical device. Nothing in the repository addresses this.
-7. **Take the evidence gate and the ten-scale reference to counsel, then decide on filing.** Do not disclose publicly before filing. Tell counsel about the "and" and "or" rule literature.
+7. **Tell counsel about v7 before any filing.** The current draft's technical effects need rereading in light of it. Do not disclose publicly before that decision.

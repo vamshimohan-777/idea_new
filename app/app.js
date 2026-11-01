@@ -515,6 +515,7 @@
           h("tr", {}, [h("th", { text: "Later ADHD medication (descriptive)" }), h("td", { text: "AUC: Concord " + a.concord_all.toFixed(2) + ", parent only " + a.parent_only.toFixed(2) + ", teacher only " + a.teacher_only.toFixed(2) + ". " + v.adhd_positives + " cases." })])
         ])])]),
         h("div", { class: "card" }, [h("h2", { text: "Claims, across both reference cohorts" }), h("table", {}, [h("tbody", {}, [
+          ["Reconciled index beats a simple parent-teacher average", "not supported", "status-no"],
           ["Current gate moves the right children, on a later teacher's rating", "supported in both", "status-ok"],
           ["Parent-only rule-outs are lower-risk on that rating", "supported, but not \"safe\"", "status-ok"],
           ["Decisions are comparable across subgroups", "not supported", "status-no"],

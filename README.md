@@ -11,10 +11,11 @@ Concord is a cross-informant reconciliation engine and offline product for neuro
 
 The engine was evaluated on two US national cohorts (ECLS-K:2011, n = 18,174; ECLS-K 1998–99, n = 21,409) under internally time-stamped, SHA-256-frozen plans (`outputs/frozen/`). Nothing has been externally registered.
 
-An audit corrected the earlier claims and found a defect in the old gate, which could rule out or refer on one setting's report alone. **Read [REFINEMENT_v4.md](REFINEMENT_v4.md) first.** A ten-scale version trained on one cohort passed every frozen test on the other, in both directions. Subgroup fairness tests failed, no clinical diagnosis has been tested, and it is not ready for clinical use.
+An audit corrected the earlier claims and found a defect in the old gate, which could rule out or refer on one setting's report alone. **Read [REFINEMENT_v4.md](REFINEMENT_v4.md) first.** **The reconciled index does not beat a simple average of the parent and teacher scores (v7).** A ten-scale version does transfer across cohorts, but subgroup fairness tests failed, no clinical diagnosis has been tested, and it is not ready for clinical use.
 
 | Claim | Status |
 |---|---|
+| The reconciled index beats simple rules | **not supported** (v7: loses to the simple average on 3 of 4 outcomes, to logistic regression on all 4) |
 | Trained on one cohort, rule-outs and referrals hold up on the other | supported in both directions (v6: X1–X4) |
 | Rule-outs are lower risk on parent, academic and grade 5 teacher outcomes | supported in both cohorts (W1) |
 | The new gate moves the right children, on a later teacher's rating | supported in both cohorts (V2) |
@@ -27,7 +28,7 @@ An audit corrected the earlier claims and found a defect in the old gate, which 
 | The flag rate is near 10% in every subgroup | true by construction; says nothing about equity |
 | The flag predicts later decision changes | not supported |
 
-The earlier ratings of 4.5 / 4 / 4 are withdrawn. See `REFINEMENT_v4.md`.
+The earlier ratings of 4.5 / 4 / 4 are withdrawn. The current judgement is 3 / 3 / 2.5. See `REFINEMENT_v4.md`.
 
 ## Repository map
 
@@ -68,7 +69,7 @@ The analysis uses only de-identified NCES public-use files, freely downloadable 
 
 ## Still to do (owner)
 
-1. Ship the ten-scale model in the app.
+1. Test the evidence gate on the simple average, in a frozen test, before changing the app's model.
 2. Rerun cross-cohort validation on ECLS-K:2024 when NCES releases it. A clinical outcome and a crosswalk from a clinical instrument need data that is not open.
 3. Take regulatory advice before any real use.
 4. A professional prior-art search and an inventorship review, then a provisional filing using `drafts/provisional_patent_concord.md`.

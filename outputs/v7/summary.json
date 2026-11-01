@@ -1,0 +1,54 @@
+{
+ "ecls2011_to_ecls1998": {
+  "Y1": false,
+  "Y2": false,
+  "Y3": false,
+  "wins_auc_vs": {
+   "mean_both": 0,
+   "and_rule": 1,
+   "or_rule": 0,
+   "parent_only": 3,
+   "teacher_only": 1,
+   "logistic": 0
+  },
+  "losses_auc_vs": {
+   "mean_both": 3,
+   "and_rule": 1,
+   "or_rule": 3,
+   "parent_only": 0,
+   "teacher_only": 2,
+   "logistic": 4
+  },
+  "wins_capture_vs": {
+   "mean_both": 0,
+   "and_rule": 0,
+   "or_rule": 0
+  }
+ },
+ "ecls1998_to_ecls2011": {
+  "Y1": false,
+  "Y2": false,
+  "Y3": false,
+  "wins_auc_vs": {
+   "mean_both": 0,
+   "and_rule": 1,
+   "or_rule": 0,
+   "parent_only": 3,
+   "teacher_only": 1,
+   "logistic": 0
+  },
+  "losses_auc_vs": {
+   "mean_both": 3,
+   "and_rule": 0,
+   "or_rule": 2,
+   "parent_only": 0,
+   "teacher_only": 2,
+   "logistic": 4
+  },
+  "wins_capture_vs": {
+   "mean_both": 0,
+   "and_rule": 1,
+   "or_rule": 0
+  }
+ }
+}

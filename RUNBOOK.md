@@ -77,6 +77,11 @@ python -I concord/pipeline.py gates-v5
 python -I concord/pipeline.py gates-v6
 ```
 
+**v7** (§22, benchmark against simple rules):
+```bash
+python -I concord/pipeline.py gates-v7
+```
+
 **v4 tests:**
 ```bash
 python -m unittest discover -s tests

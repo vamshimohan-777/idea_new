@@ -1,4 +1,5 @@
 > **CONFIDENTIAL draft. Do not submit or post a preprint until the provisional patent application has been filed.**
+> **Do not submit this framing.** The v7 benchmark (section 3.9) shows the reconciled index does not beat a simple average, so the paper needs rewriting around that finding.
 > **Draft.** Corrected after the audit in `REFINEMENT_v4.md`. Sections 3.1–3.6 report the old gate; sections 3.7 and 3.8 report the corrected gate on real data. The analysis plans were not externally registered.
 > **Target:** *Journal of Biomedical Informatics* (Q1). Alternatives: *JAMIA*, *Artificial Intelligence in Medicine*, *IEEE JBHI*.
 > References were checked against their DOIs and PubMed records on 2026-11-01.
@@ -31,10 +32,11 @@ We evaluated Concord on two de-identified public-use cohorts of US kindergartner
 - **Question order.** A joint order across informants needed 5.74 and 4.86 queries on average, against 5.98 (teacher-first, 2011) and 4.92 (parent-first, 1998) for the better one-informant-first order: 4.0% and 1.2% fewer, with 95% CIs below zero. The order is fixed per cohort, does not depend on a child's answers, and returns to informants more often.
 - **Decision rule behaviour.** The old gate required two forms, not concern in two settings. On constructed inputs it ruled out a child at the teacher's 99th percentile and referred one at the teacher's 16th. The two fitted engines reached the same decision for 66% of model-simulated children. A corrected gate requiring concern in both settings was then tested against a later teacher's rating. Children it moved out of the old rule-out group had 3.2 and 9.9 times the later-high rate of those kept, and children moved out of the old referral group had 0.57 and 0.36 times the rate of those kept (school-clustered CIs excluding 1). Rule-outs still contained 22–25% of later-high children, referral rates differed up to 10-fold across sex × race groups, and the engines agreed for 63–64% of real children.
 - **Cross-cohort validation.** A ten-scale model trained on one cohort and applied unchanged to the other gave rule-out risk ratios of 0.16–0.49 on later parent, teacher, academic and grade 5 teacher outcomes, with referral precision of 51–83%, and it matched a model trained on the target cohort for about 96% of children. Effects of the gate on outcomes not from a teacher were inconsistent.
+- **Benchmark.** Across cohorts the reconciled index did not beat a simple average of parent and teacher scores: it lost on 3 of 4 outcomes in both directions, and lost to logistic regression on all 4.
 - **Relative age.** The teacher-minus-parent component increased with a child's relative youth in 1998 (+0.016 SD per month, p = 6 × 10⁻⁵). In 2011 one planned test failed (p = 0.14) and its replication gave +0.012 SD per month (p = 0.009), which does not survive correction for two looks. Standard errors ignore school clustering.
 - **Consistency flag.** Flag rates matched the nominal level in every subgroup, as the conformal construction guarantees. The flag predicted decision instability in 1998 (OR 1.92 and 1.77) but not in 2011 (OR 1.08 and 1.13).
 
-**Conclusion.** Per-child reconciliation is feasible offline, but a model-based consensus alone should not drive referral: it can override one setting's report, and it depends on the reference cohort. Gains from ordering questions across informants were small. A decision rule requiring concern in both settings improved on a two-form rule against a later teacher's rating. A ten-scale version transferred across cohorts born about 12 years apart. Persistent subgroup differences and the lack of a clinical outcome preclude any claim of safety.
+**Conclusion.** Per-child reconciliation is feasible offline, but a model-based consensus alone should not drive referral: it can override one setting's report, and it depends on the reference cohort. Gains from ordering questions across informants were small. A decision rule requiring concern in both settings improved on a two-form rule against a later teacher's rating. A ten-scale version transferred across cohorts born about 12 years apart, but it did not outperform a simple average. Persistent subgroup differences and the lack of a clinical outcome preclude any claim of safety.
 
 **Keywords:** informant discrepancy; ADHD; adaptive assessment; clinical decision support; conformal prediction; cellular sheaf; neurodevelopmental disorders.
 
@@ -304,6 +306,27 @@ In cross-cohort validation the model used ten shared scales with non-negative st
 | **X4**, same decision as a model trained on the target | **Pass**: 95.5% | **Pass**: 95.7% |
 
 This is internal-external validation: the same study design and instruments, in children already analysed in other forms. Only 1.0–1.3% of children were referred outright, and 39–42% were undetermined.
+
+### 3.9 Benchmark against simple rules
+
+Frozen before analysis. Every score was built on one cohort and tested on the other. Wins and losses are paired, school-clustered differences beyond 2 × SE.
+
+| Gate | 2011 → 1998 | 1998 → 2011 |
+|---|---|---|
+| **Y1**, beats the simple average on at least 3 of 4 outcomes | **Fail**: 0 wins, 3 losses | **Fail**: 0 wins, 3 losses |
+| **Y2**, loses to logistic regression on at most 1 of 4 | **Fail**: 4 losses | **Fail**: 4 losses |
+| **Y3**, finds more later-high children than simple rules | **Fail**: 0 wins each | **Fail**: at most 1 win |
+
+| Outcome (AUC) | Concord | Simple average | Teacher only | Parent only | Logistic regression |
+|---|---|---|---|---|---|
+| Teacher, 2011 → 1998 | 0.749 | **0.804** | 0.832 | 0.659 | 0.841 |
+| Teacher, 1998 → 2011 | 0.755 | **0.820** | 0.858 | 0.662 | 0.861 |
+| Parent, 2011 → 1998 | 0.834 | 0.830 | 0.699 | 0.846 | 0.855 |
+| Parent, 1998 → 2011 | 0.872 | 0.867 | 0.728 | 0.884 | 0.896 |
+| Academic, 2011 → 1998 | 0.715 | **0.738** | 0.726 | 0.658 | 0.818 |
+| Academic, 1998 → 2011 | 0.704 | 0.720 | 0.726 | 0.635 | 0.802 |
+| Grade 5 teacher, 2011 → 1998 | 0.721 | **0.784** | 0.787 | 0.674 | 0.799 |
+| Grade 5 teacher, 1998 → 2011 | 0.722 | **0.779** | 0.795 | 0.666 | 0.812 |
 
 ## 4. Discussion
 

@@ -1,5 +1,6 @@
 > **CONFIDENTIAL. Draft for patent-agent review. Do not disclose before filing.**
 > No public disclosure has occurred as of 2026-11-01: the repository is private, and nothing has been published or presented.
+> **Counsel, read first:** a frozen benchmark found that the reconciled index does not beat a simple average of parent and teacher scores on the outcomes tested, and it loses to logistic regression (`REFINEMENT_v4.md`, proposal §22). Please weigh this before relying on any technical effect of the reconciliation processor.
 > **Counsel:** corrected after the audit in `REFINEMENT_v4.md`. The evidence gate (§5.5A, claims 21–23) is new. It passed frozen tests against a later teacher's rating in two cohorts, but has not been tested against a diagnosis. Note that "and" and "or" rules for combining parent and teacher ratings exist in the research literature, which bears on claims 21–22; a quick patent search found nothing blocking, but it was not a professional search. Please also review inventorship, because parts of this draft and of the gate design were machine-generated, and judge claim 1(e) in light of the smaller effect now stated.
 
 # Provisional patent specification (draft)

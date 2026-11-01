@@ -1,0 +1,947 @@
+{
+ "tag": "real microdata",
+ "directions": {
+  "ecls2011_to_ecls1998": {
+   "train": "ecls2011",
+   "test": "ecls1998",
+   "n": 6745,
+   "anchors": {
+    "teacher": {
+     "base_rate": 0.08592652077896004,
+     "n": 4981,
+     "auc": {
+      "concord": 0.7494160161421759,
+      "mean_both": 0.8042058127433693,
+      "and_rule": 0.7523069415051389,
+      "or_rule": 0.8054309985610802,
+      "parent_only": 0.6591964115269587,
+      "teacher_only": 0.8315978886263755,
+      "logistic": 0.8408243717298444
+     },
+     "capture_top_decile": {
+      "concord": 0.2967289719626168,
+      "mean_both": 0.35046728971962615,
+      "and_rule": 0.32009345794392524,
+      "or_rule": 0.36682242990654207,
+      "parent_only": 0.2219626168224299,
+      "teacher_only": 0.411214953271028,
+      "logistic": 0.39953271028037385
+     },
+     "vs": {
+      "mean_both": {
+       "auc": {
+        "diff": -0.05478979660119343,
+        "se": 0.005995592694530095,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.053738317757009324,
+        "se": 0.018404801868267262,
+        "win": false,
+        "loss": true
+       }
+      },
+      "and_rule": {
+       "auc": {
+        "diff": -0.0028909253629629816,
+        "se": 0.007743907090366577,
+        "win": false,
+        "loss": false
+       },
+       "capture": {
+        "diff": -0.023364485981308414,
+        "se": 0.016994621819511384,
+        "win": false,
+        "loss": false
+       }
+      },
+      "or_rule": {
+       "auc": {
+        "diff": -0.05601498241890435,
+        "se": 0.009373273448447475,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.07009345794392524,
+        "se": 0.022236958901417473,
+        "win": false,
+        "loss": true
+       }
+      },
+      "parent_only": {
+       "auc": {
+        "diff": 0.09021960461521716,
+        "se": 0.008220116064158118,
+        "win": true,
+        "loss": false
+       },
+       "capture": {
+        "diff": 0.07476635514018692,
+        "se": 0.01814437339865136,
+        "win": true,
+        "loss": false
+       }
+      },
+      "teacher_only": {
+       "auc": {
+        "diff": -0.08218187248419961,
+        "se": 0.012781257581711843,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.1144859813084112,
+        "se": 0.024948194335366543,
+        "win": false,
+        "loss": true
+       }
+      },
+      "logistic": {
+       "auc": {
+        "diff": -0.09140835558766847,
+        "se": 0.010772204399178763,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.10280373831775702,
+        "se": 0.023330417536966613,
+        "win": false,
+        "loss": true
+       }
+      }
+     },
+     "refer_precision_gate": 0.5087719298245614,
+     "refer_precision_same_n_mean_both": 0.5178571428571429
+    },
+    "parent": {
+     "base_rate": 0.1036307243203795,
+     "n": 5481,
+     "auc": {
+      "concord": 0.8337770875200317,
+      "mean_both": 0.8303066669915687,
+      "and_rule": 0.7767275595359251,
+      "or_rule": 0.8314489010185682,
+      "parent_only": 0.8458824389446796,
+      "teacher_only": 0.6985401622026071,
+      "logistic": 0.8545881435570476
+     },
+     "capture_top_decile": {
+      "concord": 0.4014084507042254,
+      "mean_both": 0.40669014084507044,
+      "and_rule": 0.3732394366197183,
+      "or_rule": 0.3767605633802817,
+      "parent_only": 0.43485915492957744,
+      "teacher_only": 0.23415492957746478,
+      "logistic": 0.448943661971831
+     },
+     "vs": {
+      "mean_both": {
+       "auc": {
+        "diff": 0.003470420528462914,
+        "se": 0.004536671471696721,
+        "win": false,
+        "loss": false
+       },
+       "capture": {
+        "diff": -0.005281690140845063,
+        "se": 0.01581510711413883,
+        "win": false,
+        "loss": false
+       }
+      },
+      "and_rule": {
+       "auc": {
+        "diff": 0.05704952798410656,
+        "se": 0.007981489737933006,
+        "win": true,
+        "loss": false
+       },
+       "capture": {
+        "diff": 0.02816901408450706,
+        "se": 0.01772622411451864,
+        "win": false,
+        "loss": false
+       }
+      },
+      "or_rule": {
+       "auc": {
+        "diff": 0.0023281865014634917,
+        "se": 0.005784287312450501,
+        "win": false,
+        "loss": false
+       },
+       "capture": {
+        "diff": 0.024647887323943685,
+        "se": 0.018663804036381057,
+        "win": false,
+        "loss": false
+       }
+      },
+      "parent_only": {
+       "auc": {
+        "diff": -0.01210535142464797,
+        "se": 0.006651498061703742,
+        "win": false,
+        "loss": false
+       },
+       "capture": {
+        "diff": -0.03345070422535207,
+        "se": 0.016012774498679633,
+        "win": false,
+        "loss": true
+       }
+      },
+      "teacher_only": {
+       "auc": {
+        "diff": 0.1352369253174246,
+        "se": 0.010616875134554766,
+        "win": true,
+        "loss": false
+       },
+       "capture": {
+        "diff": 0.1672535211267606,
+        "se": 0.020645209952051023,
+        "win": true,
+        "loss": false
+       }
+      },
+      "logistic": {
+       "auc": {
+        "diff": -0.02081105603701594,
+        "se": 0.004179750902946425,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.047535211267605626,
+        "se": 0.01411490880078167,
+        "win": false,
+        "loss": true
+       }
+      }
+     },
+     "refer_precision_gate": 0.7058823529411765,
+     "refer_precision_same_n_mean_both": 0.703125
+    },
+    "academic": {
+     "base_rate": 0.08466654682725148,
+     "n": 5563,
+     "auc": {
+      "concord": 0.7152028993483804,
+      "mean_both": 0.737875323349728,
+      "and_rule": 0.7025857971290047,
+      "or_rule": 0.7333448830270372,
+      "parent_only": 0.6579729161767428,
+      "teacher_only": 0.7263398061652848,
+      "logistic": 0.8180639711265997
+     },
+     "capture_top_decile": {
+      "concord": 0.26963906581740976,
+      "mean_both": 0.25902335456475584,
+      "and_rule": 0.24416135881104034,
+      "or_rule": 0.27176220806794055,
+      "parent_only": 0.23142250530785563,
+      "teacher_only": 0.27176220806794055,
+      "logistic": 0.3970276008492569
+     },
+     "vs": {
+      "mean_both": {
+       "auc": {
+        "diff": -0.022672424001347613,
+        "se": 0.006215311463550766,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": 0.010615711252653925,
+        "se": 0.017174643094040338,
+        "win": false,
+        "loss": false
+       }
+      },
+      "and_rule": {
+       "auc": {
+        "diff": 0.012617102219375731,
+        "se": 0.008726159762975985,
+        "win": false,
+        "loss": false
+       },
+       "capture": {
+        "diff": 0.02547770700636942,
+        "se": 0.017512000901195517,
+        "win": false,
+        "loss": false
+       }
+      },
+      "or_rule": {
+       "auc": {
+        "diff": -0.018141983678656715,
+        "se": 0.008243502543810078,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.002123142250530785,
+        "se": 0.019222354321075583,
+        "win": false,
+        "loss": false
+       }
+      },
+      "parent_only": {
+       "auc": {
+        "diff": 0.05722998317163763,
+        "se": 0.007909903713693883,
+        "win": true,
+        "loss": false
+       },
+       "capture": {
+        "diff": 0.03821656050955413,
+        "se": 0.01654433091590191,
+        "win": true,
+        "loss": false
+       }
+      },
+      "teacher_only": {
+       "auc": {
+        "diff": -0.01113690681690438,
+        "se": 0.01240959114658492,
+        "win": false,
+        "loss": false
+       },
+       "capture": {
+        "diff": -0.002123142250530785,
+        "se": 0.024765381198298988,
+        "win": false,
+        "loss": false
+       }
+      },
+      "logistic": {
+       "auc": {
+        "diff": -0.10286107177821924,
+        "se": 0.0108892745989743,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.12738853503184716,
+        "se": 0.02391754603067659,
+        "win": false,
+        "loss": true
+       }
+      }
+     },
+     "refer_precision_gate": 0.4307692307692308,
+     "refer_precision_same_n_mean_both": 0.38461538461538464
+    },
+    "grade5_teacher": {
+     "base_rate": 0.09253649132470394,
+     "n": 3631,
+     "auc": {
+      "concord": 0.7205361659079413,
+      "mean_both": 0.7839881855625407,
+      "and_rule": 0.751646163017559,
+      "or_rule": 0.7679208215911554,
+      "parent_only": 0.6735819062070959,
+      "teacher_only": 0.7872407688416793,
+      "logistic": 0.7991825637690585
+     },
+     "capture_top_decile": {
+      "concord": 0.2261904761904762,
+      "mean_both": 0.2857142857142857,
+      "and_rule": 0.27380952380952384,
+      "or_rule": 0.26785714285714285,
+      "parent_only": 0.22321428571428573,
+      "teacher_only": 0.26785714285714285,
+      "logistic": 0.28273809523809523
+     },
+     "vs": {
+      "mean_both": {
+       "auc": {
+        "diff": -0.06345201965459935,
+        "se": 0.007204342180318943,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.05952380952380951,
+        "se": 0.019861852704110974,
+        "win": false,
+        "loss": true
+       }
+      },
+      "and_rule": {
+       "auc": {
+        "diff": -0.031109997109617704,
+        "se": 0.009956359850457366,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.047619047619047644,
+        "se": 0.0220289042477166,
+        "win": false,
+        "loss": true
+       }
+      },
+      "or_rule": {
+       "auc": {
+        "diff": -0.04738465568321404,
+        "se": 0.009566327100617953,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.04166666666666666,
+        "se": 0.02633364570291357,
+        "win": false,
+        "loss": false
+       }
+      },
+      "parent_only": {
+       "auc": {
+        "diff": 0.046954259700845435,
+        "se": 0.009010711733600518,
+        "win": true,
+        "loss": false
+       },
+       "capture": {
+        "diff": 0.0029761904761904656,
+        "se": 0.022895261932273873,
+        "win": false,
+        "loss": false
+       }
+      },
+      "teacher_only": {
+       "auc": {
+        "diff": -0.06670460293373792,
+        "se": 0.015637162136840816,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.04166666666666666,
+        "se": 0.026411749749034222,
+        "win": false,
+        "loss": false
+       }
+      },
+      "logistic": {
+       "auc": {
+        "diff": -0.07864639786111716,
+        "se": 0.012352316426204544,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.05654761904761904,
+        "se": 0.02683015339039478,
+        "win": false,
+        "loss": true
+       }
+      }
+     },
+     "refer_precision_gate": 0.3488372093023256,
+     "refer_precision_same_n_mean_both": 0.4166666666666667
+    }
+   },
+   "wins_auc_vs": {
+    "mean_both": 0,
+    "and_rule": 1,
+    "or_rule": 0,
+    "parent_only": 3,
+    "teacher_only": 1,
+    "logistic": 0
+   },
+   "losses_auc_vs": {
+    "mean_both": 3,
+    "and_rule": 1,
+    "or_rule": 3,
+    "parent_only": 0,
+    "teacher_only": 2,
+    "logistic": 4
+   },
+   "wins_capture_vs": {
+    "mean_both": 0,
+    "and_rule": 0,
+    "or_rule": 0
+   },
+   "Y1": false,
+   "Y2": false,
+   "Y3": false
+  },
+  "ecls1998_to_ecls2011": {
+   "train": "ecls1998",
+   "test": "ecls2011",
+   "n": 4672,
+   "anchors": {
+    "teacher": {
+     "base_rate": 0.12612612612612611,
+     "n": 3774,
+     "auc": {
+      "concord": 0.7546106374629901,
+      "mean_both": 0.8197051561679857,
+      "and_rule": 0.7675488327532347,
+      "or_rule": 0.819165294983973,
+      "parent_only": 0.6619048468386748,
+      "teacher_only": 0.8576546901356055,
+      "logistic": 0.8614802197410195
+     },
+     "capture_top_decile": {
+      "concord": 0.28361344537815125,
+      "mean_both": 0.34663865546218486,
+      "and_rule": 0.32563025210084034,
+      "or_rule": 0.32983193277310924,
+      "parent_only": 0.21638655462184875,
+      "teacher_only": 0.40756302521008403,
+      "logistic": 0.40336134453781514
+     },
+     "vs": {
+      "mean_both": {
+       "auc": {
+        "diff": -0.06509451870499561,
+        "se": 0.005660271885805346,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.06302521008403361,
+        "se": 0.014974732082886024,
+        "win": false,
+        "loss": true
+       }
+      },
+      "and_rule": {
+       "auc": {
+        "diff": -0.012938195290244647,
+        "se": 0.006830850726492848,
+        "win": false,
+        "loss": false
+       },
+       "capture": {
+        "diff": -0.04201680672268909,
+        "se": 0.014760335094644644,
+        "win": false,
+        "loss": true
+       }
+      },
+      "or_rule": {
+       "auc": {
+        "diff": -0.06455465752098288,
+        "se": 0.008389881591988519,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.046218487394957986,
+        "se": 0.018422368078743506,
+        "win": false,
+        "loss": true
+       }
+      },
+      "parent_only": {
+       "auc": {
+        "diff": 0.09270579062431528,
+        "se": 0.008137726221401829,
+        "win": true,
+        "loss": false
+       },
+       "capture": {
+        "diff": 0.0672268907563025,
+        "se": 0.01606544721992527,
+        "win": true,
+        "loss": false
+       }
+      },
+      "teacher_only": {
+       "auc": {
+        "diff": -0.1030440526726154,
+        "se": 0.01111534902510924,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.12394957983193278,
+        "se": 0.021762156271600296,
+        "win": false,
+        "loss": true
+       }
+      },
+      "logistic": {
+       "auc": {
+        "diff": -0.10686958227802945,
+        "se": 0.008413714035890332,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.11974789915966388,
+        "se": 0.01926755303451863,
+        "win": false,
+        "loss": true
+       }
+      }
+     },
+     "refer_precision_gate": 0.5333333333333333,
+     "refer_precision_same_n_mean_both": 0.7241379310344828
+    },
+    "parent": {
+     "base_rate": 0.08436657681940701,
+     "n": 3710,
+     "auc": {
+      "concord": 0.8721941273121087,
+      "mean_both": 0.8668534818826233,
+      "and_rule": 0.8150383584087068,
+      "or_rule": 0.8632974406095963,
+      "parent_only": 0.8843788119756109,
+      "teacher_only": 0.7283597348158166,
+      "logistic": 0.896485434902625
+     },
+     "capture_top_decile": {
+      "concord": 0.5079872204472844,
+      "mean_both": 0.46325878594249204,
+      "and_rule": 0.4504792332268371,
+      "or_rule": 0.46325878594249204,
+      "parent_only": 0.5463258785942492,
+      "teacher_only": 0.3194888178913738,
+      "logistic": 0.5431309904153354
+     },
+     "vs": {
+      "mean_both": {
+       "auc": {
+        "diff": 0.005340645429485313,
+        "se": 0.006779761950683523,
+        "win": false,
+        "loss": false
+       },
+       "capture": {
+        "diff": 0.04472843450479236,
+        "se": 0.022499846356377053,
+        "win": false,
+        "loss": false
+       }
+      },
+      "and_rule": {
+       "auc": {
+        "diff": 0.057155768903401905,
+        "se": 0.01165925130964025,
+        "win": true,
+        "loss": false
+       },
+       "capture": {
+        "diff": 0.05750798722044731,
+        "se": 0.024828946735671636,
+        "win": true,
+        "loss": false
+       }
+      },
+      "or_rule": {
+       "auc": {
+        "diff": 0.008896686702512313,
+        "se": 0.006636542006697821,
+        "win": false,
+        "loss": false
+       },
+       "capture": {
+        "diff": 0.04472843450479236,
+        "se": 0.02532308822035314,
+        "win": false,
+        "loss": false
+       }
+      },
+      "parent_only": {
+       "auc": {
+        "diff": -0.012184684663502199,
+        "se": 0.0073990229739055785,
+        "win": false,
+        "loss": false
+       },
+       "capture": {
+        "diff": -0.0383386581469648,
+        "se": 0.023557202207832115,
+        "win": false,
+        "loss": false
+       }
+      },
+      "teacher_only": {
+       "auc": {
+        "diff": 0.14383439249629204,
+        "se": 0.014421434299519663,
+        "win": true,
+        "loss": false
+       },
+       "capture": {
+        "diff": 0.1884984025559106,
+        "se": 0.029077620034481274,
+        "win": true,
+        "loss": false
+       }
+      },
+      "logistic": {
+       "auc": {
+        "diff": -0.024291307590516342,
+        "se": 0.005662412973054318,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.03514376996805102,
+        "se": 0.022805197823089655,
+        "win": false,
+        "loss": false
+       }
+      }
+     },
+     "refer_precision_gate": 0.8285714285714286,
+     "refer_precision_same_n_mean_both": 0.8285714285714286
+    },
+    "academic": {
+     "base_rate": 0.08632917583761311,
+     "n": 4089,
+     "auc": {
+      "concord": 0.7039303674227029,
+      "mean_both": 0.7204293574197306,
+      "and_rule": 0.6927903834371645,
+      "or_rule": 0.714206692710387,
+      "parent_only": 0.6347262073023519,
+      "teacher_only": 0.7264852048213235,
+      "logistic": 0.8015685376491498
+     },
+     "capture_top_decile": {
+      "concord": 0.2804532577903683,
+      "mean_both": 0.29461756373937675,
+      "and_rule": 0.29461756373937675,
+      "or_rule": 0.2776203966005666,
+      "parent_only": 0.22662889518413598,
+      "teacher_only": 0.2719546742209632,
+      "logistic": 0.37960339943342775
+     },
+     "vs": {
+      "mean_both": {
+       "auc": {
+        "diff": -0.016498989997027702,
+        "se": 0.0075137293061814615,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.014164305949008471,
+        "se": 0.01779333486105227,
+        "win": false,
+        "loss": false
+       }
+      },
+      "and_rule": {
+       "auc": {
+        "diff": 0.011139983985538393,
+        "se": 0.00952504715050116,
+        "win": false,
+        "loss": false
+       },
+       "capture": {
+        "diff": -0.014164305949008471,
+        "se": 0.0191494365074151,
+        "win": false,
+        "loss": false
+       }
+      },
+      "or_rule": {
+       "auc": {
+        "diff": -0.010276325287684074,
+        "se": 0.010089131550696875,
+        "win": false,
+        "loss": false
+       },
+       "capture": {
+        "diff": 0.002832861189801694,
+        "se": 0.02105897614096476,
+        "win": false,
+        "loss": false
+       }
+      },
+      "parent_only": {
+       "auc": {
+        "diff": 0.06920416012035102,
+        "se": 0.009250190436624058,
+        "win": true,
+        "loss": false
+       },
+       "capture": {
+        "diff": 0.0538243626062323,
+        "se": 0.017943207258920138,
+        "win": true,
+        "loss": false
+       }
+      },
+      "teacher_only": {
+       "auc": {
+        "diff": -0.02255483739862063,
+        "se": 0.013681587613304326,
+        "win": false,
+        "loss": false
+       },
+       "capture": {
+        "diff": 0.008498583569405083,
+        "se": 0.02499868146253153,
+        "win": false,
+        "loss": false
+       }
+      },
+      "logistic": {
+       "auc": {
+        "diff": -0.09763817022644694,
+        "se": 0.011564008520805828,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.09915014164305946,
+        "se": 0.02241849372961977,
+        "win": false,
+        "loss": true
+       }
+      }
+     },
+     "refer_precision_gate": 0.5,
+     "refer_precision_same_n_mean_both": 0.4722222222222222
+    },
+    "grade5_teacher": {
+     "base_rate": 0.09172413793103448,
+     "n": 2900,
+     "auc": {
+      "concord": 0.7215404684832811,
+      "mean_both": 0.7787085880989489,
+      "and_rule": 0.7375443163717951,
+      "or_rule": 0.7773005977357974,
+      "parent_only": 0.665573386769886,
+      "teacher_only": 0.7948194803637796,
+      "logistic": 0.8122955452412353
+     },
+     "capture_top_decile": {
+      "concord": 0.3082706766917293,
+      "mean_both": 0.34962406015037595,
+      "and_rule": 0.3383458646616541,
+      "or_rule": 0.3007518796992481,
+      "parent_only": 0.2518796992481203,
+      "teacher_only": 0.32706766917293234,
+      "logistic": 0.3458646616541353
+     },
+     "vs": {
+      "mean_both": {
+       "auc": {
+        "diff": -0.05716811961566781,
+        "se": 0.008074220604566541,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.04135338345864664,
+        "se": 0.01999161207949477,
+        "win": false,
+        "loss": true
+       }
+      },
+      "and_rule": {
+       "auc": {
+        "diff": -0.016003847888513945,
+        "se": 0.00989038722127659,
+        "win": false,
+        "loss": false
+       },
+       "capture": {
+        "diff": -0.03007518796992481,
+        "se": 0.0239375783069877,
+        "win": false,
+        "loss": false
+       }
+      },
+      "or_rule": {
+       "auc": {
+        "diff": -0.05576012925251628,
+        "se": 0.011965728114508918,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": 0.007518796992481203,
+        "se": 0.027576123407310995,
+        "win": false,
+        "loss": false
+       }
+      },
+      "parent_only": {
+       "auc": {
+        "diff": 0.05596708171339515,
+        "se": 0.010366914919702166,
+        "win": true,
+        "loss": false
+       },
+       "capture": {
+        "diff": 0.05639097744360899,
+        "se": 0.021075855904321993,
+        "win": true,
+        "loss": false
+       }
+      },
+      "teacher_only": {
+       "auc": {
+        "diff": -0.07327901188049846,
+        "se": 0.014984828796847396,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.018796992481203034,
+        "se": 0.029917624265409157,
+        "win": false,
+        "loss": false
+       }
+      },
+      "logistic": {
+       "auc": {
+        "diff": -0.09075507675795413,
+        "se": 0.012700976541842542,
+        "win": false,
+        "loss": true
+       },
+       "capture": {
+        "diff": -0.03759398496240601,
+        "se": 0.0293464696896026,
+        "win": false,
+        "loss": false
+       }
+      }
+     },
+     "refer_precision_gate": 0.45454545454545453,
+     "refer_precision_same_n_mean_both": 0.5454545454545454
+    }
+   },
+   "wins_auc_vs": {
+    "mean_both": 0,
+    "and_rule": 1,
+    "or_rule": 0,
+    "parent_only": 3,
+    "teacher_only": 1,
+    "logistic": 0
+   },
+   "losses_auc_vs": {
+    "mean_both": 3,
+    "and_rule": 0,
+    "or_rule": 2,
+    "parent_only": 0,
+    "teacher_only": 2,
+    "logistic": 4
+   },
+   "wins_capture_vs": {
+    "mean_both": 0,
+    "and_rule": 1,
+    "or_rule": 0
+   },
+   "Y1": false,
+   "Y2": false,
+   "Y3": false
+  }
+ }
+}
