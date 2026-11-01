@@ -729,7 +729,7 @@ Clinics do not have ECLS-K scale scores. No crosswalk from SNAP-IV, Vanderbilt o
 
 ### 19.6 v4 results (2026-11-01)
 
-Gates ran on commit `045b452`, with the plan frozen and pushed first. Full numbers are in `outputs/v4/`. The discussion and the post-hoc breakdown are in `REFINEMENT_v4.md`.
+Gates ran on commit `4169182` (first pushed as `045b452`; the hash changed when co-author lines were removed from the commit messages), with the plan frozen and pushed first. Full numbers are in `outputs/v4/`. The discussion and the post-hoc breakdown are in `REFINEMENT_v4.md`.
 
 | Gate | Question | ECLS-K:2011 | ECLS-K 1998–99 | Claim |
 |---|---|---|---|---|
