@@ -15,6 +15,8 @@ STAGES = {
     "gates-v2": "concord.gates_v2",
     "gates-v3": "concord.gates_v3",
     "gates-v31": "concord.gates_v31",
+    "audit-v4": "concord.audit_v4",
+    "gates-v4": "concord.gates_v4",
     "export-app": "concord.export_app",
     "build-app": "concord.build_app",
     "figures": "concord.figures",

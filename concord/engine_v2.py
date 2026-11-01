@@ -84,7 +84,7 @@ class Model2:
                       np.array(d["Psi"]), np.array(d["Phi"]), d["normalisers"], d.get("fit_info", {}))
 
 
-def fit_model_v2(label, scales, raw_train):
+def fit_model_v2(label, scales, raw_train, style_lower=-2.0):
     J = len(scales)
     normalisers = {sc[0]: fit_normaliser(sc[3] * raw_train[sc[0]].to_numpy(float)) for sc in scales}
     m = Model2(label, scales, None, None, None, None, normalisers)
@@ -144,7 +144,7 @@ def fit_model_v2(label, scales, raw_train):
             return 1e10
         return logdet + np.trace(np.linalg.solve(Sig, Sm))
 
-    bounds = ([(np.log(0.01), np.log(2.0))] * sizes[0] + [(-2.0, 2.0)] * sizes[1]
+    bounds = ([(np.log(0.01), np.log(2.0))] * sizes[0] + [(style_lower, 2.0)] * sizes[1]
               + [(np.log(0.01), np.log(2.0))] * J + [(-3.0, 3.0)] * sizes[3] + [(-5.0, 5.0)] * n_off)
     best = None
     for off0, g0 in ((0.0, 0.3), (0.5, 0.3), (1.0, 0.5)):

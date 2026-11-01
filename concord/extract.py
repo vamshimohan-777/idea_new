@@ -8,7 +8,7 @@ from concord.layout import parse_sps, read_columns
 from concord.paths import DATA_DAT, DATA_ZIP, LAYOUT_SPS, OUT, PROCESSED
 
 BASE = ["CHILDID", "X_CHSEX_R", "X_RACETH_R", "X_DOBMM_R", "X_DOBYY_R", "X1FIRKDG",
-        "X1KAGE_R", "X1AGEENT", "X12LANGST", "X12SESL"]
+        "X1KAGE_R", "X1AGEENT", "X12LANGST", "X12SESL", "S1_ID", "S2_ID", "T2_ID", "T4_ID", "W2P0"]
 PARENT = ["PRNAPP", "PRNCON", "PRNSOC", "PRNIMP", "PRNSAD"]
 TEACHER_K1 = ["TCHAPP", "TCHCON", "TCHPER", "TCHEXT", "TCHINT", "ATTNFS", "INBCNT"]
 TEACHER_G2 = ["TCHAPP", "TCHCON", "TCHPER", "TCHEXT", "TCHINT", "ATTMCQ", "INTMCQ"]
