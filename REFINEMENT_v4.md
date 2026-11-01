@@ -66,6 +66,21 @@ This table was added after seeing the gates, because a risk ratio does not show 
 
 **One deviation.** Preflight found that the 2011 file suppresses teacher IDs as `-2`, which the frozen code would have read as the same teacher. I fixed and pushed this before any v4 outcome was computed (proposal §19.5).
 
+## Disagreement and the simple gate (v8)
+
+Plan frozen and pushed first, in the same cross-cohort setting as v7.
+
+| Gate | 2011 → 1998 | 1998 → 2011 |
+|---|---|---|
+| **Z1**, disagreement adds signal (AUC gain on 3 of 4 outcomes) | **Pass**, but tiny: +0.001 to +0.008 | **Pass**, but tiny: +0.003 to +0.006 |
+| **Z2**, gate moves the right children on a simple score | **Fail**: rule-out arm 0 of 4 (only 4–7 children moved); refer arm 1 of 4 | **Fail**: rule-out arm 0 of 4 (5–9 moved); refer arm 1 of 4 |
+| **Z3**, simple gate not worse than the model gate on rule-outs | **Pass**: worse on 0 of 4 | **Pass**: worse on 0 of 4 |
+
+- **Disagreement is real but too small to matter.** It adds at most 0.008 AUC, and adding the gap only reweights "and" and "or" rules that are already published. It does not earn a novelty claim.
+- **A simple score with an evidence rule beats the model gate on coverage.** It refers about four times as many children (4.1–4.4% against 1.0–1.3%), and its referrals hold 13–27% of later-high children against 3–9%. Its rule-outs hold the same or fewer later-high children in 7 of 8 comparisons. It usually gives up some referral precision (for example 57–61% against 71–83% on the parent outcome).
+- **The evidence rule itself adds little.** Its main practical effect is to label disagreement for review. On the simple score it failed its frozen test, and almost no low-average child has a high setting.
+- **Decision.** The simple average with tiers and a review label is the better default. The app still ships the older engines, so that change is not done.
+
 ## Head-to-head against simple rules (v7): all gates failed
 
 Plan frozen and pushed first. Every score was built on one cohort and tested on the other. A win or loss is a paired, school-clustered difference beyond 2 × SE. Bold marks a simple average that beat Concord by that margin.
@@ -244,22 +259,23 @@ The repository's 4.5 / 4 / 4 (novelty / Q1 / patent) rested on the claims above.
 
 | Level | Novelty | Q1 | Patent (US) |
 |---|---|---|---|
-| Now: loses to simple rules (v7); transfers across cohorts; fairness failed; no clinical outcome | 3 | 3 | 2.5 |
-| If the evidence gate adds value on a simple score, in a frozen test | 3–3.5 | 3–3.5 | 2.5–3 |
+| Now: honest benchmark paper drafted; instrument claims drafted but unbuilt and unsearched | 3 | 3.5 | 2.5–3 |
+| Paper's next test registered externally, reviewed by a co-author with the clinical background, submitted to a fitting journal | 3 | About 4 | 2.5–3 |
+| Instrument prototype measured, and a clean professional search | 3 | About 4 | Could exceed 4; depends on the search |
 
-**All three above 4 is not reachable on this evidence, and these ratings went down after the benchmark.** Q1 above 4 would need both a clinical outcome and a method that beats simple rules. Patent above 4 needs an element that controls an instrument and a clean professional search, and a claimed technical effect is harder to argue when a plain average does as well. Novelty is limited by prior art, since "and" and "or" informant rules are already published. A quick patent search found nothing blocking, which is not clearance.
+**All three above 4 is not reachable on this evidence.** v8 was the best open-data shot at novelty, and it did not get there: the disagreement signal is tiny and reweights published rules. Novelty stays at 3 unless a new method wins. Q1 clearly above 4 needs a clinical outcome. The patent could exceed 4 only with a built instrument and a clean professional search, and drafting claims does not change the rating by itself. A quick patent search found nothing blocking, which is not clearance.
 
-The strongest honest paper now is a different one: frozen, cross-cohort evidence that a latent reconciliation model does not beat simple averaging, while a rule that sends disagreement to review may still help. That kind of negative result can be publishable, and it would hold up.
+The paper to pursue is [drafts/manuscript_v2_simple_vs_latent.md](drafts/manuscript_v2_simple_vs_latent.md). The patent direction is [drafts/patent_instrument_control_addendum.md](drafts/patent_instrument_control_addendum.md), and everything in it is prophetic.
 
 - **Novelty.** The maths is a known factor model and the order is static. The defensible new parts are the per-child evidence gate and the product integration.
 - **Patent.** The inventive-step effect shrinks to 1–4% against the realistic comparator, and contacts go up. The evidence gate is a candidate new claim, but an examiner may call it an obvious application of DSM logic. Counsel should judge this and should also review inventorship, because parts of these drafts were machine-generated.
 
 ## What should happen next, in order
 
-1. **Test the evidence gate on the simple average,** in one more frozen test. If the gate adds value there, the product becomes simple score plus evidence gate. Do not ship the ten-scale model first.
-2. **Rewrite the paper around the honest finding** once that test is in.
+1. **Switch the app to the simple average with tiers and a review label,** which v8 supports over the model gate.
+2. **Finish the new paper:** authors, ethics wording, references marked [verify], and a co-author with clinical background. Benchmark missing-informant handling next, and register that plan externally before running it.
 3. **Rerun v6 on ECLS-K:2024 when NCES releases it,** if it includes these scales. That would be the first truly new open cohort.
 4. **Stop treating a single-setting rule-out as closing a case,** at least on the 1998 reference.
 5. **Without open data, these stay out of reach:** a crosswalk from a clinical instrument and a clinical outcome. Until then this is a validated demonstrator and not a clinical tool.
 6. **Take regulatory advice before any real use.** A tool that recommends referral for children may count as a medical device. Nothing in the repository addresses this.
-7. **Tell counsel about v7 before any filing.** The current draft's technical effects need rereading in light of it. Do not disclose publicly before that decision.
+7. **Give counsel v7, v8 and the instrument addendum before any filing.** Commission a professional search on the addendum's claims. Do not disclose publicly before that decision.

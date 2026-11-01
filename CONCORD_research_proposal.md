@@ -916,3 +916,15 @@ Each must pass in both directions.
 ### 23.4 Limits
 
 [average, gap] spans a weighted mix of and-rule and or-rule scores, because max = average + gap / 2 and min = average − gap / 2. So a Z1 pass would show a learned mix of published rule types does better than the average; it would not by itself be a new kind of method. v5's W2 already suggests Z2's refer arm may fail. Outcomes are ratings and test scores, not diagnoses.
+
+### 23.5 v8 results (2026-11-01)
+
+Gates ran on commit `fe2a378`, with the plan frozen and pushed first. Numbers are in `outputs/v8/`.
+
+| Gate | 2011 → 1998 | 1998 → 2011 |
+|---|---|---|
+| **Z1**, disagreement adds signal (AUC gain on 3 of 4 outcomes) | **Pass**, but tiny: +0.001 to +0.008 | **Pass**, but tiny: +0.003 to +0.006 |
+| **Z2**, gate moves the right children on a simple score | **Fail**: rule-out arm 0 of 4 (only 4–7 children moved); refer arm 1 of 4 | **Fail**: rule-out arm 0 of 4 (5–9 moved); refer arm 1 of 4 |
+| **Z3**, simple gate not worse than the model gate on rule-outs | **Pass**: worse on 0 of 4 | **Pass**: worse on 0 of 4 |
+
+The simple gate refers 4.1–4.4% of children against 1.0–1.3% for the model gate, and its referrals hold 13–27% of later-high children against 3–9%. The simple average with tiers and a review label becomes the recommended default. The new paper is `drafts/manuscript_v2_simple_vs_latent.md`; `drafts/patent_instrument_control_addendum.md` is a prophetic patent direction, not a result.

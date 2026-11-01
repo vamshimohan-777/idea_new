@@ -16,6 +16,8 @@ An audit corrected the earlier claims and found a defect in the old gate, which 
 | Claim | Status |
 |---|---|
 | The reconciled index beats simple rules | **not supported** (v7: loses to the simple average on 3 of 4 outcomes, to logistic regression on all 4) |
+| Size of parent-teacher disagreement adds signal | detectable but tiny (v8: AUC gain up to 0.008) |
+| Simple average with tiers and a review label does as well as the model gate | supported on rule-outs, with about four times the referrals, usually at lower precision (v8) |
 | Trained on one cohort, rule-outs and referrals hold up on the other | supported in both directions (v6: X1–X4) |
 | Rule-outs are lower risk on parent, academic and grade 5 teacher outcomes | supported in both cohorts (W1) |
 | The new gate moves the right children, on a later teacher's rating | supported in both cohorts (V2) |
@@ -28,7 +30,7 @@ An audit corrected the earlier claims and found a defect in the old gate, which 
 | The flag rate is near 10% in every subgroup | true by construction; says nothing about equity |
 | The flag predicts later decision changes | not supported |
 
-The earlier ratings of 4.5 / 4 / 4 are withdrawn. The current judgement is 3 / 3 / 2.5. See `REFINEMENT_v4.md`.
+The earlier ratings of 4.5 / 4 / 4 are withdrawn. The current judgement is 3 / 3.5 / 2.5–3. See `REFINEMENT_v4.md`.
 
 ## Repository map
 
@@ -40,7 +42,7 @@ The earlier ratings of 4.5 / 4 / 4 are withdrawn. The current judgement is 3 / 3
 | `concord/` | Python pipeline: extraction, the v1/v2/v4 engines, gates, audit, export, app build, figures |
 | `tests/` | v4 tests: `python -m unittest discover -s tests` |
 | `app/` | The product. `app/dist/concord.html` is a single offline file of 295 KB. See `app/README.md` |
-| `drafts/` | Provisional patent specification, Q1 manuscript draft, figures (`drafts/figures/`) |
+| `drafts/` | The paper to pursue (`manuscript_v2_simple_vs_latent.md`), the earlier manuscript, patent drafts including the prophetic instrument addendum, figures |
 | `outputs/` | Frozen plans with hashes, gate results, fitted models, compiled report |
 | `examples/` | Example cases built from training percentiles (not real children) |
 
@@ -69,9 +71,9 @@ The analysis uses only de-identified NCES public-use files, freely downloadable 
 
 ## Still to do (owner)
 
-1. Test the evidence gate on the simple average, in a frozen test, before changing the app's model.
+1. Switch the app to the simple average with tiers and a review label.
 2. Rerun cross-cohort validation on ECLS-K:2024 when NCES releases it. A clinical outcome and a crosswalk from a clinical instrument need data that is not open.
 3. Take regulatory advice before any real use.
 4. A professional prior-art search and an inventorship review, then a provisional filing using `drafts/provisional_patent_concord.md`.
 5. Any OSF filing of the existing plans must be labelled retrospective. Register the next plan before it runs.
-6. Complete the authors, funding and ethics wording in `drafts/manuscript_concord.md`; submit only after the patent is filed.
+6. Complete the authors, funding and ethics wording in `drafts/manuscript_v2_simple_vs_latent.md`; submit only after the patent decision.

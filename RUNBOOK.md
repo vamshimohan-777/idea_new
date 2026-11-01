@@ -82,6 +82,11 @@ python -I concord/pipeline.py gates-v6
 python -I concord/pipeline.py gates-v7
 ```
 
+**v8** (§23, disagreement signal and simple gate):
+```bash
+python -I concord/pipeline.py gates-v8
+```
+
 **v4 tests:**
 ```bash
 python -m unittest discover -s tests

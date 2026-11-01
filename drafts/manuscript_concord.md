@@ -1,5 +1,5 @@
 > **CONFIDENTIAL draft. Do not submit or post a preprint until the provisional patent application has been filed.**
-> **Do not submit this framing.** The v7 benchmark (section 3.9) shows the reconciled index does not beat a simple average, so the paper needs rewriting around that finding.
+> **Superseded by `manuscript_v2_simple_vs_latent.md`. Do not submit this framing.** The v7 benchmark (section 3.9) shows the reconciled index does not beat a simple average.
 > **Draft.** Corrected after the audit in `REFINEMENT_v4.md`. Sections 3.1–3.6 report the old gate; sections 3.7 and 3.8 report the corrected gate on real data. The analysis plans were not externally registered.
 > **Target:** *Journal of Biomedical Informatics* (Q1). Alternatives: *JAMIA*, *Artificial Intelligence in Medicine*, *IEEE JBHI*.
 > References were checked against their DOIs and PubMed records on 2026-11-01.
