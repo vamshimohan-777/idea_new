@@ -1,0 +1,136 @@
+{
+ "fit": {
+  "n_complete": 17155,
+  "converged": true,
+  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+  "chi2": 2602.6153753764775,
+  "df": 20,
+  "srmr": 0.059460807598149576,
+  "rmsea": 0.0867625215766213,
+  "cfi": 0.9567105187299255,
+  "params_at_bound": []
+ },
+ "dominance": {
+  "only_P": 0.5053117507708214,
+  "only_T": 0.27682131107813
+ },
+ "lam": [
+  0.5303401821250945,
+  0.4595226884885683,
+  0.5043379157159201,
+  0.4751220655686568,
+  0.3763880158631029,
+  0.5303401821250945,
+  0.4595226884885683,
+  0.5043379157159201,
+  0.4751220655686568,
+  0.3763880158631029
+ ],
+ "gam": [
+  0.0,
+  0.48474586419692683,
+  0.0,
+  0.44288521004023756,
+  0.4020231395751125,
+  0.6372415284519887,
+  0.7996010560085552,
+  0.7839391304298124,
+  0.6132277639328465,
+  0.29848051596297104
+ ],
+ "tau": 1.1886790259066335,
+ "cohorts": {
+  "ecls2011": {
+   "same_decision_trained_on_this_vs_other_cohort": 0.9708904109589042,
+   "same_decision_pooled_vs_own": 0.694777397260274,
+   "shares_pooled": {
+    "indeterminate": 0.4163099315068493,
+    "refer": 0.01113013698630137,
+    "review": 0.09717465753424658,
+    "rule_out": 0.4753852739726027
+   },
+   "shares_own": {
+    "indeterminate": 0.5500856164383562,
+    "refer": 0.0021404109589041095,
+    "review": 0.10316780821917808,
+    "rule_out": 0.3446061643835616
+   },
+   "anchors": {
+    "teacher": {
+     "pooled": {
+      "share_of_positive_in_rule_outs": 0.1638655462184874,
+      "refer_precision": 0.5454545454545454,
+      "n_refer_with_anchor": 33
+     },
+     "own": {
+      "share_of_positive_in_rule_outs": 0.09243697478991597,
+      "refer_precision": 1.0,
+      "n_refer_with_anchor": 2
+     },
+     "pass": false
+    },
+    "parent": {
+     "pooled": {
+      "share_of_positive_in_rule_outs": 0.0670926517571885,
+      "refer_precision": 0.8157894736842105,
+      "n_refer_with_anchor": 38
+     },
+     "own": {
+      "share_of_positive_in_rule_outs": 0.07028753993610223,
+      "refer_precision": 0.5714285714285714,
+      "n_refer_with_anchor": 7
+     },
+     "pass": true
+    }
+   }
+  },
+  "ecls1998": {
+   "same_decision_trained_on_this_vs_other_cohort": 0.9727205337286879,
+   "same_decision_pooled_vs_own": 0.899184581171238,
+   "shares_pooled": {
+    "indeterminate": 0.3955522609340252,
+    "refer": 0.009191994069681245,
+    "review": 0.0960711638250556,
+    "rule_out": 0.49918458117123793
+   },
+   "shares_own": {
+    "indeterminate": 0.306004447739066,
+    "refer": 0.017346182357301704,
+    "review": 0.09873980726464048,
+    "rule_out": 0.5779095626389918
+   },
+   "anchors": {
+    "teacher": {
+     "pooled": {
+      "share_of_positive_in_rule_outs": 0.1822429906542056,
+      "refer_precision": 0.5714285714285714,
+      "n_refer_with_anchor": 35
+     },
+     "own": {
+      "share_of_positive_in_rule_outs": 0.24766355140186916,
+      "refer_precision": 0.5352112676056338,
+      "n_refer_with_anchor": 71
+     },
+     "pass": true
+    },
+    "parent": {
+     "pooled": {
+      "share_of_positive_in_rule_outs": 0.11619718309859155,
+      "refer_precision": 0.6666666666666666,
+      "n_refer_with_anchor": 45
+     },
+     "own": {
+      "share_of_positive_in_rule_outs": 0.15316901408450703,
+      "refer_precision": 0.6463414634146342,
+      "n_refer_with_anchor": 82
+     },
+     "pass": true
+    }
+   }
+  }
+ },
+ "balance_pass": false,
+ "anchor_pass": false,
+ "transport_pass": true,
+ "pass": false
+}

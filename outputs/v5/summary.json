@@ -1,0 +1,20 @@
+{
+ "ecls2011": {
+  "W1_primary": true,
+  "W1_grade5": true,
+  "W2_primary": false,
+  "W3": false
+ },
+ "ecls1998": {
+  "W1_primary": true,
+  "W1_grade5": true,
+  "W2_primary": false,
+  "W3": false
+ },
+ "W4": {
+  "balance": false,
+  "anchor": false,
+  "transport": true,
+  "pass": false
+ }
+}

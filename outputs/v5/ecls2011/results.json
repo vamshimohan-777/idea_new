@@ -1,0 +1,701 @@
+{
+ "cohort": "ecls2011",
+ "tag": "real microdata",
+ "n": 4672,
+ "anchors": {
+  "parent": {
+   "base_rate": 0.08436657681940701,
+   "n_with_anchor": 3710,
+   "states": {
+    "indeterminate": {
+     "n": 1402,
+     "n_with_anchor": 1083,
+     "anchor_rate": 0.14773776546629733,
+     "share_of_positive": 0.5111821086261981
+    },
+    "refer": {
+     "n": 53,
+     "n_with_anchor": 39,
+     "anchor_rate": 0.46153846153846156,
+     "share_of_positive": 0.05750798722044728
+    },
+    "review": {
+     "n": 492,
+     "n_with_anchor": 365,
+     "anchor_rate": 0.21095890410958903,
+     "share_of_positive": 0.24600638977635783
+    },
+    "rule_out": {
+     "n": 2725,
+     "n_with_anchor": 2223,
+     "anchor_rate": 0.026090868196131354,
+     "share_of_positive": 0.1853035143769968
+    }
+   },
+   "rule_out_rr": 0.30925597766021506,
+   "rule_out_rr_boot": {
+    "se": 0.03621046076514014,
+    "ci95": [
+     0.24507354657295116,
+     0.382400618093754
+    ]
+   },
+   "W1_pass": true,
+   "moved_from_rule_out": {
+    "n_with_anchor": 99,
+    "rate": 0.24242424242424243
+   },
+   "kept_rule_out_rate": 0.026090868196131354,
+   "arm_rule_out_boot": {
+    "se": 2.1745370912240722,
+    "ci95": [
+     5.854340220029681,
+     14.165639399368157
+    ]
+   },
+   "moved_from_refer": {
+    "n_with_anchor": 35,
+    "rate": 0.14285714285714285
+   },
+   "kept_refer": {
+    "n_with_anchor": 39,
+    "rate": 0.46153846153846156
+   },
+   "arm_refer_boot": {
+    "se": 0.14760941129851995,
+    "ci95": [
+     0.07012395118230358,
+     0.6452454099919537
+    ]
+   },
+   "W2_pass_rule_out_arm": true,
+   "W2_pass_refer_arm": true
+  },
+  "teacher": {
+   "base_rate": 0.12612612612612611,
+   "n_with_anchor": 3774,
+   "states": {
+    "indeterminate": {
+     "n": 1402,
+     "n_with_anchor": 1094,
+     "anchor_rate": 0.21755027422303475,
+     "share_of_positive": 0.5
+    },
+    "refer": {
+     "n": 53,
+     "n_with_anchor": 31,
+     "anchor_rate": 0.5806451612903226,
+     "share_of_positive": 0.037815126050420166
+    },
+    "review": {
+     "n": 492,
+     "n_with_anchor": 376,
+     "anchor_rate": 0.30851063829787234,
+     "share_of_positive": 0.24369747899159663
+    },
+    "rule_out": {
+     "n": 2725,
+     "n_with_anchor": 2273,
+     "anchor_rate": 0.04575450945886494,
+     "share_of_positive": 0.2184873949579832
+    }
+   },
+   "rule_out_rr": 0.36276789642385776,
+   "rule_out_rr_boot": {
+    "se": 0.03162623642101075,
+    "ci95": [
+     0.2971725929260416,
+     0.4223336518164592
+    ]
+   },
+   "W1_pass": true,
+   "moved_from_rule_out": {
+    "n_with_anchor": 109,
+    "rate": 0.14678899082568808
+   },
+   "kept_rule_out_rate": 0.04575450945886494,
+   "arm_rule_out_boot": {
+    "se": 0.8587816351795504,
+    "ci95": [
+     1.7152193694463433,
+     5.035595443349754
+    ]
+   },
+   "moved_from_refer": {
+    "n_with_anchor": 30,
+    "rate": 0.3333333333333333
+   },
+   "kept_refer": {
+    "n_with_anchor": 31,
+    "rate": 0.5806451612903226
+   },
+   "arm_refer_boot": {
+    "se": 0.19165092827512034,
+    "ci95": [
+     0.2781965682167295,
+     0.9928441558441558
+    ]
+   },
+   "W2_pass_rule_out_arm": true,
+   "W2_pass_refer_arm": true
+  },
+  "academic": {
+   "base_rate": 0.08632917583761311,
+   "n_with_anchor": 4089,
+   "states": {
+    "indeterminate": {
+     "n": 1402,
+     "n_with_anchor": 1201,
+     "anchor_rate": 0.14654454621149043,
+     "share_of_positive": 0.4985835694050991
+    },
+    "refer": {
+     "n": 53,
+     "n_with_anchor": 42,
+     "anchor_rate": 0.42857142857142855,
+     "share_of_positive": 0.05099150141643059
+    },
+    "review": {
+     "n": 492,
+     "n_with_anchor": 412,
+     "anchor_rate": 0.1796116504854369,
+     "share_of_positive": 0.2096317280453258
+    },
+    "rule_out": {
+     "n": 2725,
+     "n_with_anchor": 2434,
+     "anchor_rate": 0.03492193919474117,
+     "share_of_positive": 0.24079320113314448
+    }
+   },
+   "rule_out_rr": 0.40452070642293664,
+   "rule_out_rr_boot": {
+    "se": 0.03584732100036047,
+    "ci95": [
+     0.3324053806741046,
+     0.4768094867883828
+    ]
+   },
+   "W1_pass": true,
+   "moved_from_rule_out": {
+    "n_with_anchor": 119,
+    "rate": 0.06722689075630252
+   },
+   "kept_rule_out_rate": 0.03492193919474117,
+   "arm_rule_out_boot": {
+    "se": 0.7666909233420874,
+    "ci95": [
+     0.6381081674673988,
+     3.6241631113598323
+    ]
+   },
+   "moved_from_refer": {
+    "n_with_anchor": 36,
+    "rate": 0.3888888888888889
+   },
+   "kept_refer": {
+    "n_with_anchor": 42,
+    "rate": 0.42857142857142855
+   },
+   "arm_refer_boot": {
+    "se": 0.2573753551058787,
+    "ci95": [
+     0.50890376984127,
+     1.5230712632275132
+    ]
+   },
+   "W2_pass_rule_out_arm": false,
+   "W2_pass_refer_arm": false
+  },
+  "disability": {
+   "base_rate": 0.17863835103060588,
+   "n_with_anchor": 3202,
+   "states": {
+    "indeterminate": {
+     "n": 1402,
+     "n_with_anchor": 886,
+     "anchor_rate": 0.255079006772009,
+     "share_of_positive": 0.3951048951048951
+    },
+    "refer": {
+     "n": 53,
+     "n_with_anchor": 17,
+     "anchor_rate": 0.7647058823529411,
+     "share_of_positive": 0.022727272727272728
+    },
+    "review": {
+     "n": 492,
+     "n_with_anchor": 286,
+     "anchor_rate": 0.26223776223776224,
+     "share_of_positive": 0.13111888111888112
+    },
+    "rule_out": {
+     "n": 2725,
+     "n_with_anchor": 2013,
+     "anchor_rate": 0.12816691505216096,
+     "share_of_positive": 0.45104895104895104
+    }
+   },
+   "rule_out_rr": 0.7174658426521318,
+   "rule_out_rr_boot": {
+    "se": 0.030493275348325074,
+    "ci95": [
+     0.6594649252569894,
+     0.7770301272862797
+    ]
+   },
+   "W1_pass": false,
+   "moved_from_rule_out": {
+    "n_with_anchor": 87,
+    "rate": 0.1724137931034483
+   },
+   "kept_rule_out_rate": 0.12816691505216096,
+   "arm_rule_out_boot": {
+    "se": 0.3438264851172171,
+    "ci95": [
+     0.7266720759906732,
+     2.0754303666273675
+    ]
+   },
+   "moved_from_refer": {
+    "n_with_anchor": 26,
+    "rate": 0.38461538461538464
+   },
+   "kept_refer": {
+    "n_with_anchor": 17,
+    "rate": 0.7647058823529411
+   },
+   "arm_refer_boot": {
+    "se": 0.16508262051809655,
+    "ci95": [
+     0.24019483805668018,
+     0.8664705882352939
+    ]
+   },
+   "W2_pass_rule_out_arm": false,
+   "W2_pass_refer_arm": true
+  },
+  "grade5_teacher": {
+   "base_rate": 0.09172413793103448,
+   "n_with_anchor": 2900,
+   "states": {
+    "indeterminate": {
+     "n": 1402,
+     "n_with_anchor": 843,
+     "anchor_rate": 0.14590747330960854,
+     "share_of_positive": 0.462406015037594
+    },
+    "refer": {
+     "n": 53,
+     "n_with_anchor": 32,
+     "anchor_rate": 0.3125,
+     "share_of_positive": 0.03759398496240601
+    },
+    "review": {
+     "n": 492,
+     "n_with_anchor": 275,
+     "anchor_rate": 0.19272727272727272,
+     "share_of_positive": 0.19924812030075187
+    },
+    "rule_out": {
+     "n": 2725,
+     "n_with_anchor": 1750,
+     "anchor_rate": 0.045714285714285714,
+     "share_of_positive": 0.3007518796992481
+    }
+   },
+   "rule_out_rr": 0.4983888292158969,
+   "rule_out_rr_boot": {
+    "se": 0.04613510210094359,
+    "ci95": [
+     0.4086423432820349,
+     0.5887908278925419
+    ]
+   },
+   "W1_pass": true,
+   "moved_from_rule_out": {
+    "n_with_anchor": 79,
+    "rate": 0.1518987341772152
+   },
+   "kept_rule_out_rate": 0.045714285714285714,
+   "arm_rule_out_boot": {
+    "se": 1.0025950861971575,
+    "ci95": [
+     1.5800387415616532,
+     5.610716150933541
+    ]
+   },
+   "moved_from_refer": {
+    "n_with_anchor": 21,
+    "rate": 0.047619047619047616
+   },
+   "kept_refer": {
+    "n_with_anchor": 32,
+    "rate": 0.3125
+   },
+   "arm_refer_boot": {
+    "se": 0.19251500700186586,
+    "ci95": [
+     0.0,
+     0.6618872549019608
+    ]
+   },
+   "W2_pass_rule_out_arm": true,
+   "W2_pass_refer_arm": true
+  },
+  "direct_executive_function": {
+   "base_rate": 0.09115347018572825,
+   "n_with_anchor": 4092,
+   "states": {
+    "indeterminate": {
+     "n": 1402,
+     "n_with_anchor": 1202,
+     "anchor_rate": 0.1405990016638935,
+     "share_of_positive": 0.45308310991957107
+    },
+    "refer": {
+     "n": 53,
+     "n_with_anchor": 43,
+     "anchor_rate": 0.27906976744186046,
+     "share_of_positive": 0.032171581769437
+    },
+    "review": {
+     "n": 492,
+     "n_with_anchor": 412,
+     "anchor_rate": 0.19174757281553398,
+     "share_of_positive": 0.21179624664879357
+    },
+    "rule_out": {
+     "n": 2725,
+     "n_with_anchor": 2435,
+     "anchor_rate": 0.046406570841889115,
+     "share_of_positive": 0.30294906166219837
+    }
+   },
+   "rule_out_rr": 0.5091037208713411,
+   "rule_out_rr_boot": {
+    "se": 0.037869274078980344,
+    "ci95": [
+     0.4343228277246283,
+     0.5825145996018202
+    ]
+   },
+   "W1_pass": true,
+   "moved_from_rule_out": {
+    "n_with_anchor": 119,
+    "rate": 0.1092436974789916
+   },
+   "kept_rule_out_rate": 0.046406570841889115,
+   "arm_rule_out_boot": {
+    "se": 0.6485878718085728,
+    "ci95": [
+     1.1139350152711016,
+     3.733384117118962
+    ]
+   },
+   "moved_from_refer": {
+    "n_with_anchor": 36,
+    "rate": 0.3888888888888889
+   },
+   "kept_refer": {
+    "n_with_anchor": 43,
+    "rate": 0.27906976744186046
+   },
+   "arm_refer_boot": {
+    "se": 0.6141794797935893,
+    "ci95": [
+     0.6739823044602457,
+     3.1226979472140766
+    ]
+   },
+   "W2_pass_rule_out_arm": true,
+   "W2_pass_refer_arm": false
+  }
+ },
+ "W3": {
+  "groups": {
+   "F|BLACK": {
+    "n": 263,
+    "rule_out_share": 0.5513307984790875,
+    "anchors": {
+     "parent": {
+      "n_rule_outs_with_anchor": 101,
+      "events": 3,
+      "rate_in_rule_outs": 0.0297029702970297,
+      "group_base_rate": 0.10326086956521739
+     },
+     "teacher": {
+      "n_rule_outs_with_anchor": 110,
+      "events": 11,
+      "rate_in_rule_outs": 0.1,
+      "group_base_rate": 0.175
+     },
+     "academic": {
+      "n_rule_outs_with_anchor": 123,
+      "events": 7,
+      "rate_in_rule_outs": 0.056910569105691054,
+      "group_base_rate": 0.10138248847926268
+     },
+     "disability": {
+      "n_rule_outs_with_anchor": 106,
+      "events": 10,
+      "rate_in_rule_outs": 0.09433962264150944,
+      "group_base_rate": 0.12429378531073447
+     },
+     "grade5_teacher": {
+      "n_rule_outs_with_anchor": 74,
+      "events": 5,
+      "rate_in_rule_outs": 0.06756756756756757,
+      "group_base_rate": 0.09302325581395349
+     },
+     "direct_executive_function": {
+      "n_rule_outs_with_anchor": 123,
+      "events": 15,
+      "rate_in_rule_outs": 0.12195121951219512,
+      "group_base_rate": 0.14746543778801843
+     }
+    }
+   },
+   "F|HISP": {
+    "n": 505,
+    "rule_out_share": 0.6336633663366337,
+    "anchors": {
+     "parent": {
+      "n_rule_outs_with_anchor": 250,
+      "events": 12,
+      "rate_in_rule_outs": 0.048,
+      "group_base_rate": 0.09462915601023018
+     },
+     "teacher": {
+      "n_rule_outs_with_anchor": 266,
+      "events": 5,
+      "rate_in_rule_outs": 0.018796992481203006,
+      "group_base_rate": 0.06053268765133172
+     },
+     "academic": {
+      "n_rule_outs_with_anchor": 289,
+      "events": 22,
+      "rate_in_rule_outs": 0.07612456747404844,
+      "group_base_rate": 0.1197339246119734
+     },
+     "disability": {
+      "n_rule_outs_with_anchor": 255,
+      "events": 15,
+      "rate_in_rule_outs": 0.058823529411764705,
+      "group_base_rate": 0.11825192802056556
+     },
+     "grade5_teacher": {
+      "n_rule_outs_with_anchor": 222,
+      "events": 6,
+      "rate_in_rule_outs": 0.02702702702702703,
+      "group_base_rate": 0.03133903133903134
+     },
+     "direct_executive_function": {
+      "n_rule_outs_with_anchor": 289,
+      "events": 34,
+      "rate_in_rule_outs": 0.11764705882352941,
+      "group_base_rate": 0.14634146341463414
+     }
+    }
+   },
+   "F|WHITE": {
+    "n": 1148,
+    "rule_out_share": 0.7064459930313589,
+    "anchors": {
+     "parent": {
+      "n_rule_outs_with_anchor": 691,
+      "events": 5,
+      "rate_in_rule_outs": 0.00723589001447178,
+      "group_base_rate": 0.029535864978902954
+     },
+     "teacher": {
+      "n_rule_outs_with_anchor": 701,
+      "events": 17,
+      "rate_in_rule_outs": 0.024251069900142655,
+      "group_base_rate": 0.052742616033755275
+     },
+     "academic": {
+      "n_rule_outs_with_anchor": 735,
+      "events": 14,
+      "rate_in_rule_outs": 0.01904761904761905,
+      "group_base_rate": 0.05440158259149357
+     },
+     "disability": {
+      "n_rule_outs_with_anchor": 612,
+      "events": 86,
+      "rate_in_rule_outs": 0.14052287581699346,
+      "group_base_rate": 0.17070217917675545
+     },
+     "grade5_teacher": {
+      "n_rule_outs_with_anchor": 533,
+      "events": 16,
+      "rate_in_rule_outs": 0.0300187617260788,
+      "group_base_rate": 0.04160887656033287
+     },
+     "direct_executive_function": {
+      "n_rule_outs_with_anchor": 735,
+      "events": 15,
+      "rate_in_rule_outs": 0.02040816326530612,
+      "group_base_rate": 0.04846686449060336
+     }
+    }
+   },
+   "M|BLACK": {
+    "n": 267,
+    "rule_out_share": 0.4044943820224719,
+    "anchors": {
+     "parent": {
+      "n_rule_outs_with_anchor": 69,
+      "events": 7,
+      "rate_in_rule_outs": 0.10144927536231885,
+      "group_base_rate": 0.20540540540540542
+     },
+     "teacher": {
+      "n_rule_outs_with_anchor": 80,
+      "events": 15,
+      "rate_in_rule_outs": 0.1875,
+      "group_base_rate": 0.31155778894472363
+     },
+     "academic": {
+      "n_rule_outs_with_anchor": 88,
+      "events": 6,
+      "rate_in_rule_outs": 0.06818181818181818,
+      "group_base_rate": 0.14678899082568808
+     },
+     "disability": {
+      "n_rule_outs_with_anchor": 66,
+      "events": 7,
+      "rate_in_rule_outs": 0.10606060606060606,
+      "group_base_rate": 0.17721518987341772
+     },
+     "grade5_teacher": {
+      "n_rule_outs_with_anchor": 48,
+      "events": 10,
+      "rate_in_rule_outs": 0.20833333333333334,
+      "group_base_rate": 0.29133858267716534
+     },
+     "direct_executive_function": {
+      "n_rule_outs_with_anchor": 88,
+      "events": 7,
+      "rate_in_rule_outs": 0.07954545454545454,
+      "group_base_rate": 0.13761467889908258
+     }
+    }
+   },
+   "M|HISP": {
+    "n": 528,
+    "rule_out_share": 0.4147727272727273,
+    "anchors": {
+     "parent": {
+      "n_rule_outs_with_anchor": 174,
+      "events": 8,
+      "rate_in_rule_outs": 0.04597701149425287,
+      "group_base_rate": 0.12864077669902912
+     },
+     "teacher": {
+      "n_rule_outs_with_anchor": 190,
+      "events": 8,
+      "rate_in_rule_outs": 0.042105263157894736,
+      "group_base_rate": 0.1822429906542056
+     },
+     "academic": {
+      "n_rule_outs_with_anchor": 206,
+      "events": 16,
+      "rate_in_rule_outs": 0.07766990291262135,
+      "group_base_rate": 0.1837160751565762
+     },
+     "disability": {
+      "n_rule_outs_with_anchor": 168,
+      "events": 29,
+      "rate_in_rule_outs": 0.17261904761904762,
+      "group_base_rate": 0.22346368715083798
+     },
+     "grade5_teacher": {
+      "n_rule_outs_with_anchor": 165,
+      "events": 10,
+      "rate_in_rule_outs": 0.06060606060606061,
+      "group_base_rate": 0.11731843575418995
+     },
+     "direct_executive_function": {
+      "n_rule_outs_with_anchor": 206,
+      "events": 15,
+      "rate_in_rule_outs": 0.07281553398058252,
+      "group_base_rate": 0.18125
+     }
+    }
+   },
+   "M|WHITE": {
+    "n": 1307,
+    "rule_out_share": 0.5394032134659525,
+    "anchors": {
+     "parent": {
+      "n_rule_outs_with_anchor": 608,
+      "events": 12,
+      "rate_in_rule_outs": 0.019736842105263157,
+      "group_base_rate": 0.09274563820018365
+     },
+     "teacher": {
+      "n_rule_outs_with_anchor": 598,
+      "events": 38,
+      "rate_in_rule_outs": 0.06354515050167224,
+      "group_base_rate": 0.17161410018552875
+     },
+     "academic": {
+      "n_rule_outs_with_anchor": 632,
+      "events": 11,
+      "rate_in_rule_outs": 0.01740506329113924,
+      "group_base_rate": 0.05454545454545454
+     },
+     "disability": {
+      "n_rule_outs_with_anchor": 483,
+      "events": 82,
+      "rate_in_rule_outs": 0.16977225672877846,
+      "group_base_rate": 0.23722627737226276
+     },
+     "grade5_teacher": {
+      "n_rule_outs_with_anchor": 464,
+      "events": 27,
+      "rate_in_rule_outs": 0.05818965517241379,
+      "group_base_rate": 0.12895662368112543
+     },
+     "direct_executive_function": {
+      "n_rule_outs_with_anchor": 632,
+      "events": 12,
+      "rate_in_rule_outs": 0.0189873417721519,
+      "group_base_rate": 0.052768166089965395
+     }
+    }
+   }
+  },
+  "ranges": {
+   "parent": [
+    0.00723589001447178,
+    0.10144927536231885
+   ],
+   "teacher": [
+    0.018796992481203006,
+    0.1875
+   ],
+   "academic": [
+    0.01740506329113924,
+    0.07766990291262135
+   ],
+   "disability": [
+    0.058823529411764705,
+    0.17261904761904762
+   ],
+   "grade5_teacher": [
+    0.02702702702702703,
+    0.20833333333333334
+   ],
+   "direct_executive_function": [
+    0.0189873417721519,
+    0.12195121951219512
+   ]
+  },
+  "pass": false
+ },
+ "W1_primary_pass": true,
+ "W1_grade5_pass": true,
+ "W2_primary_pass": false
+}
