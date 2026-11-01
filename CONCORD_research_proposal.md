@@ -821,3 +821,16 @@ Each must pass in both directions.
 ### 21.4 Limits
 
 These are the same national study design and instruments, in the same country, and the children are not new to this project. W4 already showed about 97% agreement with a similar construction, so X4 is not a blind test. No gate here uses a clinical diagnosis. This is internal-external validation and does not replace a truly independent cohort.
+
+### 21.5 v6 results (2026-11-01)
+
+Gates ran on commit `32eb6bb`, with the plan frozen and pushed first. Numbers are in `outputs/v6/`.
+
+| Gate | Trained on 2011, tested on 1998 | Trained on 1998, tested on 2011 |
+|---|---|---|
+| **X1**, rule-out risk ratio | **Pass**: parent 0.21, teacher 0.32, academic 0.42, grade 5 teacher 0.45 | **Pass**: parent 0.16, teacher 0.33, academic 0.49, grade 5 teacher 0.45 |
+| **X2**, referral precision | **Pass**: parent 71% (base 10%), teacher 51% (base 9%) | **Pass**: parent 83% (base 8%), teacher 53% (base 13%) |
+| **X3**, share at "high" (nominal 10%) | **Pass**: parent 11.2%, teacher 10.1% | **Pass**: parent 8.3%, teacher 10.5% |
+| **X4**, same decision as a model trained on the target | **Pass**: 95.5% | **Pass**: 95.7% |
+
+Every gate passed in both directions. §21.4's limits apply. Prior art for "and" and "or" informant rules exists in the research literature; `REFINEMENT_v4.md` gives the revised ratings.

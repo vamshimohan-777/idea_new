@@ -1,6 +1,6 @@
 > **CONFIDENTIAL. Draft for patent-agent review. Do not disclose before filing.**
 > No public disclosure has occurred as of 2026-11-01: the repository is private, and nothing has been published or presented.
-> **Counsel:** corrected after the audit in `REFINEMENT_v4.md`. The evidence gate (§5.5A, claims 21–23) is new. It passed frozen tests against a later teacher's rating in two cohorts, but has not been tested against a diagnosis. Please also review inventorship, because parts of this draft and of the gate design were machine-generated, and judge claim 1(e) in light of the smaller effect now stated.
+> **Counsel:** corrected after the audit in `REFINEMENT_v4.md`. The evidence gate (§5.5A, claims 21–23) is new. It passed frozen tests against a later teacher's rating in two cohorts, but has not been tested against a diagnosis. Note that "and" and "or" rules for combining parent and teacher ratings exist in the research literature, which bears on claims 21–22; a quick patent search found nothing blocking, but it was not a professional search. Please also review inventorship, because parts of this draft and of the gate design were machine-generated, and judge claim 1(e) in light of the smaller effect now stated.
 
 # Provisional patent specification (draft)
 
@@ -198,7 +198,7 @@ This gate addresses a limit of §5.5. Requiring that two settings be *observed* 
 - **Review:** both settings are observed, and either P ≥ p_refer without both elevated, or one setting is high while the other is not elevated. The output directs a clinician to the disagreement and does not average it away.
 - **Indeterminate:** all available scales are observed and none of the above holds.
 
-A further embodiment runs the reconciliation under a second reference population and reports whether the decision changes.
+A further embodiment runs the reconciliation under a second reference population and reports whether the decision changes. Another restricts the parameter store to scales shared across reference populations, with style loadings constrained to be non-negative. Trained on one national cohort and applied unchanged to another, that embodiment matched a model trained on the target cohort for about 96% of subjects.
 
 **Example results.** Against a first-grade teacher's top-decile rating, in two national cohorts: children moved from rule-out to review had 3.2 and 9.9 times the rate of those remaining as rule-outs, and children moved from referral to review had 0.57 and 0.36 times the rate of those remaining as referrals. Referral precision on this rating rose from 46% to 58% and from 44% to 54%. Referral rates fell, and about 10% of subjects went to review.
 

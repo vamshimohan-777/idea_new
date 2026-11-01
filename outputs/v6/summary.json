@@ -1,0 +1,14 @@
+{
+ "ecls2011_to_ecls1998": {
+  "X1": true,
+  "X2": true,
+  "X3": true,
+  "X4": true
+ },
+ "ecls1998_to_ecls2011": {
+  "X1": true,
+  "X2": true,
+  "X3": true,
+  "X4": true
+ }
+}

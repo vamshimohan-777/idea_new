@@ -64,6 +64,40 @@ This table was added after seeing the gates, because a risk ratio does not show 
 
 **One deviation.** Preflight found that the 2011 file suppresses teacher IDs as `-2`, which the frozen code would have read as the same teacher. I fixed and pushed this before any v4 outcome was computed (proposal §19.5).
 
+## Open-data validation (v5 and v6)
+
+Only open data can be used. A search found no open independent cohort: ECLS-K:2024 is not on the NCES data products page. So v5 tested outcomes not from a teacher, and v6 tested across the two cohorts. Both plans were frozen and pushed before their outcomes were computed.
+
+### Cross-cohort validation (v6): all gates passed
+
+The model uses the ten shared scales with non-negative style loadings. It was trained on one cohort, including its raw-score reference, and applied unchanged to the other, about 12 years apart.
+
+| Gate | Trained on 2011, tested on 1998 | Trained on 1998, tested on 2011 |
+|---|---|---|
+| **X1**, rule-out risk ratio | **Pass**: parent 0.21, teacher 0.32, academic 0.42, grade 5 teacher 0.45 | **Pass**: parent 0.16, teacher 0.33, academic 0.49, grade 5 teacher 0.45 |
+| **X2**, referral precision | **Pass**: parent 71% (base 10%), teacher 51% (base 9%) | **Pass**: parent 83% (base 8%), teacher 53% (base 13%) |
+| **X3**, share at "high" (nominal 10%) | **Pass**: parent 11.2%, teacher 10.1% | **Pass**: parent 8.3%, teacher 10.5% |
+| **X4**, same decision as a model trained on the target | **Pass**: 95.5% | **Pass**: 95.7% |
+
+All intervals in X1 and X2 clear their criteria. This is the strongest result on this branch.
+
+- **The engine split is mostly a modelling problem.** The shipped engines agreed 63–64% of the time. On shared scales with non-negative style loadings, models trained on separate cohorts agree about 96% of the time. The app still ships the two older engines, so this is not yet in the product.
+- **Limits.** This is the same study design, instruments and country, and these children are not new to the project. X4 was not blind, because W4 had already shown about 97% with a similar construction. There is still no clinical diagnosis.
+- **What stays weak.** Only 1.0–1.3% of children are referred outright, and 39–42% are undetermined. Rule-outs still hold 8–25% of later-high children, depending on the outcome. Referral rates still differ widely by subgroup (8- to 15-fold between Black boys and White girls).
+
+### Outcomes not from a teacher (v5): mixed
+
+| Gate | 2011 | 1998 | Verdict |
+|---|---|---|---|
+| **W1**, rule-outs lower risk: parent / academic / grade 5 teacher | **Pass**: 0.31 / 0.40 / 0.50 | **Pass**: 0.26 / 0.51 / 0.55 | Supported, including four years on |
+| Later disability, secondary and broad | 0.72 (limit above 0.75) | 0.88 | Weak: not specific to attention or behaviour |
+| **W2**, gate moves the right children | **Fail**: academic fails both arms | **Fail**: refer arm fails on both | Not supported beyond the teacher anchor |
+| **W3**, subgroup gap in rule-outs | **Fail**: parent 9.4 points, academic 6.1 | **Fail**: parent 5.7, academic 6.1 | Not supported |
+| **W4**, one pooled reference | **Fail overall**; transport passes at 97% | | Mixed |
+
+- **Refer-to-review was overstated in v4.** Those children look low on the anchor from the setting that was low, and high on the other. In 1998, 70% of them are later parent-high, against 65% of those still referred. Sending them to review is justified because the disagreement persists, not because they are lower need.
+- **Rater bias alone does not explain the subgroup gap.** The 2011 gap among rule-outs narrows from 16.9 points on the teacher anchor to 9.4 (parent) and 6.1 (academic), but does not close. For 2011 Black boys, 18.8% on the teacher anchor becomes 10.1% and 6.8%, on small counts (7 of 69, 6 of 88). Academic scores also reflect schooling and family resources, so this does not establish a cause.
+
 ## What was tested, and how far to trust it
 
 | Evidence type | Meaning | Used for |
@@ -167,6 +201,7 @@ The new gate has costs of its own. In the model world it asks about one more sca
 | [concord/engine_v4.py](concord/engine_v4.py) | New gate with `review` and `indeterminate` states, setting composites, adaptive controller. v2 parameters reused and unchanged |
 | [concord/audit_v4.py](concord/audit_v4.py) | This audit, with no microdata needed |
 | [concord/gates_v4.py](concord/gates_v4.py), [concord/posthoc_v4.py](concord/posthoc_v4.py) | Frozen real-data gates V1–V8 with school-clustered inference, and the labelled post-hoc breakdown |
+| [concord/gates_v5.py](concord/gates_v5.py), [concord/gates_v6.py](concord/gates_v6.py) | Frozen gates on outcomes not from a teacher, and cross-cohort validation |
 | [app/](app/) | Shows the new gate, a second-engine check, informant contacts in the replay, and honest claims. "Rule out" became "No referral indicated for now". The old `decision` field stays for parity |
 | [tests/test_v4.py](tests/test_v4.py), [app/tests/run-parity-v4.js](app/tests/run-parity-v4.js) | Gate rules, frozen-simulator equivalence, end-to-end gates on a synthetic frame, document numbers, frozen hashes, JS/Python parity |
 | [drafts/](drafts/) | Manuscript and patent corrected to match this report |
@@ -181,17 +216,21 @@ The repository's 4.5 / 4 / 4 (novelty / Q1 / patent) rested on the claims above.
 
 | Level | Novelty | Q1 | Patent (US) |
 |---|---|---|---|
-| Now: V1 and V2 passed; V3, V4 and V6 failed | 3.5 | 3 | 3 |
-| Plus an independent cohort and a clinical anchor | 4 | 4 | 3.5 |
+| Now: cross-cohort validation passed; fairness failed; no clinical outcome | 3.5 | 3.5 | 3 |
+| Plus ECLS-K:2024, if it is released with these scales | 3.5 | 3.5–4 | 3 |
+| Plus a clinical outcome and a validated crosswalk (needs non-open data) | 4 | 4–4.5 | 3.5 |
+
+**All three above 4 is not reachable on open data, and this table does not pretend otherwise.** Q1 above 4 needs a clinical outcome. Patent above 4 needs an element that controls an instrument and a clean professional search. Novelty is limited by prior art: "and" and "or" rules for combining parent and teacher ratings are already in the research literature, so the evidence gate alone is not new. The defensible novelty is the combination, and only a professional search can settle that. A quick patent search found nothing blocking, which is not clearance.
 
 - **Novelty.** The maths is a known factor model and the order is static. The defensible new parts are the per-child evidence gate and the product integration.
 - **Patent.** The inventive-step effect shrinks to 1–4% against the realistic comparator, and contacts go up. The evidence gate is a candidate new claim, but an examiner may call it an obvious application of DSM logic. Counsel should judge this and should also review inventorship, because parts of these drafts were machine-generated.
 
 ## What should happen next, in order
 
-1. **Fix the inputs.** Clinics do not have ECLS-K scale scores. Without a crosswalk from a usable instrument (SNAP-IV is public domain; Vanderbilt and Conners are what clinics use), this is a demonstrator and not a product. This is the largest gap between the repository and a real tool, and it needs a linking study.
-2. **Get an independent cohort and a clinical anchor.** All outcomes so far are ratings or parent-reported medication. Only a non-teacher anchor can separate need from rater bias in V6, so do this before relying on the gate for any subgroup.
-3. **Choose one reference per population.** V4 failed, so stop treating the two engines as equivalents. The app shows both for now, as a warning.
+1. **Ship the ten-scale model in the app.** It replaces the two disagreeing engines with the version that passed cross-cohort validation. It needs export, parity tests and a rebuild, and drops the device tasks and two teacher scales.
+2. **Write up the open-data paper.** Cross-cohort validation plus frozen plans and reported failures is a credible methods paper. Do it after the filing decision.
+3. **Rerun v6 on ECLS-K:2024 when NCES releases it,** if it includes these scales. That would be the first truly new open cohort.
 4. **Stop treating a single-setting rule-out as closing a case,** at least on the 1998 reference.
-5. **Take regulatory advice before any real use.** A tool that recommends referral for children may count as a medical device. Nothing in the repository addresses this.
-6. **Take the evidence gate to counsel, then decide on filing.** It now has real-data support, so it is the strongest candidate claim. Do not disclose publicly before filing. The manuscript can be updated from these results, but expect reviewers to press on the teacher anchor and V6.
+5. **Without open data, these stay out of reach:** a crosswalk from a clinical instrument and a clinical outcome. Until then this is a validated demonstrator and not a clinical tool.
+6. **Take regulatory advice before any real use.** A tool that recommends referral for children may count as a medical device. Nothing in the repository addresses this.
+7. **Take the evidence gate and the ten-scale reference to counsel, then decide on filing.** Do not disclose publicly before filing. Tell counsel about the "and" and "or" rule literature.

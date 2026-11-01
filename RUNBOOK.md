@@ -69,6 +69,14 @@ python -I concord/pipeline.py posthoc-v4
 
 On a machine short of memory, set `OPENBLAS_NUM_THREADS=1` and `ARROW_DEFAULT_MEMORY_POOL=system` first.
 
+**v5 and v6** (§20, §21). Run `extract` and `extract-1998` again first if your extracts predate the academic-score columns.
+```bash
+python -I concord/pipeline.py gates-v5
+```
+```bash
+python -I concord/pipeline.py gates-v6
+```
+
 **v4 tests:**
 ```bash
 python -m unittest discover -s tests
@@ -109,4 +117,4 @@ py -3.11 -I concord/pipeline.py report
 - **Patent:** a professional prior-art search, then a provisional filing, using `drafts/provisional_patent_concord.md`. Do this *before* any submission or preprint.
 - **OSF:** the existing plans, v4 included, can only be filed as retrospective, and must be labelled so. Register the next plan before it runs.
 - **Manuscript:** fill in authors, funding, the ethics-exemption wording and the references marked [verify], then submit once the patent is filed.
-- **External validation** (optional; strengthens the paper): the Millennium Cohort Study (UK Data Service) or Fragile Families, both of which need registration.
+- **External validation:** the project is limited to open data, so the Millennium Cohort Study and Fragile Families, which need registration, are out of scope. Rerun v6 on ECLS-K:2024 if NCES releases it.

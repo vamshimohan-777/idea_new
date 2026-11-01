@@ -11,14 +11,17 @@ Concord is a cross-informant reconciliation engine and offline product for neuro
 
 The engine was evaluated on two US national cohorts (ECLS-K:2011, n = 18,174; ECLS-K 1998–99, n = 21,409) under internally time-stamped, SHA-256-frozen plans (`outputs/frozen/`). Nothing has been externally registered.
 
-An audit corrected the earlier claims and found a defect in the old gate, which could rule out or refer on one setting's report alone. **Read [REFINEMENT_v4.md](REFINEMENT_v4.md) first.** The new gate passed its frozen real-data tests against a later teacher's rating. Fairness and engine-agreement tests failed, and it is not ready for clinical use.
+An audit corrected the earlier claims and found a defect in the old gate, which could rule out or refer on one setting's report alone. **Read [REFINEMENT_v4.md](REFINEMENT_v4.md) first.** A ten-scale version trained on one cohort passed every frozen test on the other, in both directions. Subgroup fairness tests failed, no clinical diagnosis has been tested, and it is not ready for clinical use.
 
 | Claim | Status |
 |---|---|
+| Trained on one cohort, rule-outs and referrals hold up on the other | supported in both directions (v6: X1–X4) |
+| Rule-outs are lower risk on parent, academic and grade 5 teacher outcomes | supported in both cohorts (W1) |
 | The new gate moves the right children, on a later teacher's rating | supported in both cohorts (V2) |
+| ...and on outcomes not from a teacher | not supported (W2) |
 | Parent-only rule-outs are lower-risk on that rating | supported (V1), but 1998 rule-outs still hold 35.5% of later-high children, so not "safe" |
-| Decisions are comparable across subgroups | not supported (V6); need and rater bias cannot be separated here |
-| Decisions do not depend on the reference cohort | not supported (V4: 63–64% same decision) |
+| Decisions are comparable across subgroups | not supported (V6, W3); gaps narrow but persist on outcomes not from a teacher |
+| Decisions do not depend on the reference cohort | shipped engines no (V4: 63–64% same); ten-scale model yes (X4: about 96%), not yet in the app |
 | An adaptive or joint question order is worth its extra contacts | not supported (V3); the default is now one informant first |
 | The teacher-minus-parent component tracks relative age | 1998 yes; 2011 not after correcting for two looks (V5) |
 | The flag rate is near 10% in every subgroup | true by construction; says nothing about equity |
@@ -65,8 +68,8 @@ The analysis uses only de-identified NCES public-use files, freely downloadable 
 
 ## Still to do (owner)
 
-1. Validate a crosswalk from an instrument clinics actually use. Until then the app is a demonstrator.
-2. An independent cohort with a clinical, non-teacher anchor.
+1. Ship the ten-scale model in the app.
+2. Rerun cross-cohort validation on ECLS-K:2024 when NCES releases it. A clinical outcome and a crosswalk from a clinical instrument need data that is not open.
 3. Take regulatory advice before any real use.
 4. A professional prior-art search and an inventorship review, then a provisional filing using `drafts/provisional_patent_concord.md`.
 5. Any OSF filing of the existing plans must be labelled retrospective. Register the next plan before it runs.

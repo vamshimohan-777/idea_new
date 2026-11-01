@@ -1,11 +1,11 @@
 > **CONFIDENTIAL draft. Do not submit or post a preprint until the provisional patent application has been filed.**
-> **Draft.** Corrected after the audit in `REFINEMENT_v4.md`. Sections 3.1–3.6 report the old gate; section 3.7 reports the corrected gate on real data. The analysis plans were not externally registered.
+> **Draft.** Corrected after the audit in `REFINEMENT_v4.md`. Sections 3.1–3.6 report the old gate; sections 3.7 and 3.8 report the corrected gate on real data. The analysis plans were not externally registered.
 > **Target:** *Journal of Biomedical Informatics* (Q1). Alternatives: *JAMIA*, *Artificial Intelligence in Medicine*, *IEEE JBHI*.
 > References were checked against their DOIs and PubMed records on 2026-11-01.
 > Figures are in `drafts/figures/`: Figure 1 = `patent_fig1_architecture.svg`, Figure 2 = `paper_fig2_queries.svg`, Figure 3 = `paper_fig3_relative_age.svg`, Figure 4 = `paper_fig4_flag_or.svg`.
 > The working product, an offline single-file app, is `app/dist/concord.html`. It can serve as the software supplement.
 
-# Concord: a cross-informant reconciliation engine for neurodevelopmental assessment, with internal evaluation in two US national cohorts
+# Concord: a cross-informant reconciliation engine for neurodevelopmental assessment, with cross-cohort validation in two US national cohorts
 
 **Authors:** [to be completed]
 
@@ -30,10 +30,11 @@ We evaluated Concord on two de-identified public-use cohorts of US kindergartner
 - **Single-setting agreement.** With the teacher report withheld, 0.7% (2011; exact 95% CI 0.02–4.0) and 0.0% (1998; 0–1.8) of children whom the same model would refer on full data received a confident rule-out. Confident decisions agreed with the model's full-data decision in 99.8% and 100% of cases, against 94% for always ruling out. No independent outcome was used.
 - **Question order.** A joint order across informants needed 5.74 and 4.86 queries on average, against 5.98 (teacher-first, 2011) and 4.92 (parent-first, 1998) for the better one-informant-first order: 4.0% and 1.2% fewer, with 95% CIs below zero. The order is fixed per cohort, does not depend on a child's answers, and returns to informants more often.
 - **Decision rule behaviour.** The old gate required two forms, not concern in two settings. On constructed inputs it ruled out a child at the teacher's 99th percentile and referred one at the teacher's 16th. The two fitted engines reached the same decision for 66% of model-simulated children. A corrected gate requiring concern in both settings was then tested against a later teacher's rating. Children it moved out of the old rule-out group had 3.2 and 9.9 times the later-high rate of those kept, and children moved out of the old referral group had 0.57 and 0.36 times the rate of those kept (school-clustered CIs excluding 1). Rule-outs still contained 22–25% of later-high children, referral rates differed up to 10-fold across sex × race groups, and the engines agreed for 63–64% of real children.
+- **Cross-cohort validation.** A ten-scale model trained on one cohort and applied unchanged to the other gave rule-out risk ratios of 0.16–0.49 on later parent, teacher, academic and grade 5 teacher outcomes, with referral precision of 51–83%, and it matched a model trained on the target cohort for about 96% of children. Effects of the gate on outcomes not from a teacher were inconsistent.
 - **Relative age.** The teacher-minus-parent component increased with a child's relative youth in 1998 (+0.016 SD per month, p = 6 × 10⁻⁵). In 2011 one planned test failed (p = 0.14) and its replication gave +0.012 SD per month (p = 0.009), which does not survive correction for two looks. Standard errors ignore school clustering.
 - **Consistency flag.** Flag rates matched the nominal level in every subgroup, as the conformal construction guarantees. The flag predicted decision instability in 1998 (OR 1.92 and 1.77) but not in 2011 (OR 1.08 and 1.13).
 
-**Conclusion.** Per-child reconciliation is feasible offline, but a model-based consensus alone should not drive referral: it can override one setting's report, and it depends on the reference cohort. Gains from ordering questions across informants were small. A decision rule requiring concern in both settings improved on a two-form rule against a later teacher's rating. Subgroup differences that this anchor cannot explain, and the lack of a clinical outcome, preclude any claim of safety.
+**Conclusion.** Per-child reconciliation is feasible offline, but a model-based consensus alone should not drive referral: it can override one setting's report, and it depends on the reference cohort. Gains from ordering questions across informants were small. A decision rule requiring concern in both settings improved on a two-form rule against a later teacher's rating. A ten-scale version transferred across cohorts born about 12 years apart. Persistent subgroup differences and the lack of a clinical outcome preclude any claim of safety.
 
 **Keywords:** informant discrepancy; ADHD; adaptive assessment; clinical decision support; conformal prediction; cellular sheaf; neurodevelopmental disorders.
 
@@ -50,6 +51,7 @@ We evaluated Concord on two de-identified public-use cohorts of US kindergartner
 **Tools do not reconcile.** Rating instruments are still scored one informant at a time, and reconciliation is left to the clinician.
 
 **Existing approaches each cover part of the problem.**
+- *Informant combination rules:* "and" and "or" rules for parent and teacher ratings are studied in the literature [add citation, verify: PMC7864845]; they are not per-child probabilistic reconciliation.
 - *Psychometric models* (multitrait–multimethod and trifactor models [6,7]) explain agreement at the population level, but they are not per-child decision tools.
 - *Adaptive assessment systems* choose the next question for a single respondent [15,18].
 - *Machine-learning classifiers* combine parent and teacher questionnaires as features [17].
@@ -288,6 +290,21 @@ The next table is descriptive and post hoc.
 
 The anchor is itself a teacher rating. It cannot separate a difference in need from rater bias, which limits the interpretation of V6 and of the referral arm of V2.
 
+### 3.8 Outcomes not from a teacher, and cross-cohort validation
+
+Frozen plans preceded both analyses. Rule-out risk ratios within cohort, 2011 and 1998: later parent rating 0.31 and 0.26; direct academic scores 0.40 and 0.51; grade 5 teacher 0.50 and 0.55. The gate's effect on moved children was not consistent across these outcomes: W2 failed in both cohorts. Children moved from referral to review remain high on the outcome from the setting that was high. Subgroup ranges in rule-outs narrowed on these outcomes but stayed above the criterion.
+
+In cross-cohort validation the model used ten shared scales with non-negative style loadings:
+
+| Gate | Trained on 2011, tested on 1998 | Trained on 1998, tested on 2011 |
+|---|---|---|
+| **X1**, rule-out risk ratio | **Pass**: parent 0.21, teacher 0.32, academic 0.42, grade 5 teacher 0.45 | **Pass**: parent 0.16, teacher 0.33, academic 0.49, grade 5 teacher 0.45 |
+| **X2**, referral precision | **Pass**: parent 71% (base 10%), teacher 51% (base 9%) | **Pass**: parent 83% (base 8%), teacher 53% (base 13%) |
+| **X3**, share at "high" (nominal 10%) | **Pass**: parent 11.2%, teacher 10.1% | **Pass**: parent 8.3%, teacher 10.5% |
+| **X4**, same decision as a model trained on the target | **Pass**: 95.5% | **Pass**: 95.7% |
+
+This is internal-external validation: the same study design and instruments, in children already analysed in other forms. Only 1.0–1.3% of children were referred outright, and 39–42% were undetermined.
+
 ## 4. Discussion
 
 ### 4.1 Principal findings
@@ -299,7 +316,7 @@ In two national cohorts, Concord:
 
 Three results limit these findings.
 - **The first gate was inadequate.** It required two completed forms, not concern in two settings, so a strong report from one setting could be overridden by the other, or could produce a referral alone.
-- **The consensus depends on the reference cohort.** Equal loadings did not stop one informant dominating: the teacher alone explains 70% of decision-variable variance in the 2011 engine, and the parent alone 64% in the 1998 engine. The engines agreed on 66% of model-simulated children.
+- **The richer engines depend on the reference cohort.** Equal loadings did not stop one informant dominating: the teacher alone explains 70% of decision-variable variance in the 2011 engine, and the parent alone 64% in the 1998 engine. The engines agreed on 63–64% of real children. A simpler model on shared scales, with non-negative style loadings, agreed on about 96%.
 - **Agreement is not safety.** G2 and G4 score the model against itself. On an external rating, 1998 parent-only rule-outs still contained 35.5% of later-high children.
 
 ### 4.2 Relation to prior work
@@ -336,7 +353,7 @@ Its parameters fit in under 1 MB, so it can run offline on low-end devices.
 
 ## 5. Conclusion
 
-Per-child reconciliation of multi-informant reports is feasible, and it exposes disagreement that one-form-at-a-time scoring hides. A rule requiring concern in both settings moved children in the right direction on a later teacher's rating. Its value as a decision aid is not yet shown: the gain from ordering questions across informants does not justify the extra contacts, the model-based consensus depends on its reference cohort, decisions differ widely across subgroups, and no clinical outcome has been tested.
+Per-child reconciliation of multi-informant reports is feasible, and it exposes disagreement that one-form-at-a-time scoring hides. A rule requiring concern in both settings moved children in the right direction on a later teacher's rating. Its value as a decision aid is not yet shown: the gain from ordering questions across informants does not justify the extra contacts, decisions differ widely across subgroups, most children get no outright referral, and no clinical outcome has been tested.
 
 ---
 
