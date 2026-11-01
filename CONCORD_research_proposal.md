@@ -743,3 +743,40 @@ Gates ran on commit `4169182` (first pushed as `045b452`; the hash changed when 
 V3's frozen consequence applies: the adaptive controller is not adopted. Because the static joint order also exceeds the contact limit, the product default becomes the better one-informant-first order for each reference cohort. A claim counts as supported only if it passes in both cohorts.
 
 The plan was not externally registered before the run. An OSF filing now would be retrospective, and the pushed commit is the only external timestamp.
+
+## 20. Version 5 plan (frozen before any v5 outcome was computed)
+
+### 20.1 Why
+
+v4 left three problems that the data in hand can address. Its anchor was a teacher rating, so it could not separate need from rater bias. Its horizon was one year. Its two reference engines disagreed. Only the overall distribution of each candidate outcome was inspected before this freeze, never against a decision or a subgroup.
+
+The gate, thresholds, v3 parameters and splits are unchanged (§19.2). ADHD diagnosis items remain suppressed in both files, so no gate here is a clinical validation. These cohorts have been used before, so this is not an independent test.
+
+### 20.2 Anchors (`concord/gates_v5.py`)
+
+Evaluation set as in §19.3. Intervals resample schools (1,000 resamples, seed 20261107).
+
+| Anchor | Definition | Role |
+|---|---|---|
+| **parent** | Spring grade 1 parent composite in the top decile (C_P ≥ Φ⁻¹(0.90), grade-1 model) | primary |
+| **academic** | Mean rank-normal reading and maths IRT scale score, spring grade 1, in the bottom decile of training. Directly assessed, no rater | primary |
+| **grade5_teacher** | Grade 5 teacher mean rank-normal ATT, SC and EXT in the top decile of training. Four-year horizon | secondary |
+| **disability** | Parent-reported disability at any later wave, excluding children already reported at baseline (2011 spring K; 1998 fall K). Broad: not specific to ADHD | secondary |
+| **iep** | 1998 only: school-record IEP at a later wave, excluding spring K IEP | descriptive |
+| **direct_executive_function** | 2011 only: grade 1 card sort and numbers reversed, bottom decile. Not age-normed | descriptive |
+| **teacher** | The v4 anchor, for comparison | descriptive |
+
+### 20.3 Gates
+
+Each must pass in both cohorts. Academic scores and age also reflect schooling and family resources, so the academic anchor is not a pure measure of neurodevelopmental need.
+
+| Gate | Question | Pass criterion |
+|---|---|---|
+| **W1** | Are full-data rule-outs lower risk on outcomes not from a teacher? | Rule-outs vs all children: upper 95% limit of the risk ratio below 0.75, on parent and on academic. Grade 5 teacher is reported the same way as a separate result |
+| **W2** | Does the gate move the right children on those outcomes? | On parent and on academic: moved from v2 rule-out to review vs kept as rule-out, risk ratio CI above 1; moved from v2 refer to review vs kept as refer, risk ratio CI below 1 |
+| **W3** | Does the subgroup gap in rule-outs persist without a teacher outcome? | In sex × race groups of at least 200: anchor rates in rule-outs within 5 percentage points, on parent and on academic. A failure with a similar pattern to the teacher anchor points away from teacher rater bias alone; narrowing points toward it. Neither proves a cause |
+| **W4** | Can one pooled reference replace the two engines? | A model on the ten shared scales, with non-negative style loadings, trained on both training sets. All of: (a) balance: parent-only and teacher-only each explain 30–70% of decision-variable variance; (b) on teacher and parent anchors, against each cohort's own engine on the same scales, share of later-high children in rule-outs at most 2 points higher and referral precision at most 5 points lower; (c) transport: models trained on one cohort alone reach the same decision on at least 85% of each cohort's children |
+
+### 20.4 Ratings
+
+Ratings are judgement and follow the evidence; they are not targets to be met by wording. Whatever these gates show, the following remain outside the data here and limit the ratings: an independent cohort, a clinical diagnosis as anchor, a validated crosswalk from a clinical instrument, a professional prior-art search, and, for a patent rating above 4, an element that controls an instrument (§10).

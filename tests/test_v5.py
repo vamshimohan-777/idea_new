@@ -1,0 +1,66 @@
+"""v5 tests on synthetic frames. These check that the code runs; none of their numbers is a result."""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from test_v4 import synth_frame  # noqa: E402
+from concord import gates_v5 as G5  # noqa: E402
+
+
+def extend(df, name, rng):
+    n = len(df)
+    for c in G5.ACADEMIC[name]:
+        df[c] = rng.normal(60, 15, n)
+    for base, later in [G5.DISABILITY[name]] + ([G5.IEP[name]] if name in G5.IEP else []):
+        for c in base + later:
+            df[c] = rng.choice([1.0, 2.0, -9.0], n, p=[0.1, 0.8, 0.1])
+    for c, _ in G5.GRADE5[name]:
+        df[c] = rng.normal(3, 0.6, n)
+    return df
+
+
+class Helpers(unittest.TestCase):
+    def test_baseline_flag_excludes_and_any_later_yes_counts(self):
+        import pandas as pd
+        df = pd.DataFrame({"b": [1, 2, 2, 2], "x": [2, 1, 2, -9], "y": [2, 2, -9, -9]})
+        y = G5.later_flag(df, ("b",), ("x", "y"))
+        self.assertTrue(np.isnan(y[0]))
+        self.assertEqual(y[1], 1.0)
+        self.assertEqual(y[2], 0.0)
+        self.assertTrue(np.isnan(y[3]))
+
+    def test_academic_low_means_bottom_decile(self):
+        import pandas as pd
+        tr = pd.DataFrame({"r": np.arange(1.0, 101), "m": np.arange(1.0, 101)})
+        ev = pd.DataFrame({"r": [1.0, 99.0, -9.0], "m": [1.0, 99.0, 50.0]})
+        comp, tcomp = G5.composite(ev, (("r", -1), ("m", -1)), tr)
+        y = G5.extreme_on_train(tcomp, comp)
+        self.assertEqual(y[0], 1.0)
+        self.assertEqual(y[1], 0.0)
+        self.assertTrue(np.isnan(y[2]))
+
+
+class RunsEndToEnd(unittest.TestCase):
+    def test_gates_run_on_synthetic_frames(self):
+        rng = np.random.default_rng(5)
+        frames = {n: extend(synth_frame(n, 5000, rng), n, rng) for n in ("ecls2011", "ecls1998")}
+        with tempfile.TemporaryDirectory() as td:
+            G5.OUT = Path(td)
+            res, w4 = G5.main(frames=frames, n_boot=10, out=Path(td))
+            for n in frames:
+                self.assertIn("parent", res[n]["anchors"])
+                self.assertIn("pass", res[n]["W3"])
+            self.assertIn("transport_pass", w4)
+            self.assertIn("iep", res["ecls1998"]["anchors"])
+            self.assertIn("direct_executive_function", res["ecls2011"]["anchors"])
+            self.assertTrue((Path(td) / "summary.json").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

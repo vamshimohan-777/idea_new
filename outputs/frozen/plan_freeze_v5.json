@@ -1,0 +1,6 @@
+{
+ "frozen_file": "outputs/frozen/CONCORD_research_proposal_frozen_v5_2026-11-01.md",
+ "sha256": "6191A6587B96E99844DFF3CA5564CCCB31FCEECFD7D0306F4ACDDB763BBA851F",
+ "note": "v5 frozen before any v5 outcome was computed. Only overall distributions of candidate outcomes were inspected. These cohorts were used in earlier work, so V5 gates are not blind to them.",
+ "frozen_at_utc": "2026-11-01T13:46:34Z"
+}

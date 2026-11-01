@@ -53,7 +53,7 @@ def inflate():
 
 
 def wanted(layout):
-    cols = ["CHILDID"] + list(RENAME) + ["S1_ID", "S2_ID", "T2_ID", "T4_ID", "C2PW0"]
+    cols = ["CHILDID"] + list(RENAME) + ["S1_ID", "S2_ID", "T2_ID", "T4_ID", "C2PW0", "C4R4RSCL", "C4R4MSCL"]
     for w in (1, 2, 4):
         cols += [f"P{w}{s}" for s in PARENT]
     for w in (1, 2, 4, 5, 6):
