@@ -81,6 +81,31 @@ class BenchmarkRuns(unittest.TestCase):
                 self.assertIn("Y1", d)
 
 
+class SimpleGate(unittest.TestCase):
+    def test_tier_rules(self):
+        from concord import gates_v8 as G8
+        cp = np.array([2.0, 2.0, -1.0, 2.0, -2.0, 0.2])
+        ct = np.array([2.0, -0.5, -1.0, -2.0, 2.0, 0.2])
+        d = G8.simple_tiers(cp, ct, 0.0, 1.0, True)
+        self.assertEqual(d[0], "refer")          # both elevated, high average
+        self.assertEqual(d[1], "review")         # one high, other not elevated
+        self.assertEqual(d[2], "rule_out")       # low average, neither high
+        self.assertEqual(d[3], "review")         # low average must not override a high setting
+        self.assertEqual(d[4], "review")
+        self.assertEqual(d[5], "indeterminate")
+        p = G8.simple_tiers(cp, ct, 0.0, 1.0, False)
+        self.assertEqual(p[3], "rule_out")       # the plain tiers do override it
+
+    def test_v8_runs_on_synthetic_frames(self):
+        from concord import gates_v8 as G8
+        rng = np.random.default_rng(8)
+        frames = {n: extend(synth_frame(n, 5000, rng), n, rng) for n in ("ecls2011", "ecls1998")}
+        with tempfile.TemporaryDirectory() as td:
+            res = G8.main(frames=frames, n_boot=10, out=Path(td))
+            for d in res["directions"].values():
+                self.assertIn("Z1", d)
+
+
 class CrossCohortRuns(unittest.TestCase):
     def test_v6_runs_and_trains_only_on_the_source(self):
         from concord import gates_v6 as G6

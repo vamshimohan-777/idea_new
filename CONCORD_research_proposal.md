@@ -885,3 +885,34 @@ Gates ran on commit `b6cd52a`, with the plan frozen and pushed first. Numbers ar
 | Grade 5 teacher, 1998 → 2011 | 0.722 | **0.779** | 0.795 | 0.666 | 0.812 |
 
 Every gate failed in both directions. As §22.3 says, the ratings and claims fall. The simple average becomes the reference score. `REFINEMENT_v4.md` gives the revised ratings.
+
+## 23. Version 8 plan: disagreement as a signal, and the gate on a simple score (frozen before any v8 outcome was computed)
+
+### 23.1 Why
+
+v7 made the simple average the reference score. Two questions decide what, if anything, Concord adds to it: does the size of the disagreement between informants carry signal beyond their average, and does the evidence gate add value on a simple score?
+
+### 23.2 Method (`concord/gates_v8.py`)
+
+The setting is that of §21 and §22: built on one cohort, tested on the other, both directions, the same four anchors (teacher, parent, academic, grade 5 teacher), school-clustered bootstrap (1,000 resamples, seed 20261110). C_P and C_T are the setting composites. The average is (C_P + C_T) / 2 and the gap is |C_P − C_T|.
+
+**Simple tiers.** The cuts are the source training cohort's 50th (rule-out) and 95th (refer) percentiles of the average. These two percentiles are fixed in advance; they were chosen to sit near the existing gate's rule-out share, with a referral tier above it.
+
+- **Plain tiers:** refer at or above the upper cut, rule out at or below the lower cut, otherwise indeterminate.
+- **Simple gate:** the v4 logic with the same cuts. Refer needs both settings elevated. Rule-out needs neither setting high. Review applies when the average is at the upper cut without both elevated, or one setting is high and the other is not elevated.
+
+**Signal.** Logistic models on [average] and on [average, gap], fitted on the source cohort for each anchor and scored on the target.
+
+### 23.3 Gates
+
+Each must pass in both directions.
+
+| Gate | Question | Pass criterion |
+|---|---|---|
+| **Z1** | Does disagreement carry signal beyond the average? | AUC win for [average, gap] over [average] on at least 3 of 4 anchors |
+| **Z2** | Does the gate move the right children on a simple score? | On at least 3 of 4 anchors, children moved from plain rule-out to review have a higher rate than those kept (CI above 1); and on at least 3 of 4, children moved from plain refer to review have a lower rate than those kept (CI below 1) |
+| **Z3** | Can the simple gate replace the model gate? | Later-high share in rule-outs is worse than the model gate's by more than 2 × SE on at most 1 of 4 anchors |
+
+### 23.4 Limits
+
+[average, gap] spans a weighted mix of and-rule and or-rule scores, because max = average + gap / 2 and min = average − gap / 2. So a Z1 pass would show a learned mix of published rule types does better than the average; it would not by itself be a new kind of method. v5's W2 already suggests Z2's refer arm may fail. Outcomes are ratings and test scores, not diagnoses.
