@@ -1,0 +1,18 @@
+{
+ "tag": "real microdata",
+ "2011_children": {
+  "n": 4672,
+  "corr_p": 0.5449822826998928,
+  "same_decision_v2": 0.6320633561643836,
+  "same_decision_v4": 0.6339897260273972,
+  "referred_by_both_over_either_v2": 0.05925925925925926
+ },
+ "1998_children": {
+  "n": 6745,
+  "corr_p": 0.5074740839134645,
+  "same_decision_v2": 0.6484803558191253,
+  "same_decision_v4": 0.6443291326908821,
+  "referred_by_both_over_either_v2": 0.05421686746987952
+ },
+ "pass": false
+}

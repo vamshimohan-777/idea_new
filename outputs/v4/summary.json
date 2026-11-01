@@ -1,0 +1,17 @@
+{
+ "ecls1998": {
+  "V1": true,
+  "V2": true,
+  "V3": false,
+  "V5": true,
+  "V6": false
+ },
+ "ecls2011": {
+  "V1": true,
+  "V2": true,
+  "V3": false,
+  "V5": false,
+  "V6": false
+ },
+ "V4": false
+}
