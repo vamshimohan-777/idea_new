@@ -1,0 +1,30 @@
+{
+ "G1": {
+  "pass": true,
+  "role": ""
+ },
+ "S3_fit": {
+  "pass": true,
+  "role": ""
+ },
+ "G2": {
+  "pass": true,
+  "role": "reported (v1 computed a different G2 on these children)"
+ },
+ "G3": {
+  "pass": false,
+  "role": "confirmatory"
+ },
+ "G4": {
+  "pass": true,
+  "role": "confirmatory"
+ },
+ "G5": {
+  "pass": false,
+  "role": "confirmatory"
+ },
+ "D1": {
+  "pass": true,
+  "role": ""
+ }
+}

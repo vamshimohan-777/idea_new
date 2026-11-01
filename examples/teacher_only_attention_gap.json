@@ -1,0 +1,28 @@
+{
+ "child": {
+  "sex": "M",
+  "race": "WHITE"
+ },
+ "reports": {
+  "parent": {
+   "approaches_to_learning": 3.333,
+   "self_control": 3.0,
+   "social_interaction": 3.667,
+   "impulsive_overactive": 1.5,
+   "sad_lonely": 1.25
+  },
+  "teacher": {
+   "approaches_to_learning": 1.714,
+   "attentional_focus": 2.167,
+   "self_control": 2.0,
+   "inhibitory_control": 2.167,
+   "interpersonal": 3.2,
+   "externalizing": 3.2,
+   "internalizing": 1.25
+  },
+  "device": {
+   "card_sort": 15.0,
+   "numbers_reversed": 448.0
+  }
+ }
+}

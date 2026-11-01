@@ -1,0 +1,897 @@
+{
+ "n_children": 21409,
+ "n_columns": 117,
+ "labels": {
+  "CHILDID": "CHILD IDENTIFICATION NUMBER",
+  "GENDER": "CHILD COMPOSITE GENDER",
+  "RACE": "CHILD COMPOSITE RACE",
+  "DOBMM": "CHILD COMPOSITE DOB MONTH",
+  "DOBYY": "CHILD COMPOSITE DOB YEAR",
+  "P1AGEENT": "P1 AGE (MONTHS) AT KINDERGARTEN ENTRY",
+  "P1FIRKDG": "P1 FIRST-TIME KINDERGARTENER",
+  "P1LEARN": "P1 APPROACHES TO LEARNING",
+  "P1CONTRO": "P1 SELF-CONTROL",
+  "P1SOCIAL": "P1 SOCIAL INTERACTION",
+  "P1IMPULS": "P1 IMPULSIVE/OVERACTIVE",
+  "P1SADLON": "P1 SAD/LONELY",
+  "P2LEARN": "P2 APPROACHES TO LEARNING",
+  "P2CONTRO": "P2 SELF-CONTROL",
+  "P2SOCIAL": "P2 SOCIAL INTERACTION",
+  "P2IMPULS": "P2 IMPULSIVE/OVERACTIVE",
+  "P2SADLON": "P2 SAD/LONELY",
+  "P4LEARN": "P4 APPROACHES TO LEARNING",
+  "P4CONTRO": "P4 SELF-CONTROL",
+  "P4SOCIAL": "P4 SOCIAL INTERACTION",
+  "P4IMPULS": "P4 IMPULSIVE/OVERACTIVE",
+  "P4SADLON": "P4 SAD/LONELY",
+  "T1LEARN": "T1 APPROACHES TO LEARNING",
+  "T1CONTRO": "T1 SELF-CONTROL",
+  "T1INTERP": "T1 INTERPERSONAL",
+  "T1EXTERN": "T1 EXTERNALIZING PROBLEM BEHAVIORS",
+  "T1INTERN": "T1 INTERNALIZING PROBLEM BEHAVIORS",
+  "T2LEARN": "T2 APPROACHES TO LEARNING",
+  "T2CONTRO": "T2 SELF-CONTROL",
+  "T2INTERP": "T2 INTERPERSONAL",
+  "T2EXTERN": "T2 EXTERNALIZING PROBLEM BEHAVIORS",
+  "T2INTERN": "T2 INTERNALIZING PROBLEM BEHAVIORS",
+  "T4LEARN": "T4 APPROACHES TO LEARNING",
+  "T4CONTRO": "T4 SELF-CONTROL",
+  "T4INTERP": "T4 INTERPERSONAL",
+  "T4EXTERN": "T4 EXTERNALIZING PROBLEM BEHAVIORS",
+  "T4INTERN": "T4 INTERNALIZING PROBLEM BEHAVIORS",
+  "T5LEARN": "T5 APPROACHES TO LEARNING",
+  "T5CONTRO": "T5 SELF-CONTROL",
+  "T5INTERP": "T5 INTERPERSONAL",
+  "T5EXTERN": "T5 EXTERNALIZING PROBLEM BEHAVIORS",
+  "T5INTERN": "T5 INTERNALIZING PROBLEM BEHAVIORS",
+  "T6LEARN": "T6 APPROACHES TO LEARNING",
+  "T6CONTRO": "T6 SELF-CONTROL",
+  "T6INTERP": "T6 INTERPERSONAL",
+  "T6EXTERN": "T6 EXTERNALIZING PROBLEM BEHAVIORS",
+  "T6INTERN": "T6 INTERNALIZING PROBLEM BEHAVIORS",
+  "P1ACTIV2": "P1 CHQ145 CONCERNS - CHD ACTIVITY LEVEL",
+  "P1RESPON": "P1 CHQ150 IF ACTIVITY LEVEL EVALUATED",
+  "P1PROFFD": "P1 CHQ155 IF ACTIVITY PROBLEM DIAGNOSED",
+  "P1WHATD3": "P1 CHQ160 WHAT 1ST DIAGNOSIS - ACTIVITY",
+  "P1HOWOL2": "P1 CHQ165 AGE AT 1ST DIAGNOSIS-ACTIVITY",
+  "P1MMDIA2": "P1 CHQ170 MNTH AT 1ST DIAGNOSIS-ACTIVITY",
+  "P1YYDIA2": "P1 CHQ170 YR AT 1ST DIAGNOSIS-ACTIVITY",
+  "P2ATTNR1": "P2 NRQ140 BIOMOM ATTENDED SCH ACTIVITY",
+  "P2ATTNR2": "P2 NRQ140 ADOMOM ATTENDED SCH ACTIVITY",
+  "P2ATTNR3": "P2 NRQ140 BIODAD ATTENDED SCH ACTIVITY",
+  "P2ATTNR4": "P2 NRQ140 ADODAD ATTENDED SCH ACTIVITY",
+  "P4ATTNR1": "P4 NRQ120 BIOMOM ATTENDED SCH ACTIVITY",
+  "P4ATTNR2": "P4 NRQ120 ADOMOM ATTENDED SCH ACTIVITY",
+  "P4ATTNR3": "P4 NRQ120 BIODAD ATTENDED SCH ACTIVITY",
+  "P4ATTNR4": "P4 NRQ120 ADODAD ATTENDED SCH ACTIVITY",
+  "P4DGNATT": "P4 CHQ060 DIAGNOSIS - ATTENTION",
+  "P4ACTIV2": "P4 CHQ090 CONCERNS - CHD ACTIVITY LEVEL",
+  "P4RESPON": "P4 CHQ100 IF ACTIVITY LEVEL EVALUATED",
+  "P4PROFFD": "P4 CHQ110 IF ACTIVITY PROBLEM DIAGNOSED",
+  "P4DGNACT": "P4 CHQ120 DIAGNOSIS - ACTIVITY",
+  "P4MMDIA2": "P4 CHQ130 MNTH AT 1ST DIAGNOSIS-ACTIVITY",
+  "P4YYDIA2": "P4 CHQ135 YR AT 1ST DIAGNOSIS-ACTIVITY",
+  "P5ATTNR1": "P5 NRQ120C BIOMOM ATTENDED SCH ACTIVITY",
+  "P5ATTNR2": "P5 NRQ120C ADOMOM ATTENDED SCH ACTIVITY",
+  "P5ATTNR3": "P5 NRQ120C BIODAD ATTENDED SCH ACTIVITY",
+  "P5ATTNR4": "P5 NRQ120C ADODAD ATTENDED SCH ACTIVITY",
+  "P5ACTIV2": "P5 CHQ090 CONCERNS - CHD ACTIVITY LEVEL",
+  "P5RESPON": "P5 CHQ100 IF ACTIVITY LEVEL EVALUATED",
+  "P5PROFFD": "P5 CHQ110 IF ACTIVITY PROBLEM DIAGNOSED",
+  "P5DGNACT": "P5 CHQ120 WHAT 1ST DIAGNOSIS - ACTIVITY",
+  "P5MMDIA2": "P5 CHQ130 MNTH AT 1ST DIAGNOSIS-ACTIVITY",
+  "P5YYDIA2": "P5 CHQ135 YR AT 1ST DIAGNOSIS-ACTIVITY",
+  "P6ATTNR1": "P6 NRQ120C BIOMOM ATTENDED SCH ACTIVITY",
+  "P6ATTNR2": "P6 NRQ120C ADOMOM ATTENDED SCH ACTIVITY",
+  "P6ATTNR3": "P6 NRQ120C BIODAD ATTENDED SCH ACTIVITY",
+  "P6ATTNR4": "P6 NRQ120C ADODAD ATTENDED SCH ACTIVITY",
+  "P6ACTIV2": "P6 CHQ090 CONCERNS - CHD ACTIVITY LEVEL",
+  "P6RESPON": "P6 CHQ100 IF ACTIVITY LEVEL EVALUATED",
+  "P6PROFFD": "P6 CHQ110 IF ACTIVITY PROBLEM DIAGNOSED",
+  "P6DGNACT": "P6 CHQ120 WHAT 1ST DIAGNOSIS - ACTIVITY",
+  "P6YYDIA2": "P6 CHQ135 YR AT 1ST DIAGNOSIS-ACTIVITY",
+  "P6MEDCNE": "P6 CHQ740 TAKING PRESCRIPTION MEDICINE",
+  "P6TKRTLN": "P6 CHQ750A TAKING RITALIN",
+  "P6TIMETK": "P6 CHQ760 TIME TAKNG PRESCRIPTION MEDCN",
+  "P7ATTNR1": "P7 NRQ120C BIOMOM ATTENDED SCH ACTIVITY",
+  "P7ATTNR3": "P7 NRQ120C BIODAD ATTENDED SCH ACTIVITY",
+  "P7ATTNR2": "P7 NRQ120C ADOMOM ATTENDED SCH ACTIVITY",
+  "P7ATTNR4": "P7 NRQ120C ADODAD ATTENDED SCH ACTIVITY",
+  "P7ACTIV2": "P7 CHQ090 CONCERNS - CHD ACTIVITY LEVEL",
+  "P7RESPON": "P7 CHQ100 IF ACTIVITY LEVEL EVALUATED",
+  "P7PROFFD": "P7 CHQ110 IF ACTIVITY PROBLEM DIAGNOSED",
+  "P7DGNACT": "P7 CHQ120 WHAT 1ST DIAGNOSIS - ACTIVITY",
+  "P7YYDIA2": "P7 CHQ135 YR AT 1ST DIAGNOSIS-ACTIVITY",
+  "P7MEDCNE": "P7 CHQ740 TAKING PRESCRIPTION MEDICINE",
+  "P7TIMETK": "P7 CHQ760 TIME TAKNG PRESCRIPTION MEDCN",
+  "P7ATTENT": "P7 CHQ900Y CHILD HAS GOOD ATTENTION SPAN",
+  "U2RIEP": "U2 CHILD HAS IEP ON RECORD AT SCHOOLS",
+  "U4RIEP": "U4 CHILD HAS IEP ON RECORD AT SCHOOLS",
+  "U5RIEP": "U5 CHILD HAS IEP ON RECORD AT SCHOOLS",
+  "U6RIEP": "U6 CHILD HAS IEP ON RECORD AT SCHOOLS",
+  "P1DISABL": "P1 CHILD W/ DISABILITY",
+  "P4DISABL": "P4 CHILD W/ DISABILITY",
+  "P5DISABL": "P5 CHILD W/ DISABILITY",
+  "P6DISABL": "P6 CHILD W/ DISABILITY",
+  "P7DISABL": "P7 CHILD W/ DISABILITY",
+  "P1DIAGNO": "P1 CHQ120 LEARNING PROBLEM DIAGNOSED",
+  "P4DIAGNO": "P4 CHQ050 LEARNING PROBLEM DIAGNOSED",
+  "P5DIAGNO": "P5 CHQ050 LEARNING PROBLEM DIAGNOSED",
+  "P6DIAGNO": "P6 CHQ050 LEARNING PROBLEM DIAGNOSED",
+  "P7DIAGNO": "P7 CHQ050 LEARNING PROBLEM DIAGNOSED"
+ },
+ "value_labels": {
+  "X_CHSEX_R": {
+   "1.0": "MALE",
+   "2.0": "FEMALE",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "X_RACETH_R": {
+   "1.0": "WHITE, NON-HISPANIC",
+   "2.0": "BLACK OR AFRICAN AMERICAN, NON-HISPANIC",
+   "3.0": "HISPANIC, RACE SPECIFIED",
+   "4.0": "HISPANIC, RACE NOT SPECIFIED",
+   "5.0": "ASIAN",
+   "6.0": "NATIVE HAWAIIAN, OTHER PACIFIC ISLANDER",
+   "7.0": "AMERICAN INDIAN OR ALASKA NATIVE",
+   "8.0": "MORE THAN ONE RACE, NON HISPANIC",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "X_DOBMM_R": {
+   "1.0": "JANUARY",
+   "2.0": "FEBRUARY",
+   "3.0": "MARCH",
+   "4.0": "APRIL",
+   "5.0": "MAY",
+   "6.0": "JUNE",
+   "7.0": "JULY",
+   "8.0": "AUGUST",
+   "9.0": "SEPTEMBER",
+   "10.0": "OCTOBER",
+   "11.0": "NOVEMBER",
+   "12.0": "DECEMBER",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "X_DOBYY_R": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "X1AGEENT": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "X1FIRKDG": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P1LEARN": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P1CONTRO": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P1SOCIAL": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P1IMPULS": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P1SADLON": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P2LEARN": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P2CONTRO": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P2SOCIAL": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P2IMPULS": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P2SADLON": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P4LEARN": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P4CONTRO": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P4SOCIAL": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P4IMPULS": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P4SADLON": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T1LEARN": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T1CONTRO": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T1INTERP": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T1EXTERN": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T1INTERN": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T2LEARN": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T2CONTRO": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T2INTERP": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T2EXTERN": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T2INTERN": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T4LEARN": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T4CONTRO": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T4INTERP": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T4EXTERN": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T4INTERN": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T5LEARN": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T5CONTRO": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T5INTERP": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T5EXTERN": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T5INTERN": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T6LEARN": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T6CONTRO": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T6INTERP": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T6EXTERN": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "T6INTERN": {
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P1ACTIV2": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P1RESPON": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P1PROFFD": {
+   "-2.0": "SUPPRESSED"
+  },
+  "P1WHATD3": {
+   "-2.0": "SUPPRESSED"
+  },
+  "P1HOWOL2": {
+   "-2.0": "SUPPRESSED"
+  },
+  "P1MMDIA2": {
+   "-2.0": "SUPPRESSED"
+  },
+  "P1YYDIA2": {
+   "-2.0": "SUPPRESSED"
+  },
+  "P2ATTNR1": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P2ATTNR2": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P2ATTNR3": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P2ATTNR4": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P4ATTNR1": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P4ATTNR2": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P4ATTNR3": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P4ATTNR4": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P4DGNATT": {
+   "-2.0": "SUPPRESSED"
+  },
+  "P4ACTIV2": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P4RESPON": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P4PROFFD": {
+   "-2.0": "SUPPRESSED"
+  },
+  "P4DGNACT": {
+   "-2.0": "SUPPRESSED"
+  },
+  "P4MMDIA2": {
+   "1.0": "JANUARY",
+   "2.0": "FEBRUARY",
+   "3.0": "MARCH",
+   "4.0": "APRIL",
+   "5.0": "MAY",
+   "6.0": "JUNE",
+   "7.0": "JULY",
+   "8.0": "AUGUST",
+   "9.0": "SEPTEMBER",
+   "10.0": "OCTOBER",
+   "11.0": "NOVEMBER",
+   "12.0": "DECEMBER",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P4YYDIA2": {
+   "-2.0": "SUPPRESSED"
+  },
+  "P5ATTNR1": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P5ATTNR2": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P5ATTNR3": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P5ATTNR4": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P5ACTIV2": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P5RESPON": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P5PROFFD": {
+   "-2.0": "SUPPRESSED"
+  },
+  "P5DGNACT": {
+   "-2.0": "SUPPRESSED"
+  },
+  "P5MMDIA2": {
+   "1.0": "JANUARY",
+   "2.0": "FEBRUARY",
+   "3.0": "MARCH",
+   "4.0": "APRIL",
+   "5.0": "MAY",
+   "6.0": "JUNE",
+   "7.0": "JULY",
+   "8.0": "AUGUST",
+   "9.0": "SEPTEMBER",
+   "10.0": "OCTOBER",
+   "11.0": "NOVEMBER",
+   "12.0": "DECEMBER",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P5YYDIA2": {
+   "-2.0": "SUPPRESSED"
+  },
+  "P6ATTNR1": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P6ATTNR2": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P6ATTNR3": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P6ATTNR4": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P6ACTIV2": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P6RESPON": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P6PROFFD": {
+   "-2.0": "SUPPRESSED"
+  },
+  "P6DGNACT": {
+   "-2.0": "SUPPRESSED"
+  },
+  "P6YYDIA2": {
+   "-2.0": "SUPPRESSED"
+  },
+  "P6MEDCNE": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P6TKRTLN": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P6TIMETK": {
+   "1.0": "LESS THAN ONE MONTH",
+   "2.0": "LESS THAN A YEAR",
+   "3.0": "1 TO 2 YEARS",
+   "4.0": "3 TO 4 YEARS",
+   "5.0": "MORE THAN 5 YEARS",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P7ATTNR1": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P7ATTNR3": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P7ATTNR2": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P7ATTNR4": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P7ACTIV2": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P7RESPON": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P7PROFFD": {
+   "-2.0": "SUPPRESSED"
+  },
+  "P7DGNACT": {
+   "-2.0": "SUPPRESSED"
+  },
+  "P7YYDIA2": {
+   "-2.0": "SUPPRESSED"
+  },
+  "P7MEDCNE": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P7TIMETK": {
+   "1.0": "LESS THAN ONE MONTH",
+   "2.0": "LESS THAN A YEAR",
+   "3.0": "1 TO 2 YEARS",
+   "4.0": "3 TO 4 YEARS",
+   "5.0": "5 YEARS OR MORE",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P7ATTENT": {
+   "1.0": "NOT TRUE",
+   "2.0": "SOMEWHAT TRUE",
+   "3.0": "CERTAINLY TRUE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "U2RIEP": {
+   "1.0": "CHILD HAS IEP",
+   "2.0": "CHILD DOES NOT HAVE IEP",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "U4RIEP": {
+   "1.0": "CHILD HAS IEP",
+   "2.0": "CHILD DOES NOT HAVE IEP",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "U5RIEP": {
+   "1.0": "CHILD HAS IEP",
+   "2.0": "CHILD DOES NOT HAVE IEP",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "U6RIEP": {
+   "1.0": "CHILD HAS IEP",
+   "2.0": "CHILD DOES NOT HAVE IEP",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P1DISABL": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P4DISABL": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P5DISABL": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P6DISABL": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P7DISABL": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P1DIAGNO": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P4DIAGNO": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P5DIAGNO": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P6DIAGNO": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  },
+  "P7DIAGNO": {
+   "1.0": "YES",
+   "2.0": "NO",
+   "-1.0": "NOT APPLICABLE",
+   "-7.0": "REFUSED",
+   "-8.0": "DON'T KNOW",
+   "-9.0": "NOT ASCERTAINED"
+  }
+ },
+ "split_counts": {
+  "train": 12956,
+  "cal": 4240,
+  "test": 4213
+ }
+}

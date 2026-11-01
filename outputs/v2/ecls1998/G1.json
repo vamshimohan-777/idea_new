@@ -1,0 +1,22 @@
+{
+ "complete_parent_teacher_by_wave": {
+  "1": 15841,
+  "2": 16987,
+  "4": 13137
+ },
+ "w_star": 2,
+ "w_plus": 4,
+ "n_complete_w_star": 16987,
+ "teacher_complete_w_plus_given_w_star": 12684,
+ "first_time_k_in_window_complete": 12697,
+ "sex_present": 21396,
+ "race_present": 21358,
+ "dob_month_present": 21387,
+ "year_codes_used": {},
+ "split_complete_w_star": {
+  "train": 10242,
+  "test": 3377,
+  "cal": 3368
+ },
+ "pass": true
+}

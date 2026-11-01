@@ -1,0 +1,78 @@
+{
+ "fit_w1": {
+  "n_complete": 6090,
+  "converged": true,
+  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+  "chi2": 2215.009875740072,
+  "df": 57,
+  "srmr": 0.07196366444692238,
+  "rmsea": 0.07885265105449751,
+  "cfi": 0.9423526006423047,
+  "params_at_bound": []
+ },
+ "G3R": {
+  "n": 3468,
+  "beta_TP_per_month": 0.012063829045305369,
+  "se_TP": 0.005055306073288141,
+  "one_sided_p_TP": 0.008507818857336716,
+  "youngest_minus_oldest_TP_sd": 0.13270211949835906,
+  "descriptive_beta_C_per_month": 0.03685038122057328,
+  "role": "replication of a confirmatory failure",
+  "pass": true
+ },
+ "G5R": {
+  "n": 3071,
+  "flip_rate": 0.09703679583197655,
+  "flip_rate_flagged": 0.12416107382550336,
+  "flip_rate_unflagged": 0.09412188965019834,
+  "OR_flag_adjusted": 1.1303503385341316,
+  "OR_CI95": [
+   0.7606141038411116,
+   1.6798161924317003
+  ],
+  "G5b_groups": [
+   {
+    "group": "D|F|WHITE",
+    "n": 491,
+    "flag_rate": 0.13238289205702647,
+    "interval99": [
+     0.06720977596741344,
+     0.1364562118126273
+    ],
+    "ok": true
+   },
+   {
+    "group": "D|M|HISP",
+    "n": 211,
+    "flag_rate": 0.12322274881516587,
+    "interval99": [
+     0.052132701421800945,
+     0.15639810426540285
+    ],
+    "ok": true
+   },
+   {
+    "group": "D|M|WHITE",
+    "n": 599,
+    "flag_rate": 0.09515859766277128,
+    "interval99": [
+     0.07011686143572621,
+     0.1335559265442404
+    ],
+    "ok": true
+   },
+   {
+    "group": "OTHER|D",
+    "n": 238,
+    "flag_rate": 0.08823529411764706,
+    "interval99": [
+     0.0546218487394958,
+     0.15126050420168066
+    ],
+    "ok": true
+   }
+  ],
+  "role": "replication of a confirmatory failure",
+  "pass": false
+ }
+}

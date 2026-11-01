@@ -1,0 +1,8 @@
+# Raw NCES downloads and processed microdata (4.5 GB). Re-download per RUNBOOK.md.
+data/
+
+# Logs and caches
+*.log
+__pycache__/
+*.pyc
+.venv/

@@ -1,0 +1,30 @@
+{
+ "G1": {
+  "pass": true,
+  "role": ""
+ },
+ "S3_fit": {
+  "pass": true,
+  "role": ""
+ },
+ "G2": {
+  "pass": true,
+  "role": "confirmed in run 2"
+ },
+ "G3": {
+  "pass": true,
+  "role": "post hoc (criterion chosen after seeing it)"
+ },
+ "G4": {
+  "pass": true,
+  "role": "confirmatory"
+ },
+ "G5": {
+  "pass": true,
+  "role": "confirmatory"
+ },
+ "D1": {
+  "pass": true,
+  "role": ""
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "n_test": 3377,
+ "n_full_refer": 200,
+ "G2a_confident_ruleout_among_full_refer": 0.0,
+ "G2b_agreement_among_confident": 1.0,
+ "confident_fraction_descriptive": 0.5481196328101866,
+ "parent_only_decisions": {
+  "collect_more": 1526,
+  "rule_out": 1851
+ },
+ "D2_extension_corr": {
+  "T2LEARN": 0.27514472606445073,
+  "T2CONTRO": 0.2216775204488694,
+  "T2INTERP": 0.23658628152456362,
+  "T2EXTERN": 0.24262946305822886,
+  "T2INTERN": 0.16569704397482835
+ },
+ "pass": true
+}

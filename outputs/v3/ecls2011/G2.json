@@ -1,0 +1,22 @@
+{
+ "n_test": 2331,
+ "n_full_refer": 136,
+ "G2a_confident_ruleout_among_full_refer": 0.007352941176470588,
+ "G2b_agreement_among_confident": 0.9977220956719818,
+ "confident_fraction_descriptive": 0.18833118833118834,
+ "parent_only_decisions": {
+  "collect_more": 1892,
+  "rule_out": 439
+ },
+ "D2_extension_corr": {
+  "X2TCHAPP": 0.38619207990715765,
+  "X2TCHCON": 0.2771657554408185,
+  "X2TCHPER": 0.1798411282222006,
+  "X2TCHEXT": 0.29723938164501046,
+  "X2TCHINT": 0.1854080798087913,
+  "X2ATTNFS": 0.35891014169266106,
+  "X2INBCNT": 0.34940993624227884
+ },
+ "pass": true,
+ "role": "reported (v1 computed a different G2 on these children)"
+}

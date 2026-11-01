@@ -1,0 +1,98 @@
+{
+ "fit_w1": {
+  "n_complete": 9578,
+  "converged": true,
+  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+  "chi2": 1401.0410613514196,
+  "df": 20,
+  "srmr": 0.09092214003594434,
+  "rmsea": 0.08491287666750073,
+  "cfi": 0.9554405849893514,
+  "params_at_bound": []
+ },
+ "G3R": {
+  "n": 5181,
+  "beta_TP_per_month": 0.01632482942925923,
+  "se_TP": 0.004241210073713366,
+  "one_sided_p_TP": 5.927700247895258e-05,
+  "youngest_minus_oldest_TP_sd": 0.17957312372185155,
+  "descriptive_beta_C_per_month": 0.013033305920130273,
+  "role": "first confirmatory test of the corrected criterion",
+  "pass": true
+ },
+ "G5R": {
+  "n": 4428,
+  "flip_rate": 0.06436314363143632,
+  "flip_rate_flagged": 0.11282051282051282,
+  "flip_rate_unflagged": 0.05968301139177811,
+  "OR_flag_adjusted": 1.7732512948417163,
+  "OR_CI95": [
+   1.2150390398423996,
+   2.587916973487272
+  ],
+  "G5b_groups": [
+   {
+    "group": "OTHER|noD",
+    "n": 337,
+    "flag_rate": 0.10385756676557864,
+    "interval99": [
+     0.05934718100890208,
+     0.14540059347181009
+    ],
+    "ok": true
+   },
+   {
+    "group": "noD|F|HISP",
+    "n": 238,
+    "flag_rate": 0.0546218487394958,
+    "interval99": [
+     0.0546218487394958,
+     0.15126050420168066
+    ],
+    "ok": true
+   },
+   {
+    "group": "noD|F|WHITE",
+    "n": 948,
+    "flag_rate": 0.09177215189873418,
+    "interval99": [
+     0.0759493670886076,
+     0.12552742616033755
+    ],
+    "ok": true
+   },
+   {
+    "group": "noD|M|BLACK",
+    "n": 219,
+    "flag_rate": 0.1232876712328767,
+    "interval99": [
+     0.0502283105022831,
+     0.1552511415525114
+    ],
+    "ok": true
+   },
+   {
+    "group": "noD|M|HISP",
+    "n": 241,
+    "flag_rate": 0.12863070539419086,
+    "interval99": [
+     0.05394190871369295,
+     0.15352697095435686
+    ],
+    "ok": true
+   },
+   {
+    "group": "noD|M|WHITE",
+    "n": 924,
+    "flag_rate": 0.09848484848484848,
+    "interval99": [
+     0.07575757575757576,
+     0.1266233766233766
+    ],
+    "ok": true
+   }
+  ],
+  "role": "additional confirmation",
+  "pass": true
+ }
+}

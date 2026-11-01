@@ -1,0 +1,19 @@
+{
+ "child": {
+  "sex": "M",
+  "race": "WHITE"
+ },
+ "reports": {
+  "parent": {
+   "approaches_to_learning": 2.5,
+   "self_control": 2.4,
+   "social_interaction": 2.667,
+   "impulsive_overactive": 3.0,
+   "sad_lonely": 2.0
+  },
+  "device": {
+   "card_sort": 15.0,
+   "numbers_reversed": 448.0
+  }
+ }
+}

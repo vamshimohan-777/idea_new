@@ -1,0 +1,12 @@
+{
+ "n_children": 18174,
+ "n_columns": 124,
+ "absent_in_layout": [
+  "P2EVALIS"
+ ],
+ "split_counts": {
+  "train": 10839,
+  "cal": 3672,
+  "test": 3663
+ }
+}

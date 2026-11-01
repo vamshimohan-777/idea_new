@@ -1,0 +1,44 @@
+{
+ "n_test": 3377,
+ "full_data_confident_fraction": 0.6206692330470832,
+ "concord": {
+  "mean_queries": 4.861119336689369,
+  "agreement": 0.9994077583654131,
+  "confident_fraction": 0.6917382291975126,
+  "G4a_fraction_among_full_confident": 0.9551526717557252
+ },
+ "parent_first": {
+  "mean_queries": 4.9185667752443,
+  "agreement": 0.9994077583654131,
+  "confident_fraction": 0.6905537459283387,
+  "G4a_fraction_among_full_confident": 0.8816793893129771
+ },
+ "teacher_first": {
+  "mean_queries": 6.456618300266508,
+  "agreement": 0.9985193959135327,
+  "confident_fraction": 0.7092093574178264,
+  "G4a_fraction_among_full_confident": 0.3616412213740458
+ },
+ "best_fixed_order": "parent_first",
+ "mean_diff_concord_minus_best": -0.05744743855493041,
+ "diff_CI95": [
+  -0.07433372816108973,
+  -0.04115339058335801
+ ],
+ "concord_order_all_available": [
+  "P2LEARN",
+  "P2IMPULS",
+  "P2SOCIAL",
+  "P2CONTRO",
+  "T2EXTERN",
+  "P2SADLON",
+  "T2LEARN",
+  "T2CONTRO",
+  "T2INTERP",
+  "T2INTERN"
+ ],
+ "G4a_pass": true,
+ "G4b_pass": true,
+ "pass": true,
+ "role": "confirmatory"
+}

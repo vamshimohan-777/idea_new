@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "concord-app",
+      "runtimeExecutable": "py",
+      "runtimeArgs": ["-3.11", "-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "app"],
+      "port": 8765
+    },
+    {
+      "name": "concord-figures",
+      "runtimeExecutable": "py",
+      "runtimeArgs": ["-3.11", "-m", "http.server", "8766", "--bind", "127.0.0.1", "--directory", "drafts/figures"],
+      "port": 8766
+    }
+  ]
+}

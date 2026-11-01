@@ -1,0 +1,19 @@
+{
+ "n_variables": 26060,
+ "records_per_child": 27,
+ "lrecl": 5009,
+ "n_value_label_blocks": 17953,
+ "match_counts": {
+  "teacher_scales": 29,
+  "teacher_cbq": 16,
+  "parent_scales": 15,
+  "exec_function": 748,
+  "birth_age": 990,
+  "first_time_k": 58,
+  "sex": 215,
+  "race": 279,
+  "diagnosis": 491,
+  "home_language": 27,
+  "ses": 3
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "n_test": 2331,
+ "full_data_confident_fraction": 0.6357786357786358,
+ "concord": {
+  "mean_queries": 5.73916773916774,
+  "agreement": 1.0,
+  "confident_fraction": 0.694980694980695,
+  "G4a_fraction_among_full_confident": 0.9844804318488529
+ },
+ "parent_first": {
+  "mean_queries": 8.43071643071643,
+  "agreement": 0.9974259974259975,
+  "confident_fraction": 0.7078507078507078,
+  "G4a_fraction_among_full_confident": 0.8333333333333334
+ },
+ "teacher_first": {
+  "mean_queries": 5.980694980694981,
+  "agreement": 1.0,
+  "confident_fraction": 0.6928356928356928,
+  "G4a_fraction_among_full_confident": 0.9095816464237517
+ },
+ "best_fixed_order": "teacher_first",
+ "mean_diff_concord_minus_best": -0.24152724152724153,
+ "diff_CI95": [
+  -0.28914628914628915,
+  -0.1956241956241956
+ ],
+ "concord_order_all_available": [
+  "X2INBCNT",
+  "X2TCHPER",
+  "X2ATTNFS",
+  "X2TCHCON",
+  "X2PRNAPP",
+  "X2NRWABL",
+  "X2PRNIMP",
+  "X2TCHEXT",
+  "X2DCCSTOT",
+  "X2PRNCON",
+  "X2TCHAPP",
+  "X2TCHINT",
+  "X2PRNSAD",
+  "X2PRNSOC"
+ ],
+ "G4a_pass": true,
+ "G4b_pass": true,
+ "pass": true,
+ "role": "confirmatory"
+}

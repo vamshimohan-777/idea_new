@@ -1,0 +1,90 @@
+# Concord runbook
+
+The design, every frozen plan (v1, v2, v3, v3.1), the results and the deviations are in [CONCORD_research_proposal.md](CONCORD_research_proposal.md). The frozen copies and their SHA-256 hashes are in `outputs/frozen/`.
+
+This file is operational and may change.
+
+- **Environment:** Python 3.11 via the `py` launcher, with numpy, scipy, pandas and pyarrow. Always run with `-I`.
+- **Drafts:** [drafts/provisional_patent_concord.md](drafts/provisional_patent_concord.md) and [drafts/manuscript_concord.md](drafts/manuscript_concord.md). Both are confidential until a provisional patent application is filed.
+
+## Data (free, public-use, no registration)
+
+| Cohort | Files | Source | Notes |
+|---|---|---|---|
+| ECLS-K:2011 | `ECLSK2011_K5PUF.sps`, `ChildK5p.zip` (483 MB) | https://nces.ed.gov/ecls/data/2019/ | The zip is Deflate64. Extract it with the Windows built-in zip handler (Shell.Application CopyHere) into `data/raw/ecls_k2011_data/extracted/`. |
+| ECLS-K 1998–99 | `ECLSK_Kto8_child_SPSS.sps`, `Childk8p.z01`–`.z05` and `.zip` (266 MB) | https://nces.ed.gov/ecls/data/ | Split archive, standard Deflate. `extract-1998` inflates it by streaming. |
+
+## Stages
+
+**ECLS-K:2011:**
+```bash
+py -3.11 -I concord/pipeline.py extract
+```
+```bash
+py -3.11 -I concord/pipeline.py g1-data
+```
+
+**ECLS-K 1998–99:**
+```bash
+py -3.11 -I concord/pipeline.py extract-1998
+```
+
+**v1, historical** (stopped at G2):
+```bash
+py -3.11 -I concord/pipeline.py gates
+```
+
+**v2, historical** (1998 confirmatory run; stopped at G3):
+```bash
+py -3.11 -I concord/pipeline.py gates-v2 ecls1998
+```
+
+**v3** (all gates, with roles per cohort):
+```bash
+py -3.11 -I concord/pipeline.py gates-v3 ecls2011
+```
+```bash
+py -3.11 -I concord/pipeline.py gates-v3 ecls1998
+```
+
+**v3.1** (fall-K replications, both cohorts):
+```bash
+py -3.11 -I concord/pipeline.py gates-v31
+```
+
+**Product demo** (v2 engine, ECLS-K:2011): write `examples/` from training percentiles (not real children), then run one example.
+```bash
+py -3.11 -I concord/pipeline.py demo --make-examples
+```
+```bash
+py -3.11 -I concord/pipeline.py demo examples/teacher_only_attention_gap.json
+```
+
+**Product app** (offline; see [app/README.md](app/README.md)):
+```bash
+py -3.11 -I concord/pipeline.py export-app
+```
+```bash
+node app/tests/run-parity.js
+```
+```bash
+py -3.11 -I concord/pipeline.py build-app
+```
+The result is `app/dist/concord.html`, a single 287 KB offline file. To preview it in the Browser pane, use the `concord-app` configuration in `.claude/launch.json`.
+
+**Patent drawings and paper figures** (SVG, in `drafts/figures/`):
+```bash
+py -3.11 -I concord/pipeline.py figures
+```
+
+**Compile every result** into `outputs/report/results.md`:
+```bash
+py -3.11 -I concord/pipeline.py report
+```
+
+## Steps only you can do
+
+- **Patent:** a professional prior-art search, then a provisional filing, using `drafts/provisional_patent_concord.md`. Do this *before* any submission or preprint.
+- **OSF:** an embargoed registration of the four frozen plans in `outputs/frozen/`.
+- **Manuscript:** fill in authors, funding, the ethics-exemption wording and the references marked [verify], then submit once the patent is filed.
+- **External validation** (optional; strengthens the paper): the Millennium Cohort Study (UK Data Service) or Fragile Families, both of which need registration.

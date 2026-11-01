@@ -1,0 +1,13 @@
+{
+ "complete_parent_teacher_by_wave": {
+  "1": 10256,
+  "2": 11548,
+  "4": 10261
+ },
+ "w_star": 2,
+ "w_plus": 4,
+ "teacher_complete_w_plus_given_w_star": 9050,
+ "first_time_k_in_window_complete": 8893,
+ "pass": true,
+ "role": ""
+}

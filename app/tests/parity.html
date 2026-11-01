@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concord parity self-test</title>
+  <style>
+    :root { --bg: #fff; --ink: #1d2433; --ok: #1e7a46; --bad: #b3261e; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0f1218; --ink: #e7eaf0; --ok: #6fd39a; --bad: #ff8a80; } }
+    :root[data-theme="dark"] { --bg: #0f1218; --ink: #e7eaf0; --ok: #6fd39a; --bad: #ff8a80; }
+    body { background: var(--bg); color: var(--ink); font: 14px/1.5 system-ui, sans-serif; margin: 0; padding: 16px; }
+    .ok { color: var(--ok); font-weight: 700; } .bad { color: var(--bad); font-weight: 700; }
+    pre { white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Concord engine self-test</h1>
+  <p>This page compares the in-browser engine with reference outputs from the Python implementation, on synthetic cases.</p>
+  <p id="status">Running…</p>
+  <pre id="out"></pre>
+  <script src="../engine-data.js"></script>
+  <script src="../concord-engine.js"></script>
+  <script src="parity-vectors.js"></script>
+  <script>
+    (function () {
+      var worst = {}, mism = 0, n = 0, tol = 1e-6;
+      function track(k, a, b) { if ((a === null || a !== a) && (b === null || b !== b)) return; worst[k] = Math.max(worst[k] || 0, Math.abs(a - b)); }
+      Object.keys(window.CONCORD_PARITY).forEach(function (id) {
+        var eng = new ConcordEngine.Engine(window.CONCORD_ENGINES[id]), T = window.CONCORD_PARITY[id];
+        T.cases.forEach(function (c) {
+          n++;
+          var r = eng.assess(c.raw.map(function (v) { return v === null ? NaN : v; }), c.sex, c.race);
+          track("p_refer", r.p, c.p_refer); track("E", r.E, c.E); track("shift", r.shift, c.shift);
+          r.eta.forEach(function (v, j) { track("eta", v, c.eta[j]); });
+          if (r.decision !== c.decision || r.group !== c.group) mism++;
+          var s = eng.simulate(r.z, "concord");
+          if (s.final !== c.sim_final || s.used !== c.sim_used) mism++;
+        });
+      });
+      var bad = Object.keys(worst).some(function (k) { return worst[k] > tol; }) || mism > 0;
+      document.getElementById("status").innerHTML = bad ? '<span class="bad">FAIL</span>' : '<span class="ok">PASS</span> (' + n + " cases, tolerance " + tol + ")";
+      document.getElementById("out").textContent = "max abs differences: " + JSON.stringify(worst, null, 1) + "\ncategorical mismatches: " + mism;
+    })();
+  </script>
+</body>
+</html>

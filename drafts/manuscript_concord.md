@@ -1,0 +1,358 @@
+> **CONFIDENTIAL draft. Do not submit or post a preprint until the provisional patent application has been filed.**
+> **Target:** *Journal of Biomedical Informatics* (Q1). Alternatives: *JAMIA*, *Artificial Intelligence in Medicine*, *IEEE JBHI*.
+> References were checked against their DOIs and PubMed records on 2026-11-01.
+> Figures are in `drafts/figures/`: Figure 1 = `patent_fig1_architecture.svg`, Figure 2 = `paper_fig2_queries.svg`, Figure 3 = `paper_fig3_relative_age.svg`, Figure 4 = `paper_fig4_flag_or.svg`.
+> The working product, an offline single-file app, is `app/dist/concord.html`. It can serve as the software supplement.
+
+# Concord: an adaptive cross-informant reconciliation engine for neurodevelopmental assessment, validated in two US national cohorts
+
+**Authors:** [to be completed]
+
+## Abstract
+
+**Objective.** Assessment of neurodevelopmental conditions depends on reports from parents and teachers.
+- These reports agree weakly.
+- Diagnostic criteria such as DSM-5 ADHD criterion C require evidence from more than one setting.
+- Clinicians reconcile the reports informally.
+
+We present Concord, a software product that reconciles reports across informants for each child. It gates decisions on evidence from two settings and chooses *which informant* to ask next.
+
+**Materials and methods.** Concord represents each informant's rating scales as restriction maps into shared constructs. The consensus is identified only from variance shared across informants, and each informant has a style factor. All per-child quantities are closed-form posteriors. Concord has four product components:
+- **decision gate:** no referral unless two settings are observed;
+- **certificate:** a Mondrian-conformal consistency flag;
+- **localisation:** of disagreement between informants;
+- **controller:** chooses the next item and the informant, by variance reduction per query.
+
+We validated Concord on two de-identified public-use cohorts of US kindergartners: ECLS-K:2011 (n = 18,174) and ECLS-K 1998–99 (n = 21,409). The tests used time-stamped, hashed analysis plans and amendments, all reported.
+
+**Results.**
+- **Single-setting safety.** With the teacher report withheld, 0.7% (2011) and 0.0% (1998) of children who would be referred on full data received a confident rule-out. Confident decisions agreed with the full-data decision in 99.8% and 100% of cases.
+- **Choosing whom to ask.** The controller needed 5.74 and 4.86 queries on average. This beat the better fixed order (teacher-first, 5.98, in 2011; parent-first, 4.92, in 1998), with 95% CIs of the difference below zero, and agreement was ≥ 99.9%.
+- **Which fixed order is better differs between cohorts.** Against the worse order, the controller needed 25–32% fewer queries.
+- **Relative age.** The teacher-minus-parent component increased with a child's relative youth: +0.016 SD per month (p = 6 × 10⁻⁵) and +0.012 SD per month (p = 0.009). One pre-registered 2011 test of this failed (p = 0.14).
+- **Calibration.** The consistency flag was calibrated in every subgroup. It predicted decision instability in 1998 (OR 1.92 and 1.77) but not in 2011 (OR 1.08 and 1.13).
+
+**Conclusion.** Choosing whom to ask, combined with a cross-setting decision gate, reaches safe and confident decisions with fewer queries than any fixed informant order. The best fixed order cannot be known in advance.
+
+**Keywords:** informant discrepancy; ADHD; adaptive assessment; clinical decision support; conformal prediction; cellular sheaf; neurodevelopmental disorders.
+
+---
+
+## 1. Introduction
+
+**Disagreement is the norm.** Parent and teacher reports about the same child correlate weakly, around r = 0.2–0.3 for many behaviour problems [3]. Disagreement carries meaning about context as well as error [4,5].
+
+**The rules require several settings.**
+- Diagnostic criteria build this requirement in: ADHD requires several symptoms in two or more settings [1], and autism requires deficits across multiple contexts [1].
+- Clinical guidelines require information from both parents and teachers [2].
+
+**Tools do not reconcile.** Rating instruments are still scored one informant at a time, and reconciliation is left to the clinician.
+
+**Existing approaches each cover part of the problem.**
+- *Psychometric models* (multitrait–multimethod and trifactor models [6,7]) explain agreement at the population level, but they are not per-child decision tools.
+- *Adaptive assessment systems* choose the next question for a single respondent [15,18].
+- *Machine-learning classifiers* combine parent and teacher questionnaires as features [17].
+
+**What is missing.** No system:
+- (i) certifies, per child, whether the informants' reports are mutually consistent and localises where they disagree;
+- (ii) refuses to refer on evidence from a single setting while remaining useful; or
+- (iii) decides *which informant* to ask next.
+
+The last of these matters in practice. The order in which informants are best queried depends on the population, the instruments and the informants' rating styles, so a fixed order chosen in advance can be inefficient.
+
+**Our contributions.** We describe Concord and validate it on two independent national cohorts:
+1. A per-child reconciliation model. The consensus is identified only from variance shared across informants, and the halo of each informant is absorbed by a style factor.
+2. A cross-setting decision gate whose single-setting rule-outs are safe.
+3. A controller that selects the informant and the scale jointly. It matches or beats the better fixed order in both cohorts, even though which order is better reverses between them.
+4. A positive control showing that the localisation recovers the known teacher-specific relative-age effect [8,9,21,22].
+5. A consistency flag calibrated across subgroups, whose value for predicting decision changes is reported as dependent on the cohort.
+
+All analyses followed pre-registered, time-stamped plans. Every amendment and every failed test is reported.
+
+## 2. Materials and methods
+
+### 2.1 Data
+
+We used the public-use files of two nationally representative US kindergarten cohorts, both from the National Center for Education Statistics (NCES):
+- **ECLS-K:2011** (n = 18,174; kindergarten 2010–11 to grade 5) [10];
+- **ECLS-K 1998–99** (n = 21,409; kindergarten 1998–99 to grade 8) [11].
+
+**Ethics.** The files are de-identified and freely downloadable. This was a secondary analysis with no human-subjects contact. [State the institutional exemption: e.g. research on publicly available anonymised data, ICMR 2017 guidelines, or 45 CFR 46.]
+
+**Timing.** The primary analysis wave (w\*) was spring of kindergarten, the wave with the most children who had complete parent and teacher reports:
+- ECLS-K:2011: 11,548 children;
+- ECLS-K 1998–99: 16,987 children.
+
+Replications used fall of kindergarten. Outcomes used spring of first grade and later waves.
+
+**Splits.** Children were split at random into training (60%), calibration (20%) and test (20%) sets, with fixed seeds.
+
+### 2.2 Measures
+
+**Parent and teacher rating scales.** Both cohorts carry the ECLS adaptation of the Social Rating Scale.
+- *Parent* (five scales): approaches to learning, self-control, social interaction, impulsive/overactive, sad/lonely.
+- *Teacher* (five scales): approaches to learning, self-control, interpersonal skills, externalizing problems, internalizing problems.
+- *Mapping to constructs:* attention (ATT), self-control (SC), social (SOC), externalizing (EXT), internalizing (INT).
+
+**Additional ECLS-K:2011 measures.**
+- Teacher-rated attentional focus and inhibitory control, from the Children's Behavior Questionnaire.
+- Two directly administered executive-function tasks, used as a "device informant": the Dimensional Change Card Sort and Numbers Reversed.
+
+**Preprocessing.** Scales were oriented so that higher means more difficulty, then normalised with the training-set mid-rank empirical CDF followed by the normal quantile.
+
+**Outcomes.**
+- *Relative age:* birth month relative to a 1 September school-entry cutoff, among first-time kindergartners born in the corresponding 12-month window. In ECLS-K:2011 the birth year is coarsened; it was resolved from age at kindergarten entry.
+- *Later ADHD medication:* parent-reported ADHD prescription in spring of grade 1 (ECLS-K:2011), and "taking Ritalin" in spring of grade 5 (ECLS-K 1998–99). In both public files the ADHD diagnosis items are suppressed.
+
+### 2.3 Reconciliation model
+
+For scale j of informant s(j) on construct k(j):
+
+x_j = λ_j θ_{k(j)} + γ_j g_{s(j)} + ε_j
+
+- θ ~ N(0, Φ): correlated consensus constructs.
+- g_s ~ N(0, 1): one style factor per informant, independent of θ.
+- ε ~ N(0, Ψ): residuals. Two teacher scales of the same construct may have correlated residuals.
+
+**Equal-weight constraint.** For each construct, the parent and teacher primary scales share one consensus loading λ_k. The consensus is therefore identified only from covariance across informants; each informant's halo goes into its style factor.
+
+This model is a structured Gaussian Markov random field. Equivalently, it is the energy of a grounded cellular sheaf [13,14] whose restriction maps are the loadings. Its harmonic extension, the posterior mean with the observed scales held fixed, gives in closed form:
+- the reconciled profile;
+- estimates of unobserved scales;
+- the referral probability P(D > τ), where D is the mean of θ_ATT, θ_SC and θ_EXT, and τ is its model-implied 90th percentile.
+
+Parameters were estimated by maximum likelihood on the training sets.
+
+### 2.4 Product layer
+
+**Decision gate.**
+- *Refer* if P ≥ 0.80 and both settings are observed.
+- *Rule out* if P ≤ 0.02.
+- Otherwise *collect more*, naming the missing setting.
+
+**Localisation.**
+- *Per-construct coboundaries:* the difference between the teacher-implied and parent-implied construct estimates, after removing each informant's style.
+- *Informant-wide style shift:* the standardised difference between the teacher's and the parent's style factors.
+
+**Consistency flag.** The energy E = Σ_k δ̃_k² is converted to a Mondrian split-conformal p-value [12], within groups defined by sex × race/ethnicity and by which informants are observed. A child is flagged at p < 0.10.
+
+**Controller.**
+- At each step it scores every unanswered scale of every informant (and the device tasks in 2011) by the reduction in the posterior variance of D.
+- It asks the best one.
+- It stops when the gate gives a confident decision.
+
+**Comparators:** parent-first and teacher-first fixed orders, which use the same variance-reduction choice *within* an informant. All policies obey the gate.
+
+### 2.5 Pre-registration and amendments
+
+Before each stage, the analysis plan was frozen with a SHA-256 hash and a UTC timestamp (Table S1).
+
+**v1** (correlated traits with an equal-loading informant offset) on ECLS-K:2011.
+- It failed a usefulness criterion: only 9.8% of children got a confident decision without the teacher.
+- It showed that the consensus was effectively the teacher's view: teacher loadings 0.66–0.94, parent loadings 0.13–0.27.
+
+**v2** introduced the model in §2.3 and recast the single-setting rule as a product rule (post hoc). It was confirmed on ECLS-K 1998–99, a cohort the plan had not seen.
+- G2 (safety) passed.
+- G3 (relative age) failed on a clause comparing the teacher-specific gradient with the consensus gradient. That clause assumed parents see no relative-age effect.
+
+**v3** removed that clause, now a post hoc correction, and fixed a pre-data flaw in G4.
+- Its new tests ran where they had never been computed: G3–G5 on ECLS-K:2011, and G4–G5 on ECLS-K 1998–99.
+
+**v3.1** pre-registered one replication of each failed claim at fall kindergarten, a wave not used before. The claim rule was:
+- a claim is supported if, in each cohort, its confirmatory test passed, or its original test failed and the pre-registered replication passed.
+
+### 2.6 Validation tests
+
+- **G2, single-setting safety.** Withhold the teacher report in the test set. Require:
+  - ≤ 10% confident rule-outs among children referred on full data;
+  - ≥ 90% agreement among confident decisions.
+- **G3, relative-age positive control.** Regress the teacher-minus-parent component (mean over ATT, SC and EXT; standardised) on relative age in months, adjusting for sex. Require β > 0 with one-sided p < 0.01.
+- **G4, controller.** Among children whose full-data decision is confident, ≥ 85% must reach it within at most half of the available queries. Concord's mean number of queries must be below the better fixed order's (paired bootstrap CI < 0), with agreement within 1 percentage point.
+- **G5, flag.** Within each subgroup of at least 200 test children, the flag rate must fall inside the 99% binomial interval around 10%. Separately, the flag should predict a change in decision between waves after adjusting for distance to the threshold: odds ratio ≥ 1.5 with CI > 1.
+- **D1 (descriptive).** AUC of the parent-only, teacher-only and Concord indices for later ADHD medication.
+
+## 3. Results
+
+### 3.1 Model fit
+
+| Cohort, wave | n | CFI | RMSEA | SRMR | Consensus loadings | Teacher style loadings |
+|---|---|---|---|---|---|---|
+| ECLS-K:2011, spring K | 6,830 | 0.939 | 0.082 | 0.077 | 0.13–0.45 (primary); 0.62–0.66 (teacher temperament) | 0.27–0.84 |
+| ECLS-K 1998–99, spring K | 10,242 | 0.958 | 0.086 | 0.096 | 0.38–0.56 | 0.32–0.80 |
+
+### 3.2 Single-setting safety (G2)
+
+| | ECLS-K:2011 | ECLS-K 1998–99 |
+|---|---|---|
+| Test children | 2,331 | 3,377 |
+| Referred with full data | 136 | 200 |
+| Parent-only: confident rule-outs / collect more / referrals | 439 / 1,892 / 0 | 1,851 / 1,526 / 0 |
+| Confident rule-outs among full-data referrals (G2a) | 0.7% (1 child) | 0.0% |
+| Agreement among confident decisions (G2b) | 99.8% | 100% |
+
+The parent report alone safely ruled out 18.8% (2011) and 54.8% (1998) of children. No single-setting referral occurred.
+
+### 3.3 Choosing whom to ask (G4)
+
+| | ECLS-K:2011 | ECLS-K 1998–99 |
+|---|---|---|
+| Concord: mean queries | **5.74** | **4.86** |
+| Teacher-first | 5.98 | 6.46 |
+| Parent-first | 8.43 | 4.92 |
+| Concord minus better fixed order (95% CI) | −0.24 (−0.29, −0.20) | −0.057 (−0.074, −0.041) |
+| Agreement with the full-data decision (Concord) | 100% | 99.9% |
+| Confident full-data decisions reached within ≤ 50% of queries (Concord) | 98.4% | 95.5% |
+| Same measure, parent-first / teacher-first | 83.3% / 91.0% | 88.2% / 36.2% |
+
+**The better fixed order reversed between cohorts:** teacher-first in 2011, parent-first in 1998. Concord's own query order changed to match.
+- *2011:* it opened with four teacher scales (inhibitory control, interpersonal, attentional focus, self-control). These scales share the most variance with the consensus.
+- *1998:* it opened with four parent scales. Teacher scales there are dominated by the teacher's style factor.
+
+Against the worse fixed order, Concord needed 32% fewer queries (2011) and 25% fewer (1998).
+
+### 3.4 Relative-age positive control (G3)
+
+| Cohort, wave | n | Teacher-minus-parent slope (SD per month) | One-sided p | Consensus slope (descriptive) | Status |
+|---|---|---|---|---|---|
+| 2011, spring K | 3,599 | +0.0055 | 0.14 | +0.044 | confirmatory, **fail** |
+| 2011, fall K | 3,468 | +0.0121 | 0.0085 | +0.037 | pre-registered replication, pass |
+| 1998, spring K | 5,024 | +0.0149 | 0.00025 | +0.017 | post hoc |
+| 1998, fall K | 5,181 | +0.0163 | 6 × 10⁻⁵ | +0.013 | confirmatory, pass |
+
+**Size of the effect.** Between the youngest and the oldest children in a class, the teacher-specific gap was 0.13–0.18 SD in the passing tests.
+
+**The consensus also rose with relative youth,** in 2011 strongly so. Two explanations are consistent with this:
+- younger children are genuinely less mature, and both settings see it;
+- in 2011, the age-dependent raw executive-function scores feed into the consensus (§4.3).
+
+### 3.5 Consistency flag (G5)
+
+**Calibration.** The flag rate matched its nominal level in every subgroup, in all four tests.
+
+**Decision changes.** Flagged children changed decisions between waves more often in 1998, but not in 2011.
+
+| Cohort, waves | n | Change rate, flagged vs not | Adjusted OR (95% CI) |
+|---|---|---|---|
+| 1998, spring K → grade 1 | 4,999 | 11.7% vs 6.0% | 1.92 (1.34–2.74) |
+| 1998, fall K → grade 1 | 4,428 | 11.3% vs 6.0% | 1.77 (1.22–2.59) |
+| 2011, spring K → grade 1 | 3,622 | 9.8% vs 8.1% | 1.08 (0.71–1.65) |
+| 2011, fall K → grade 1 | 3,071 | 12.4% vs 9.4% | 1.13 (0.76–1.68) |
+
+Under the claim rule, the flag's value for predicting decision changes is **not supported**. We report it as dependent on the cohort.
+
+**Disagreement patterns** in the test sets:
+- consistent: 82% (2011) and 81% (1998);
+- an informant-wide style shift: 8.5% and 9.5%;
+- a construct-specific gap: 8.5% and 8.4%;
+- both: 0.7% and 1.4%.
+
+### 3.6 Later ADHD medication (descriptive)
+
+**ECLS-K:2011.** Outcome: ADHD prescription in spring of grade 1; 72 of 3,669 children.
+
+| Index | AUC (95% CI) |
+|---|---|
+| Concord | 0.782 (0.724–0.841) |
+| Parent-only | 0.754 (0.690–0.813) |
+| Teacher-only | 0.749 (0.683–0.807) |
+
+**ECLS-K 1998–99.** Outcome: Ritalin in grade 5; only 27 cases. Teacher-only had the highest AUC (0.76), against 0.68 for Concord and 0.62 for parent-only. The confidence intervals were wide.
+
+## 4. Discussion
+
+### 4.1 Principal findings
+
+In two national cohorts, Concord:
+- never referred on evidence from a single setting;
+- ruled out safely without the teacher report;
+- reached confident decisions with fewer queries than either fixed informant order.
+
+The practical point is that the better order is not knowable in advance: it reversed between cohorts born 12 years apart. Concord inferred it from the reference population's covariance structure. A deployed system would do the same for each new population.
+
+### 4.2 Relation to prior work
+
+**Next-question systems** [15,18] optimise items for a single respondent. Concord optimises across respondents and enforces the multi-setting logic of the diagnostic criteria.
+
+**Trifactor and multitrait–multimethod models** [6,7] provided the measurement foundation. Concord turns them into per-child computations, a decision gate, calibrated flags and data acquisition.
+
+**The relative-age result** reproduces a known effect within a reconciliation engine, in both cohorts:
+- the youngest children in a class are rated as more inattentive, mainly by teachers [8,9,21,22];
+- this was robust in 1998, and in 2011 it appeared at fall K but not at spring K.
+
+Observed parent–teacher correlations for matched scales were r = 0.11–0.28 (2011) and 0.12–0.26 (1998). That supports treating disagreement as the normal case.
+
+### 4.3 Limitations
+
+- **Outcomes.** These are ratings and parent-reported medication, not clinical diagnoses; the ADHD diagnosis items are suppressed in the public files.
+- **Model.** A Gaussian model on ordinal scales. Rank normalisation helps, and the fit was acceptable but not excellent.
+- **Local misfit.** In 2011 the equal-weight constraint gives the primary self-control pair a consensus loading of only 0.13. The self-control consensus is then carried mainly by the teacher's inhibitory-control scale, and the model-implied parent–teacher correlation for that pair (≈ 0.02) understates the observed one (0.19).
+- **Granularity.** Queries were whole scales (short forms), not items.
+- **Order of the controller.** Under the Gaussian model, the controller's order does not depend on the answers.
+- **Executive-function scores.** In 2011 they were not age-normed. They probably inflate the age gradient of the consensus, and they should be age-standardised in deployment.
+- **Sampling.** Sampling weights and school clustering were not modelled.
+- **Analysis history.** It was staged (v1 → v3.1). Each amendment was frozen before the data it was tested on were analysed, but the corrected G3 criterion and the single-setting rule are post hoc.
+- **Generalisability.** Both cohorts are US kindergartners. External validation in other countries, such as the UK Millennium Cohort Study, is planned.
+
+### 4.4 Implications
+
+Concord fits wherever reports from several informants are already collected:
+- paediatric ADHD workups;
+- school-psychology referrals;
+- national school screening programmes (e.g. India's PRASHAST teacher checklists);
+- telehealth ADHD services, where evidence from two settings is a safeguard.
+
+Its parameters fit in under 1 MB, so it can run offline on low-end devices.
+
+## 5. Conclusion
+
+Choosing whom to ask, under a cross-setting decision gate, is a deployable improvement on the fixed-order, one-form-at-a-time practice of multi-informant assessment. It is safe with partial data and efficient regardless of which informant happens to be more informative.
+
+---
+
+**Data availability.** ECLS-K:2011 and ECLS-K 1998–99 public-use files are available from NCES (https://nces.ed.gov/ecls/dataproducts.asp).
+
+**Code availability.** Code and frozen plans (SHA-256) will be released upon publication.
+- **The engine:** fitted in Python and ported to JavaScript. Across 800 synthetic test cases the largest numeric difference between the two is below 10⁻¹², with no categorical mismatches.
+- **The product:** delivered as a single offline HTML file of 287 KB.
+
+**Competing interests.** A patent application covering the system has been [filed / is in preparation].
+
+**Funding.** [to be completed]
+
+**Author contributions.** [to be completed]
+
+## References
+
+1. American Psychiatric Association. *Diagnostic and Statistical Manual of Mental Disorders*, 5th ed. Arlington, VA: APA; 2013.
+2. Wolraich ML, Hagan JF Jr, Allan C, et al. Clinical practice guideline for the diagnosis, evaluation, and treatment of attention-deficit/hyperactivity disorder in children and adolescents. *Pediatrics.* 2019;144(4):e20192528.
+3. Achenbach TM, McConaughy SH, Howell CT. Child/adolescent behavioral and emotional problems: implications of cross-informant correlations for situational specificity. *Psychol Bull.* 1987;101(2):213–232.
+4. De Los Reyes A, Kazdin AE. Informant discrepancies in the assessment of childhood psychopathology: a critical review, theoretical framework, and recommendations for further study. *Psychol Bull.* 2005;131(4):483–509.
+5. De Los Reyes A, Epkins CC, Asmundson GJG, et al. Editorial statement about JCCAP's 2023 special issue on informant discrepancies in youth mental health assessments: observations, guidelines, and future directions grounded in 60 years of research. *J Clin Child Adolesc Psychol.* 2023;52(1):147–158. PMID 36652590.
+6. Bauer DJ, Howard AL, Baldasaro RE, et al. A trifactor model for integrating ratings across multiple informants. *Psychol Methods.* 2013;18(4):475–493.
+7. Eid M, Lischetzke T, Nussbeck FW, Trierweiler LI. Separating trait effects from trait-specific method effects in multitrait-multimethod models: a multiple-indicator CT-C(M-1) model. *Psychol Methods.* 2003;8(1):38–60.
+8. Elder TE. The importance of relative standards in ADHD diagnoses: evidence based on exact birth dates. *J Health Econ.* 2010;29(5):641–656.
+9. Evans WN, Morrill MS, Parente ST. Measuring inappropriate medical diagnosis and treatment in survey data: the case of ADHD among school-age children. *J Health Econ.* 2010;29(5):657–673.
+10. Tourangeau K, Nord C, Lê T, et al. *User's Manual for the ECLS-K:2011 Kindergarten–Fifth Grade Data File and Electronic Codebook, Public Version* (NCES 2019-051). Washington, DC: NCES; 2019.
+11. Tourangeau K, Nord C, Lê T, Sorongon AG, Najarian M. *Combined User's Manual for the ECLS-K Eighth-Grade and K–8 Full Sample Data Files and Electronic Codebooks* (NCES 2009-004). Washington, DC: NCES; 2009.
+12. Vovk V, Gammerman A, Shafer G. *Algorithmic Learning in a Random World.* New York: Springer; 2005.
+13. Hansen J, Ghrist R. Toward a spectral theory of cellular sheaves. *J Appl Comput Topol.* 2019;3:315–358.
+14. Robinson M. Sheaves are the canonical data structure for sensor integration. *Inf Fusion.* 2017;36:208–224.
+15. van der Linden WJ, Glas CAW, eds. *Elements of Adaptive Testing.* New York: Springer; 2010.
+16. Curran PJ, Hussong AM. Integrative data analysis: the simultaneous analysis of multiple data sets. *Psychol Methods.* 2009;14(2):81–100.
+17. Grazioli S, et al. Exploring telediagnostic procedures in child neuropsychiatry: addressing ADHD diagnosis and autism symptoms through supervised machine learning. *Eur Child Adolesc Psychiatry.* 2024;33(1):139–149. doi:10.1007/s00787-023-02145-4.
+18. Cognoa Inc. Methods and apparatus for evaluating developmental conditions and providing control over coverage and reliability. US Patent 12,205,725; 2025.
+19. Wang C, Song T, Wang Z, Wolfe E. Essay selection methods for adaptive rater monitoring. *Appl Psychol Meas.* 2017;41(1):60–79. doi:10.1177/0146621616672855.
+20. NCERT. PRASHAST: a disability screening checklist for schools. https://prashast.ncert.gov.in
+21. Layton TJ, Barnett ML, Hicks TR, Jena AB. Attention deficit–hyperactivity disorder and month of school enrollment. *N Engl J Med.* 2018;379(22):2122–2130.
+22. Root A, Brown JP, Forbes HJ, et al. Association of relative age in the school year with diagnosis of intellectual disability, attention-deficit/hyperactivity disorder, and depression. *JAMA Pediatr.* 2019;173(11):1068–1075.
+
+---
+
+**Table S1. Frozen plans** (in `outputs/frozen/`)
+
+| Version | Frozen (UTC) | SHA-256 (prefix) | Frozen before |
+|---|---|---|---|
+| v1 | 2026-11-01 08:38:21 | 6376EC7C… | any data access |
+| v2 | 2026-11-01 09:58:14 | 071ECA32… | opening ECLS-K 1998–99 |
+| v3 | 2026-11-01 10:11:16 | B653A3FC… | G3–G5 on 2011; G4–G5 on 1998 |
+| v3.1 | 2026-11-01 10:15:45 | 78273A01… | any fall-K gate |
