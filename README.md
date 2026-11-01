@@ -11,18 +11,18 @@ Concord is a cross-informant reconciliation engine and offline product for neuro
 
 The engine was evaluated on two US national cohorts (ECLS-K:2011, n = 18,174; ECLS-K 1998–99, n = 21,409) under internally time-stamped, SHA-256-frozen plans (`outputs/frozen/`). Nothing has been externally registered.
 
-An audit corrected the earlier claims and found a defect in the old gate, which could rule out or refer on one setting's report alone. **Read [REFINEMENT_v4.md](REFINEMENT_v4.md) first.** The new gate is built and tested, but it has **not yet been run on real data**.
+An audit corrected the earlier claims and found a defect in the old gate, which could rule out or refer on one setting's report alone. **Read [REFINEMENT_v4.md](REFINEMENT_v4.md) first.** The new gate passed its frozen real-data tests against a later teacher's rating. Fairness and engine-agreement tests failed, and it is not ready for clinical use.
 
 | Claim | Status |
 |---|---|
-| A referral needs concern in both settings (new gate) | by design; effect on real outcomes untested |
-| Rule-outs are safe against an independent outcome | untested (gate V1) |
-| Rule-outs agree with the model's own full-data decision | supported, but circular |
-| The joint order beats the better one-informant-first order | supported, by 4.0% and 1.2% of scales, with more informant contacts |
-| The teacher-minus-parent component tracks relative age | 1998 yes; 2011 not after correcting for two looks |
+| The new gate moves the right children, on a later teacher's rating | supported in both cohorts (V2) |
+| Parent-only rule-outs are lower-risk on that rating | supported (V1), but 1998 rule-outs still hold 35.5% of later-high children, so not "safe" |
+| Decisions are comparable across subgroups | not supported (V6); need and rater bias cannot be separated here |
+| Decisions do not depend on the reference cohort | not supported (V4: 63–64% same decision) |
+| An adaptive or joint question order is worth its extra contacts | not supported (V3); the default is now one informant first |
+| The teacher-minus-parent component tracks relative age | 1998 yes; 2011 not after correcting for two looks (V5) |
 | The flag rate is near 10% in every subgroup | true by construction; says nothing about equity |
 | The flag predicts later decision changes | not supported |
-| Decisions do not depend on the reference cohort | not supported in the model world (66% same decision) |
 
 The earlier ratings of 4.5 / 4 / 4 are withdrawn. See `REFINEMENT_v4.md`.
 
@@ -57,7 +57,7 @@ To reproduce the audit, which needs no microdata:
 python -I concord/pipeline.py audit-v4
 ```
 
-To reproduce the analysis, follow `RUNBOOK.md`. It needs Python 3.11 with numpy, scipy, pandas and pyarrow, plus the free NCES public-use files (not stored here).
+To reproduce the analysis, including the v4 gates, follow `RUNBOOK.md`. It needs Python 3.11 with numpy, scipy, pandas and pyarrow, plus the free NCES public-use files (not stored here).
 
 ## Data
 
@@ -65,9 +65,9 @@ The analysis uses only de-identified NCES public-use files, freely downloadable 
 
 ## Still to do (owner)
 
-1. Run the real-data gates (`RUNBOOK.md`, v4). They decide whether the new gate stands.
-2. Validate a crosswalk from an instrument clinics actually use. Until then the app is a demonstrator.
+1. Validate a crosswalk from an instrument clinics actually use. Until then the app is a demonstrator.
+2. An independent cohort with a clinical, non-teacher anchor.
 3. Take regulatory advice before any real use.
 4. A professional prior-art search and an inventorship review, then a provisional filing using `drafts/provisional_patent_concord.md`.
-5. An OSF registration of the v4 plan before its gates run. Earlier plans can only be filed as retrospective.
+5. Any OSF filing of the existing plans must be labelled retrospective. Register the next plan before it runs.
 6. Complete the authors, funding and ethics wording in `drafts/manuscript_concord.md`; submit only after the patent is filed.

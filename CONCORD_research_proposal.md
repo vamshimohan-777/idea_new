@@ -726,3 +726,20 @@ Clinics do not have ECLS-K scale scores. No crosswalk from SNAP-IV, Vanderbilt o
 ### 19.5 Deviations from the frozen v4 plan
 
 **2026-11-01 · Same-teacher exclusion (technical; fixed before any v4 gate or anchor rate was computed).** A preflight on the re-extracted files found that the 2011 public file suppresses teacher IDs as -2. The frozen code compared IDs as text, so it would have treated -2 and -2 as the same teacher and dropped most of the 2011 anchor. Only known IDs now count as a match. Consequence: same-teacher pairs can be excluded in 1998 only. In 2011 a child who kept the same teacher in both years stays in the anchor, which could make the anchor less independent there. The criteria are unchanged.
+
+### 19.6 v4 results (2026-11-01)
+
+Gates ran on commit `045b452`, with the plan frozen and pushed first. Full numbers are in `outputs/v4/`. The discussion and the post-hoc breakdown are in `REFINEMENT_v4.md`.
+
+| Gate | Question | ECLS-K:2011 | ECLS-K 1998–99 | Claim |
+|---|---|---|---|---|
+| **V1** | Are parent-only rule-outs lower-risk for the later-teacher anchor? | **Pass**: risk ratio 0.36 (0.26–0.47) | **Pass**: 0.64 (0.55–0.72) | supported, with the caveat below |
+| **V2** | Does the new gate move the right children? | **Pass**: moved from rule-out, 3.2× (1.7–5.0); moved from refer, 0.57× (0.27–0.96) | **Pass**: 9.9× (6.5–14.6); 0.36× (0.11–0.66) | supported |
+| **V3** | Adopt the adaptive controller? | **Fail**: −0.73 scales (SE 0.05), +1.28 contacts | **Fail**: −0.06 scales (SE 0.01), +0.66 contacts | not adopted |
+| **V4** | Do the two engines agree? | **Fail**: 63% same decision | **Fail**: 64% same decision | not supported |
+| **V5** | Relative age, school-clustered, corrected for two looks | **Fail**: best p = 0.0081 | **Pass**: best p = 8 × 10⁻⁵ | 1998 only |
+| **V6** | Comparable decisions across subgroups? | **Fail**: refer ratio 10.3; anchor in rule-outs 1.9–18.8% | **Fail**: refer ratio 5.7; anchor in rule-outs 0.8–8.2% | not supported |
+
+V3's frozen consequence applies: the adaptive controller is not adopted. Because the static joint order also exceeds the contact limit, the product default becomes the better one-informant-first order for each reference cohort. A claim counts as supported only if it passes in both cohorts.
+
+The plan was not externally registered before the run. An OSF filing now would be retrospective, and the pushed commit is the only external timestamp.

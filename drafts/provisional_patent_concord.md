@@ -1,6 +1,6 @@
 > **CONFIDENTIAL. Draft for patent-agent review. Do not disclose before filing.**
 > No public disclosure has occurred as of 2026-11-01: the repository is private, and nothing has been published or presented.
-> **Counsel:** corrected after the audit in `REFINEMENT_v4.md`. The evidence gate (§5.5A, claims 21–23) is new and has not been tested on real outcomes. Please also review inventorship, because parts of this draft and of the gate design were machine-generated, and judge claim 1(e) in light of the smaller effect now stated.
+> **Counsel:** corrected after the audit in `REFINEMENT_v4.md`. The evidence gate (§5.5A, claims 21–23) is new. It passed frozen tests against a later teacher's rating in two cohorts, but has not been tested against a diagnosis. Please also review inventorship, because parts of this draft and of the gate design were machine-generated, and judge claim 1(e) in light of the smaller effect now stated.
 
 # Provisional patent specification (draft)
 
@@ -188,7 +188,7 @@ Every operation is a small dense linear-algebra step, so per-subject computation
 
 In validation, no referral was ever produced from a single setting, by construction. Among children the model would refer on full data, 0.0% and 0.7% received a single-setting rule-out.
 
-### 5.5A Evidence gate (preferred embodiment; not yet tested on real outcomes)
+### 5.5A Evidence gate (preferred embodiment)
 
 This gate addresses a limit of §5.5. Requiring that two settings be *observed* does not stop a strong report from one setting being overridden by the other, or producing a referral alone.
 
@@ -199,6 +199,8 @@ This gate addresses a limit of §5.5. Requiring that two settings be *observed* 
 - **Indeterminate:** all available scales are observed and none of the above holds.
 
 A further embodiment runs the reconciliation under a second reference population and reports whether the decision changes.
+
+**Example results.** Against a first-grade teacher's top-decile rating, in two national cohorts: children moved from rule-out to review had 3.2 and 9.9 times the rate of those remaining as rule-outs, and children moved from referral to review had 0.57 and 0.36 times the rate of those remaining as referrals. Referral precision on this rating rose from 46% to 58% and from 44% to 54%. Referral rates fell, and about 10% of subjects went to review.
 
 ### 5.6 Localisation and consistency certificate
 
@@ -272,7 +274,7 @@ Analysis plans were time-stamped and hashed before each analysis.
 - Longitudinal edges between construct nodes of successive waves.
 - A hyperbolic front end for item-level reports at mixed granularity.
 - Burden weights based on time, cost or respondent preference.
-- Response-dependent controllers, e.g. one-step lookahead on the probability that the next answer ends the session, per unit of cost, with a cost for changing informant (implemented in `concord/engine_v4.py`; in simulation it saves queries at the price of some early stops).
+- Response-dependent controllers, e.g. one-step lookahead on the probability that the next answer ends the session, per unit of cost, with a cost for changing informant (implemented in `concord/engine_v4.py`; on real data it saved 10% and 1% of queries, with more informant contacts).
 - Export to interoperable health-record formats such as HL7 FHIR.
 - Integration with school screening applications.
 

@@ -1,7 +1,7 @@
 # Concord v4 refinement: audit report
 
 > **Confidential**, like the rest of this repository. Branch `refine/v4-honest-audit`, 2026-11-01.
-> Reproduce every number here with `python -I concord/pipeline.py audit-v4`. It uses committed files only and writes [outputs/v4/audit.json](outputs/v4/audit.json).
+> The audit sections reproduce with `python -I concord/pipeline.py audit-v4` from committed files. The real-data results reproduce with `gates-v4` and `posthoc-v4` after downloading the NCES files per [RUNBOOK.md](RUNBOOK.md).
 
 ## Bottom line
 
@@ -9,7 +9,60 @@ The idea has real substance, but the repository's claims were stronger than its 
 
 - **The defect.** The "two-setting" gate checks that two forms were filled in, not that two settings show concern. Given a teacher report at the 99th percentile on every scale and a parent report at the 16th, the shipped 1998 engine outputs a rule-out. Given a teacher at the 16th and a parent at the 98th, it outputs a referral. These are constructed inputs; how many real children fall in such patterns is what gate V2 measures.
 - **The fix.** A new gate (v4) is built, tested and in the app. Those patterns now go to clinician review.
-- **What is not done.** No real-data result in this report is new. The NCES microdata (about 750 MB) are not on this machine, and this branch did not download them. The real-data gates are written, frozen and tested on synthetic data, and have **not been run**. Whether the new gate helps real children is unknown.
+- **The real-data test.** The new gate passed its two frozen tests in both national cohorts: the children it moved had the outcomes the rule predicts. It is still not ready for clinical use. Fairness and engine-agreement tests failed, and most later-high children get no referral.
+
+## Real-data results (both ECLS-K cohorts)
+
+The plan was frozen and pushed before the run. The evaluation set is the calibration and test children with complete spring-kindergarten reports: 4,672 (2011) and 6,745 (1998). Intervals resample schools. Results are in [outputs/v4/](outputs/v4/).
+
+The **anchor** is whether a later teacher, in spring of first grade, rates the child in that teacher's own top decile. It is an outcome the decision did not use, but it is a rating and not a diagnosis.
+
+| Gate | Question | ECLS-K:2011 | ECLS-K 1998–99 | Claim |
+|---|---|---|---|---|
+| **V1** | Are parent-only rule-outs lower-risk for the later-teacher anchor? | **Pass**: risk ratio 0.36 (0.26–0.47) | **Pass**: 0.64 (0.55–0.72) | supported, with the caveat below |
+| **V2** | Does the new gate move the right children? | **Pass**: moved from rule-out, 3.2× (1.7–5.0); moved from refer, 0.57× (0.27–0.96) | **Pass**: 9.9× (6.5–14.6); 0.36× (0.11–0.66) | supported |
+| **V3** | Adopt the adaptive controller? | **Fail**: −0.73 scales (SE 0.05), +1.28 contacts | **Fail**: −0.06 scales (SE 0.01), +0.66 contacts | not adopted |
+| **V4** | Do the two engines agree? | **Fail**: 63% same decision | **Fail**: 64% same decision | not supported |
+| **V5** | Relative age, school-clustered, corrected for two looks | **Fail**: best p = 0.0081 | **Pass**: best p = 8 × 10⁻⁵ | 1998 only |
+| **V6** | Comparable decisions across subgroups? | **Fail**: refer ratio 10.3; anchor in rule-outs 1.9–18.8% | **Fail**: refer ratio 5.7; anchor in rule-outs 0.8–8.2% | not supported |
+
+### Where later-high children end up (post hoc, descriptive)
+
+This table was added after seeing the gates, because a risk ratio does not show how many children are affected. It is not a gate.
+
+| Decision (full data) | 2011: share of children | 2011: anchor rate | 2011: share of all later-high children | 1998: share of children | 1998: anchor rate | 1998: share of all later-high children |
+|---|---|---|---|---|---|---|
+| Refer | 1.1% | 58% | 3.8% | 1.7% | 54% | 8.9% |
+| Review | 10.5% | 31% | 24.4% | 9.9% | 22% | 24.5% |
+| Undetermined | 30.0% | 22% | 50.0% | 30.6% | 12% | 41.8% |
+| No referral (rule-out) | 58.3% | 4.6% | 21.8% | 57.8% | 3.6% | 24.8% |
+| All children | 100% | 12.6% | 100% | 100% | 8.6% | 100% |
+
+**What this means:**
+- **The new gate is better than the old one on this anchor.** The share of later-high children ruled out falls from 27.9% to 21.8% (2011) and from 31.5% to 24.8% (1998). Precision of a referral rises from 46% to 58% and from 44% to 54%.
+- **It costs referrals and clinician time.** Referrals fall by about half in 2011 (2.1% to 1.1%) and a quarter in 1998 (2.2% to 1.7%). About 10% of all children go to review, more than the 2–4% who were moved out of an old refer or rule-out decision, because most come from the old undecided group.
+- **"Lower risk" is not "safe".** V1 passes, but **1998 parent-only rule-outs still contain 35.5% (30.5–40.0) of later-high children**, for 54.5% of all children. In 2011 it is 7.6%, for 19.8% of children. In 1998 the V1 upper limit (0.72) only just clears the 0.75 criterion. A parent-only rule-out should not close a case on the 1998 reference.
+- **Half the signal stays unresolved.** The undetermined group holds 42–50% of later-high children, and only 4–9% get an outright referral.
+- **Medication points the same way, thinly.** In 2011 the rate of later ADHD medication is 0.4% among rule-outs, 5.6% in review, and 37% among referrals against 2.0% overall, but the referral cell is very small. The 1998 medication outcome has too few cases to add much.
+
+**Limits of the V2 pass:**
+- The anchor is a teacher rating, so it may favour decisions that follow the teacher, above all in the refer arm.
+- Moved groups are small: 139 and 116 from rule-out, 44 and 34 from refer, and fewer have an anchor. The 2011 refer arm's upper limit is 0.96.
+- About 19–26% of children have no anchor.
+- Teacher IDs are suppressed in the 2011 file, so same-teacher pairs could be removed only in 1998.
+- These cohorts were used in earlier work, so this is not an independent test.
+
+**Subgroups (V6).** The sharpest gap is 2011 Black boys: 15 of 80 ruled-out children with an anchor were later rated high (18.8%, interval 10.8–26.8), against 1.9% for Hispanic girls. Black boys also have the lowest rule-out rate in both cohorts (40% and 38%) and a large positive teacher-minus-parent mean (+0.49 and +0.58 on the raw difference). Part of the spread reflects different anchor rates between groups. Because the anchor is itself a teacher rating, these data **cannot separate a real difference in need from rater bias**. Complete-case loss also differs by group (2011: 52% of Black children kept, 72% of White children).
+
+**Engines (V4).** On real children the two engines reach the same decision 63–64% of the time, and only 5–6% of children referred by either are referred by both. So the choice of reference cohort drives the answer.
+
+**Relative age (V5).** School clustering barely changed the standard errors. The failure in 2011 comes from correcting for two looks, not from clustering.
+
+**Adaptive controller (V3).** It is not adopted, because in both cohorts it needs more than the allowed 0.5 extra contacts. On this anchor it did not rule out more later-high children, unlike the model-world warning in section 7: the anchor rate in rule-outs was 0.2 and 0.05 points lower. In 2011 the saving is real (10% of scales). If going back to an informant costs almost nothing, as with electronic forms, it deserves a fresh, separately frozen test. The static joint order also falls outside the contact limit, saving 2.2% and 0.9% of scales under this gate for 2.15 and 0.71 more contacts. So the app now asks one informant first by default.
+
+**Descriptive (V7, V8).** Weighting barely changes decision shares. Loadings refitted by sex and race are close to the pooled fit, except teacher or parent style loadings for Black children (differences up to 0.25 and 0.19). Constraining 1998 style loadings to be non-negative sets two to zero, with SRMR improving from 0.096 to 0.056 and CFI nearly unchanged (0.955 vs 0.958). That is a sensible candidate for the next model version.
+
+**One deviation.** Preflight found that the 2011 file suppresses teacher IDs as `-2`, which the frozen code would have read as the same teacher. I fixed and pushed this before any v4 outcome was computed (proposal §19.5).
 
 ## What was tested, and how far to trust it
 
@@ -17,11 +70,11 @@ The idea has real substance, but the repository's claims were stronger than its 
 |---|---|---|
 | **Direct** | Arithmetic or inspection of committed gate results and code | Sections 1, 3, 4, 5 |
 | **Engine behaviour** | The shipped parameters given a chosen input. This is what the product would really output | Sections 1, 2 |
-| **Model world** | Synthetic children drawn from the fitted model. It shows how the engine behaves if its model is right, so it is optimistic and is **not evidence about real children** | Sections 2, 6, 7 |
+| **Model world** | Synthetic children drawn from the fitted model. It shows how the engine behaves if its model is right, so it is optimistic and is **not evidence about real children**. Where the real-data results above differ, they win | Sections 2, 6, 7 |
 
 As a check on the model world, it reproduces the real test-set query counts under the old gate: 5.66 vs 5.74 (2011) and 5.04 vs 4.86 (1998). That one metric matching does not validate the rest.
 
-## Findings
+## Audit findings (before the real-data run)
 
 ### 1. The gate did not implement what it claimed (engine behaviour)
 
@@ -113,7 +166,7 @@ The new gate has costs of its own. In the model world it asks about one more sca
 |---|---|
 | [concord/engine_v4.py](concord/engine_v4.py) | New gate with `review` and `indeterminate` states, setting composites, adaptive controller. v2 parameters reused and unchanged |
 | [concord/audit_v4.py](concord/audit_v4.py) | This audit, with no microdata needed |
-| [concord/gates_v4.py](concord/gates_v4.py) | Frozen real-data gates V1–V8 with school-clustered inference. **Not yet run on real data** |
+| [concord/gates_v4.py](concord/gates_v4.py), [concord/posthoc_v4.py](concord/posthoc_v4.py) | Frozen real-data gates V1–V8 with school-clustered inference, and the labelled post-hoc breakdown |
 | [app/](app/) | Shows the new gate, a second-engine check, informant contacts in the replay, and honest claims. "Rule out" became "No referral indicated for now". The old `decision` field stays for parity |
 | [tests/test_v4.py](tests/test_v4.py), [app/tests/run-parity-v4.js](app/tests/run-parity-v4.js) | Gate rules, frozen-simulator equivalence, end-to-end gates on a synthetic frame, document numbers, frozen hashes, JS/Python parity |
 | [drafts/](drafts/) | Manuscript and patent corrected to match this report |
@@ -128,18 +181,17 @@ The repository's 4.5 / 4 / 4 (novelty / Q1 / patent) rested on the claims above.
 
 | Level | Novelty | Q1 | Patent (US) |
 |---|---|---|---|
-| Now | 3.5 | 2.5 | 2.5–3 |
-| If V1 and V2 pass on real data | 3.5–4 | 3–3.5 | 3–3.5 |
-| Plus an independent cohort (Millennium Cohort Study) | 4 | 4 | 3.5 |
+| Now: V1 and V2 passed; V3, V4 and V6 failed | 3.5 | 3 | 3 |
+| Plus an independent cohort and a clinical anchor | 4 | 4 | 3.5 |
 
 - **Novelty.** The maths is a known factor model and the order is static. The defensible new parts are the per-child evidence gate and the product integration.
 - **Patent.** The inventive-step effect shrinks to 1–4% against the realistic comparator, and contacts go up. The evidence gate is a candidate new claim, but an examiner may call it an obvious application of DSM logic. Counsel should judge this and should also review inventorship, because parts of these drafts were machine-generated.
 
 ## What should happen next, in order
 
-1. **Run the real-data gates.** Download the NCES files per [RUNBOOK.md](RUNBOOK.md), then `extract`, `extract-1998` and `gates-v4`. V1 and V2 decide whether the new gate stands.
-2. **Fix the inputs.** Clinics do not have ECLS-K scale scores. Without a crosswalk from a usable instrument (SNAP-IV is public domain; Vanderbilt and Conners are what clinics use), this is a demonstrator and not a product. This is the largest gap between the repository and a real tool, and it needs a linking study.
-3. **Address the engine split.** If V4 fails as expected, choose one reference per population and stop presenting both as equivalents.
-4. **Get an independent cohort and a clinical anchor.** All outcomes so far are ratings or parent-reported medication.
+1. **Fix the inputs.** Clinics do not have ECLS-K scale scores. Without a crosswalk from a usable instrument (SNAP-IV is public domain; Vanderbilt and Conners are what clinics use), this is a demonstrator and not a product. This is the largest gap between the repository and a real tool, and it needs a linking study.
+2. **Get an independent cohort and a clinical anchor.** All outcomes so far are ratings or parent-reported medication. Only a non-teacher anchor can separate need from rater bias in V6, so do this before relying on the gate for any subgroup.
+3. **Choose one reference per population.** V4 failed, so stop treating the two engines as equivalents. The app shows both for now, as a warning.
+4. **Stop treating a single-setting rule-out as closing a case,** at least on the 1998 reference.
 5. **Take regulatory advice before any real use.** A tool that recommends referral for children may count as a medical device. Nothing in the repository addresses this.
-6. **Hold the filing and the paper** until steps 1 and 2 are clearer. The earlier drafts would have put the 25–32% figure and the "safe" claims on record.
+6. **Take the evidence gate to counsel, then decide on filing.** It now has real-data support, so it is the strongest candidate claim. Do not disclose publicly before filing. The manuscript can be updated from these results, but expect reviewers to press on the teacher anchor and V6.
