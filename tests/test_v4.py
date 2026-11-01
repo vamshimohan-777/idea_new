@@ -195,6 +195,14 @@ class RealDataGatesRun(unittest.TestCase):
             ce = G4.cross_engine(frames["ecls2011"], frames["ecls1998"])
             self.assertIn("same_decision_v4", ce["2011_children"])
 
+    def test_suppressed_teacher_ids_are_not_the_same_teacher(self):
+        _, mp, _ = G4.models("ecls2011")
+        df = synth_frame("ecls2011", 50, np.random.default_rng(4))
+        df["T2_ID"], df["T4_ID"] = "-2", "-2"
+        self.assertFalse(np.isnan(G4.next_year_teacher_high(mp, df)).all())
+        df["T2_ID"], df["T4_ID"] = "0001T01", "0001T01"
+        self.assertTrue(np.isnan(G4.next_year_teacher_high(mp, df)).all())
+
     def test_cluster_bootstrap_resamples_whole_schools(self):
         cl = np.array(["a", "a", "b", "b", "b", "c"])
         for i in G4.boot_indices(cl, np.random.default_rng(0), 50):

@@ -722,3 +722,7 @@ The v2 model parameters are unchanged. The response-dependent controller (`simul
 ### 19.4 Known product gap outside these gates
 
 Clinics do not have ECLS-K scale scores. No crosswalk from SNAP-IV, Vanderbilt or Conners exists, and building one needs a linking study. Until then the app is a demonstrator.
+
+### 19.5 Deviations from the frozen v4 plan
+
+**2026-11-01 · Same-teacher exclusion (technical; fixed before any v4 gate or anchor rate was computed).** A preflight on the re-extracted files found that the 2011 public file suppresses teacher IDs as -2. The frozen code compared IDs as text, so it would have treated -2 and -2 as the same teacher and dropped most of the 2011 anchor. Only known IDs now count as a match. Consequence: same-teacher pairs can be excluded in 1998 only. In 2011 a child who kept the same teacher in both years stays in the anchor, which could make the anchor less independent there. The criteria are unchanged.

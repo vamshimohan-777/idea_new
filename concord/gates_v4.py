@@ -76,7 +76,9 @@ def next_year_teacher_high(mp, sub):
     y = np.where(np.isnan(ct), np.nan, (ct >= V4.Z_HIGH).astype(float))
     for a, b in (("T2_ID", "T4_ID"),):
         if a in sub and b in sub:
-            same = (sub[a].astype(str).str.strip() == sub[b].astype(str).str.strip()).to_numpy()
+            ia, ib = sub[a].astype(str).str.strip(), sub[b].astype(str).str.strip()
+            known = ~(ia.isin(["", "nan", "None"]) | ia.str.startswith("-"))  # 2011 suppresses teacher IDs as -2
+            same = ((ia == ib) & known).to_numpy()
             y = np.where(same, np.nan, y)  # the same teacher two years running is not an independent report
     return y
 
