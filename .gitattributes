@@ -1,0 +1,3 @@
+# Files whose SHA-256 is recorded must keep their exact bytes on every checkout.
+outputs/frozen/** -text
+app/dist/** -text

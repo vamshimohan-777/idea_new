@@ -28,12 +28,13 @@ def inline(html, base):
 
 def main():
     DIST.mkdir(exist_ok=True)
+    # Write exact bytes (LF): text-mode writes on Windows would turn \n into \r\n and break the checksum.
     out = inline((APP / "index.html").read_text(encoding="utf-8"), APP)
-    (DIST / "concord.html").write_text(out, encoding="utf-8")
+    (DIST / "concord.html").write_bytes(out.encode("utf-8"))
     test = inline((APP / "tests" / "parity.html").read_text(encoding="utf-8"), APP / "tests")
-    (DIST / "concord-selftest.html").write_text(test, encoding="utf-8")
-    digest = hashlib.sha256(out.encode("utf-8")).hexdigest()
-    (DIST / "SHA256SUMS.txt").write_text(f"{digest}  concord.html\n", encoding="utf-8")
+    (DIST / "concord-selftest.html").write_bytes(test.encode("utf-8"))
+    digest = hashlib.sha256((DIST / "concord.html").read_bytes()).hexdigest()
+    (DIST / "SHA256SUMS.txt").write_bytes(f"{digest}  concord.html\n".encode("utf-8"))
     print({"concord.html KB": round(len(out.encode()) / 1024), "selftest KB": round(len(test.encode()) / 1024),
            "sha256": digest[:16]})
 
