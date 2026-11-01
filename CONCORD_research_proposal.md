@@ -780,3 +780,44 @@ Each must pass in both cohorts. Academic scores and age also reflect schooling a
 ### 20.4 Ratings
 
 Ratings are judgement and follow the evidence; they are not targets to be met by wording. Whatever these gates show, the following remain outside the data here and limit the ratings: an independent cohort, a clinical diagnosis as anchor, a validated crosswalk from a clinical instrument, a professional prior-art search, and, for a patent rating above 4, an element that controls an instrument (§10).
+
+### 20.5 v5 results (2026-11-01)
+
+Gates ran on commit `bf675a0`, with the plan frozen and pushed first. Numbers are in `outputs/v5/`.
+
+| Gate | ECLS-K:2011 | ECLS-K 1998–99 |
+|---|---|---|
+| **W1**, rule-out risk ratio, parent anchor | **Pass**: 0.31 (0.25–0.38) | **Pass**: 0.26 (0.21–0.31) |
+| **W1**, academic anchor | **Pass**: 0.40 (0.33–0.48) | **Pass**: 0.51 (0.45–0.58) |
+| **W1**, grade 5 teacher anchor | **Pass**: 0.50 (0.41–0.59) | **Pass**: 0.55 (0.46–0.63) |
+| Later disability (secondary, broad) | Not below 0.75: 0.72 (0.66–0.78) | Not below 0.75: 0.88 (0.85–0.91) |
+| **W2**, parent and academic | **Fail**: parent passes both arms; academic passes neither | **Fail**: rule-out arm passes on both; refer arm passes on neither |
+| **W3**, subgroup range in rule-outs | **Fail**: parent 0.7–10.1%; academic 1.7–7.8% (teacher anchor 1.9–18.8%) | **Fail**: parent 1.9–7.6%; academic 2.7–8.8% (teacher anchor 0.8–8.2%) |
+| **W4**, one pooled reference | **Fail overall**: parent-only 51%, teacher-only 28% (balance fails); anchor comparison fails on the 2011 teacher anchor; transport passes, models trained on either cohort reach the same decision on 97% of children | |
+
+The refer arm of v4's V2 did not hold across outcomes. In 1998, children moved from refer to review had a later parent-high rate of 70%, against 65% for those kept. They look low on the teacher's anchor and high on the parent's, so their disagreement persists by rater. That supports sending them to review, and does not show they are lower need.
+
+## 21. Version 6 plan: cross-cohort validation (frozen before any v6 outcome was computed)
+
+### 21.1 Why
+
+Only open data can be used, and a search found no open independent cohort: ECLS-K:2024 is not on the NCES data products page. The strongest remaining test is across the two cohorts, about 12 years apart.
+
+### 21.2 Method (`concord/gates_v6.py`)
+
+Fit the ten-scale, non-negative-style model on one cohort's training set, including its raw-score reference. Apply it unchanged to the other cohort's calibration and test children with complete spring-kindergarten reports, using gate v4. Do this in both directions. Intervals resample schools (1,000 resamples, seed 20261108). Anchors are those of §20.2, with outcome definitions taken from the target cohort.
+
+### 21.3 Gates
+
+Each must pass in both directions.
+
+| Gate | Question | Pass criterion |
+|---|---|---|
+| **X1** | Are rule-outs lower risk in the other cohort? | Upper 95% limit of the risk ratio below 0.75 on teacher, parent, academic and grade 5 teacher anchors |
+| **X2** | Are referrals informative in the other cohort? | Lower 95% limit of referral precision above twice the base rate, on teacher and parent anchors |
+| **X3** | Does the raw-score reference transfer? | Share of target children at or above the "high" level (nominally 10%) within 7–13%, for parent and for teacher |
+| **X4** | Does the decision depend on which cohort trained the model? | Same decision as the model trained on the target cohort for at least 85% of children |
+
+### 21.4 Limits
+
+These are the same national study design and instruments, in the same country, and the children are not new to this project. W4 already showed about 97% agreement with a similar construction, so X4 is not a blind test. No gate here uses a clinical diagnosis. This is internal-external validation and does not replace a truly independent cohort.

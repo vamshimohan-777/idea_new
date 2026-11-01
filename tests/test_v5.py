@@ -62,5 +62,25 @@ class RunsEndToEnd(unittest.TestCase):
             self.assertTrue((Path(td) / "summary.json").exists())
 
 
+class CrossCohortRuns(unittest.TestCase):
+    def test_v6_runs_and_trains_only_on_the_source(self):
+        from concord import gates_v6 as G6
+        rng = np.random.default_rng(6)
+        frames = {n: extend(synth_frame(n, 5000, rng), n, rng) for n in ("ecls2011", "ecls1998")}
+        with tempfile.TemporaryDirectory() as td:
+            G6.OUT = Path(td)
+            res = G6.main(frames=frames, n_boot=10, out=Path(td))
+            self.assertEqual(set(res["directions"]), {"ecls2011_to_ecls1998", "ecls1998_to_ecls2011"})
+            for d in res["directions"].values():
+                self.assertNotEqual(d["train"], d["test"])
+                self.assertIn("X1", d)
+        before = frames["ecls1998"].copy()
+        a = G6.fit_on("ecls2011", frames["ecls2011"])
+        frames["ecls1998"].iloc[:, 1:5] = np.nan
+        b = G6.fit_on("ecls2011", frames["ecls2011"])
+        np.testing.assert_array_equal(a.lam, b.lam)  # target-cohort data cannot reach the fit
+        frames["ecls1998"] = before
+
+
 if __name__ == "__main__":
     unittest.main()
